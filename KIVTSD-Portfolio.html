@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="brand/sagacia-hex.png">
+<title>KIVTSD — Introduction to Solar Photovoltaic Systems · Course Portfolio</title>
+<meta name="description" content="Sample unit U04 (PWR/SPV/004/L1) rebranded for the Kaduna State Institute of Vocational Training & Skills Development (KIVTSD), presented in English and Hausa editions. Each edition opens full-screen in a new tab.">
+<style>
+:root{
+  --site-bg:#FAF7F1; --site-fg:#1C2422; --site-accent:#4CAF32; --site-on-accent:#FFFFFF;
+  --site-surface:#FFFFFF; --site-muted:#59686A; --site-border:#E7E0D4;
+  --site-font:'Segoe UI',system-ui,-apple-system,Tahoma,sans-serif;
+  --site-radius:16px; --site-space:1; --site-type:1;
+  --paper:var(--site-bg); --card:var(--site-surface); --ink:var(--site-fg); --ink-soft:var(--site-muted); --line:var(--site-border);
+  --green:var(--site-accent); --green-deep:#2F7A1C; --slate:#203638; --slate-deep:#14252A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--site-font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+header img.shield{height:34px;width:auto}
+header .word{font-size:14px;letter-spacing:.3px;color:var(--ink-soft)}
+header .chip{margin-left:auto;font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff}
+
+.hero{padding:calc(84px * var(--site-space)) 0 calc(56px * var(--site-space));text-align:center}
+.eyebrow{font-size:12px;letter-spacing:2.6px;text-transform:uppercase;color:var(--green-deep);font-weight:600}
+h1{font-size:calc(46px * var(--site-type,1));line-height:1.12;font-weight:650;letter-spacing:-.6px;margin:18px auto 0;max-width:660px}
+.lead{margin:18px auto 0;max-width:580px;font-size:16.5px;line-height:1.6;color:var(--ink-soft)}
+.device{display:inline-flex;align-items:center;gap:9px;margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-size:13.5px;color:var(--ink-soft)}
+.device svg{width:17px;height:17px;stroke:var(--green-deep);flex:none}
+
+.grid-head{display:flex;align-items:baseline;gap:14px;margin:0 0 10px}
+.grid-head h2{font-size:19px;font-weight:650;letter-spacing:-.2px}
+.grid-head .rule{flex:1;height:1px;background:var(--line)}
+.direction{margin:0 0 22px;font-size:14px;color:var(--ink-soft)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(26px * var(--site-space))}
+.edition{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--site-radius);overflow:hidden;transition:transform .22s ease,box-shadow .22s ease}
+.edition::before{content:"";display:block;height:3px;background:var(--ed)}
+.edition.live:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(28,36,34,.12)}
+.card-art{position:relative;height:186px;background:color-mix(in srgb, var(--ed) 7%, #fff);overflow:hidden}
+.card-art img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.edition.live:hover .card-art img{transform:scale(1.035)}
+.card-art.motif{display:flex;align-items:center;justify-content:center}
+.card-art.motif svg{height:78%;width:auto;max-width:88%;opacity:.92}
+.card-hit{position:absolute;inset:0;z-index:2}
+.card-body{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-top h3{font-size:20px;font-weight:650;letter-spacing:-.2px;color:var(--ed-deep)}
+.pill{font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.pill.live{background:var(--ed);color:#fff}
+.card-desc{font-size:14px;line-height:1.55;color:var(--ink-soft)}
+.open-btn{position:relative;z-index:3;margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--ed);color:#fff;text-decoration:none;font-size:14px;font-weight:600;border-radius:9px;padding:11px 18px;transition:background .18s ease}
+.open-btn svg{width:15px;height:15px}
+.edition.live .open-btn:hover{background:var(--ed-deep)}
+a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+footer{margin-top:72px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;align-items:center;gap:12px;height:76px;font-size:12.5px;color:var(--ink-soft)}
+footer img.shield{height:30px;width:auto}
+footer .right{margin-left:auto;text-align:right}
+
+.rise{opacity:0;transform:translateY(12px);animation:rise .6s ease forwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.14s}.d3{animation-delay:.23s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+@media (max-width:680px){
+  .wrap{padding:0 18px}
+  header .word{display:none}
+  .hero{padding:56px 0 40px}
+  h1{font-size:32px}
+  footer .right{display:none}
+}
+@media print{.rise{opacity:1;transform:none;animation:none}.edition.live:hover{transform:none;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}.edition,.card-art img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img class="shield" src="brand/kivtsd-logo.png" alt="KIVTSD shield">
+    <span class="word">Course Portfolio</span>
+    <span class="chip">NSQ Level 1 · PWR/SPV/004/L1</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero rise d1">
+    <p class="eyebrow">Sample unit · CON_SPV004_L1</p>
+    <h1>Introduction to Solar Photovoltaic Systems</h1>
+    <p class="lead">One complete NSQ Level 1 unit, rebranded for KIVTSD and delivered in two language editions — narrated and interfaced in each language.</p>
+    <p class="device"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6M9 14v4"/><rect x="17" y="9" width="5" height="9" rx="1.2"/></svg>Best experienced on a tablet, laptop or desktop — each edition opens full-screen in a new tab.</p>
+  </section>
+
+  <div class="grid-head rise d2">
+    <h2>Review an edition</h2>
+    <span class="rule"></span>
+  </div>
+  <p class="direction rise d2">Open an edition and play it the way a trainee would — review the narration, on-screen text and demonstrations in that language.</p>
+
+  <section class="grid rise d2">
+<article class="edition live" style="--ed:#4CAF32;--ed-deep:#2F7A1C">
+  <div class="card-art"><img src="PORTFOLIO/assets/en-card.png" alt="English edition player preview" loading="lazy"></div><a class="card-hit" href="SAMPLE-PLAYER/index.html" target="_blank" rel="noopener" aria-label="Open the English edition full screen in a new tab"></a>
+  <div class="card-body">
+    <div class="card-top"><h3>English</h3><span class="pill live">Live</span></div>
+    <p class="card-desc">The reference edition — all 42 screens, animated demonstrations and the full English narration spine, guided by Master Danladi Yusuf.</p>
+    <a class="open-btn" href="SAMPLE-PLAYER/index.html" target="_blank" rel="noopener">Review full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</article>
+
+<article class="edition live" style="--ed:#203638;--ed-deep:#14252A">
+  <div class="card-art motif"><svg viewBox="0 0 400 180" aria-hidden="true"><circle cx="330" cy="46" r="26" fill="#4CAF32" opacity=".9"/><g stroke="#4CAF32" stroke-width="3" opacity=".55"><line x1="330" y1="8" x2="330" y2="0"/><line x1="330" y1="84" x2="330" y2="92"/><line x1="292" y1="46" x2="284" y2="46"/><line x1="368" y1="46" x2="376" y2="46"/><line x1="303" y1="19" x2="297" y2="13"/><line x1="357" y1="73" x2="363" y2="79"/><line x1="357" y1="19" x2="363" y2="13"/><line x1="303" y1="73" x2="297" y2="79"/></g><g fill="#203638" opacity=".92"><rect x="30" y="96" width="150" height="58" rx="4" transform="skewX(-12)"/><rect x="150" y="96" width="150" height="58" rx="4" transform="skewX(-12)" opacity=".78"/></g><g stroke="#AAF682" stroke-width="2" opacity=".7"><line x1="60" y1="96" x2="48" y2="154"/><line x1="100" y1="96" x2="88" y2="154"/><line x1="140" y1="96" x2="128" y2="154"/><line x1="180" y1="96" x2="168" y2="154"/><line x1="220" y1="96" x2="208" y2="154"/><line x1="260" y1="96" x2="248" y2="154"/><line x1="24" y1="125" x2="296" y2="125"/></g></svg></div><a class="card-hit" href="PORTFOLIO/ha/index.html" target="_blank" rel="noopener" aria-label="Open the Hausa edition full screen in a new tab"></a>
+  <div class="card-body">
+    <div class="card-top"><h3>Harshen Hausa</h3><span class="pill live">Live</span></div>
+    <p class="card-desc">Full Hausa narration and interface — the mentor opens and closes the unit in Hausa, with approved pose sessions throughout.</p>
+    <a class="open-btn" href="PORTFOLIO/ha/index.html" target="_blank" rel="noopener">Review full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</article></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="shield" src="brand/kivtsd-logo.png" alt="KIVTSD shield">
+    <span>Kaduna State Institute of Vocational Training &amp; Skills Development (KIVTSD), Nigeria</span>
+    <span class="right">Sample unit U04 · portfolio prepared 12 December 2026</span>
+  </div>
+</footer>
+</body>
+</html>
