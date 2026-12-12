@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ha-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="brand/kivtsd-logo.png">
+<title>U04 · Gabatarwa ga Tsarin Solar Photovoltaic — KIVTSD</title>
+<style>
+/* ── KIVTSD training-bay chassis · tokens from registry/clients/kivtsd/brand.json ── */
+:root{
+  --itf-primary:#4CAF32;
+  --itf-primary-rgb:76,175,50;
+  --itf-primary-dark:#2F7A1C;
+  --itf-primary-dark-rgb:47,122,28;
+  --itf-accent:#203638;
+  --itf-accent-rgb:32,54,56;
+  --itf-accent-deep:#14252A;
+  --itf-accent-deep-rgb:20,37,42;
+  --itf-accent-soft:#EAF7DF;
+  --itf-accent-soft-rgb:234,247,223;
+  --itf-surface:#FAF6EE;
+  --itf-surface-rgb:250,246,238;
+  --itf-ink:#1C2422;
+  --itf-ink-rgb:28,36,34;
+  --itf-success:#2E7D32;
+  --itf-success-rgb:46,125,50;
+  --itf-danger:#C62828;
+  --itf-danger-rgb:198,40,40;
+  --itf-danger-brand:#C62828;
+  --itf-danger-brand-rgb:198,40,40;
+  --itf-warning:#A65E1E;
+  --itf-warning-rgb:166,94,30;
+  --itf-info:#0B5CAD;
+  --itf-info-rgb:11,92,173;
+  --itf-paper:#FFFFFF;
+  --itf-line:#E4DCC9;
+  --itf-muted:#59686A;
+  --itf-stage:#203638;
+  --itf-stage-deep:#14252A;
+  --itf-font:"Segoe UI",system-ui,-apple-system,Roboto,Ubuntu,Cantarell,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--itf-stage-deep);font-family:var(--itf-font);color:var(--itf-ink)}
+#letterbox{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#player{position:relative;width:1280px;height:720px;flex-shrink:0;background:var(--itf-surface);
+  transform-origin:center center;box-shadow:0 10px 60px rgba(0,0,0,.5);overflow:hidden}
+
+/* ── slim dual-logo brand band ── */
+#brandBand{position:absolute;top:0;left:0;right:0;height:52px;z-index:20;
+  background:linear-gradient(90deg,var(--itf-accent-deep),var(--itf-accent) 160%);
+  display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:2px solid var(--itf-primary)}
+#brandBand .lockup{display:flex;align-items:center;gap:9px;flex-shrink:0}
+#brandBand .lockup img{height:32px;width:auto;background:var(--itf-paper);border-radius:7px;padding:2px}
+#brandBand .lockup .rule{width:1px;height:26px;background:rgba(var(--itf-paper-rgb),.4)}
+#brandBand .band-title{flex:1;text-align:center;color:var(--itf-paper);font-weight:600;font-size:14.5px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#brandBand .band-code{color:var(--itf-accent-soft);font-size:12px;font-weight:600;flex-shrink:0;letter-spacing:.4px}
+
+/* ── full-bleed cinematic stage ── */
+#stage{position:absolute;top:52px;left:0;right:0;height:604px;background:var(--itf-stage);overflow:hidden}
+.screen-container{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}
+.screen-container.active{opacity:1}
+
+/* ── layin ci gaba na ƙasan katin aiki ── */
+#jobStrip{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:20;background:var(--itf-paper);
+  border-top:3px solid var(--itf-accent);display:flex;align-items:center;gap:12px;padding:0 16px}
+#jobStrip .nav{min-width:118px;height:48px;border:none;border-radius:10px;font-family:inherit;
+  font-weight:700;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:filter .15s,opacity .15s}
+#jobStrip .nav.next{background:var(--itf-accent);color:var(--itf-paper)}
+#jobStrip .nav.prev{background:var(--itf-accent-soft);color:var(--itf-accent-deep);border:1px solid var(--itf-line)}
+#jobStrip .nav:hover:not(:disabled){filter:brightness(1.07)}
+#jobStrip .nav:disabled{opacity:.4;cursor:default}
+.strip-mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.chips{display:flex;gap:6px;justify-content:center}
+.chipsec{font-family:inherit;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:20px;cursor:pointer;
+  background:var(--itf-accent-soft);color:var(--itf-accent-deep);border:1px solid var(--itf-line);transition:all .2s}
+.chipsec:hover{border-color:var(--itf-accent)}
+.chipsec.on{background:var(--itf-primary);color:var(--itf-paper);border-color:var(--itf-primary)}
+.chipsec.peek{border-color:var(--itf-accent);box-shadow:0 0 0 2px rgba(var(--itf-accent-rgb),.35)}
+/* ── tsarin sassa: danna chip, allunansa suna buɗewa; zaɓi ɗaya, ya rufe ── */
+#outlinePanel{position:absolute;left:50%;bottom:76px;width:872px;max-width:calc(100% - 40px);z-index:40;
+  background:var(--itf-paper);border:1.5px solid var(--itf-line);border-top:4px solid var(--itf-accent);
+  border-radius:16px;box-shadow:0 22px 60px rgba(var(--itf-ink-rgb),.35);
+  transform:translate(-50%,18px);opacity:0;pointer-events:none;visibility:hidden;
+  transition:transform .3s cubic-bezier(.22,.9,.3,1),opacity .24s ease,visibility 0s linear .3s;
+  display:flex;flex-direction:column}
+#outlinePanel.open{transform:translate(-50%,0);opacity:1;pointer-events:auto;visibility:visible;
+  transition:transform .3s cubic-bezier(.22,.9,.3,1),opacity .24s ease}
+.ol-caret{position:absolute;bottom:-7px;width:12px;height:12px;background:var(--itf-paper);
+  border-right:1.5px solid var(--itf-line);border-bottom:1.5px solid var(--itf-line);transform:rotate(45deg);margin-left:-6px}
+.ol-head{display:flex;align-items:center;gap:14px;padding:14px 18px 10px;flex-shrink:0}
+.ol-kicker{display:block;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--itf-accent-deep);margin-bottom:3px}
+.ol-head h3{font-size:17px;font-weight:800;color:var(--itf-primary-dark);line-height:1.2}
+#olCount{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--itf-muted);white-space:nowrap}
+#olClose{width:44px;height:44px;flex-shrink:0;border:1.5px solid var(--itf-line);border-radius:10px;background:var(--itf-accent-soft);
+  color:var(--itf-accent-deep);font-size:17px;font-weight:800;cursor:pointer;transition:all .15s}
+#olClose:hover{border-color:var(--itf-accent);filter:brightness(1.05)}
+.ol-list{overflow-y:auto;overscroll-behavior:contain;padding:2px 12px 10px;display:flex;flex-direction:column;gap:6px;
+  max-height:252px;scrollbar-width:thin;scrollbar-color:var(--itf-accent) var(--itf-accent-soft)}
+.ol-list::-webkit-scrollbar{width:10px}
+.ol-list::-webkit-scrollbar-track{background:var(--itf-accent-soft);border-radius:5px;margin:2px 0}
+.ol-list::-webkit-scrollbar-thumb{background:var(--itf-accent);border-radius:5px;border:2px solid var(--itf-accent-soft)}
+.ol-list::-webkit-scrollbar-thumb:hover{background:var(--itf-accent-deep)}
+.ol-item{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:7px 12px;text-align:left;
+  font-family:inherit;background:#fff;border:1.5px solid var(--itf-line);border-radius:12px;cursor:pointer;
+  transition:border-color .15s,background .15s,transform .15s}
+.ol-item:hover{border-color:var(--itf-accent);transform:translateX(3px)}
+.ol-item:focus-visible{outline:2px solid var(--itf-accent);outline-offset:2px}
+.ol-item .ol-n{flex-shrink:0;width:34px;height:34px;border-radius:9px;background:var(--itf-accent-soft);color:var(--itf-accent-deep);
+  font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ol-item .ol-t{flex:1;min-width:0;font-size:13px;font-weight:700;color:var(--itf-ink);line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ol-item .ol-tag{flex-shrink:0;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;background:rgba(var(--itf-primary-rgb),.08);color:var(--itf-primary-dark);border:1px solid rgba(var(--itf-primary-rgb),.25)}
+.ol-item .ol-tag.video{background:rgba(var(--itf-info-rgb),.08);color:var(--itf-info);border-color:rgba(var(--itf-info-rgb),.3)}
+.ol-item .ol-tag.demo{background:rgba(var(--itf-accent-rgb),.12);color:var(--itf-accent-deep);border-color:rgba(var(--itf-accent-rgb),.4)}
+.ol-item .ol-tag.quiz{background:rgba(var(--itf-danger-rgb),.07);color:var(--itf-danger);border-color:rgba(var(--itf-danger-rgb),.3)}
+.ol-item .ol-v{flex-shrink:0;width:18px;font-size:13px;font-weight:800;color:var(--itf-success);text-align:center}
+.ol-item.now{border-color:var(--itf-primary);background:rgba(var(--itf-success-rgb),.06)}
+.ol-item.now .ol-n{background:var(--itf-primary);color:var(--itf-paper)}
+.ol-item .ol-now{flex-shrink:0;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--itf-paper);
+  background:var(--itf-primary);border-radius:999px;padding:4px 10px}
+.ol-foot{flex-shrink:0;display:flex;align-items:center;gap:12px;padding:9px 18px;border-top:1px solid var(--itf-line);
+  background:var(--itf-accent-soft);border-radius:0 0 14px 14px;font-size:11px;font-weight:700;color:var(--itf-accent-deep)}
+#olVisited{margin-left:auto;color:var(--itf-primary-dark)}
+@keyframes olIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#outlinePanel.open .ol-item{animation:olIn .32s ease both}
+@media (prefers-reduced-motion:reduce){#outlinePanel,.ol-item{transition:none!important;animation:none!important}}
+.strip-status{display:flex;align-items:center;gap:9px;width:100%;max-width:520px}
+#screenStatus{font-size:10.5px;font-weight:700;color:var(--itf-muted);white-space:nowrap}
+.prog{flex:1;height:4px;border-radius:2px;background:var(--itf-line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,var(--itf-accent),var(--itf-primary));transition:width .4s}
+#pctText{font-size:10.5px;font-weight:700;color:var(--itf-muted);min-width:28px;text-align:right}
+.strip-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#btnPlay,#btnTranscript{height:48px;border-radius:10px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;
+  display:flex;align-items:center;gap:7px;padding:0 14px;transition:filter .15s,opacity .15s}
+#btnPlay{background:var(--itf-primary);color:var(--itf-paper);border:none;min-width:96px;justify-content:center}
+#btnPlay:hover:not(:disabled){filter:brightness(1.08)}
+#btnPlay:disabled{opacity:.45;cursor:not-allowed}
+#btnPlay svg{width:15px;height:15px;fill:currentColor;stroke:none}
+#btnTranscript{background:var(--itf-paper);color:var(--itf-primary-dark);border:1.5px solid var(--itf-line)}
+#btnTranscript:hover{border-color:var(--itf-primary)}
+#btnTranscript svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── rufin rubutu ── */
+#transcriptOverlay{position:absolute;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+  background:rgba(var(--itf-ink-rgb),.55)}
+#transcriptOverlay.open{display:flex}
+.transcript-panel{width:880px;max-height:560px;background:var(--itf-paper);border-radius:16px;overflow:hidden;
+  border-top:5px solid var(--itf-accent);box-shadow:0 18px 60px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.transcript-head{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--itf-line)}
+.transcript-head .tt{flex:1;font-size:15px;font-weight:800;color:var(--itf-primary-dark)}
+#transcriptClose{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--itf-line);background:var(--itf-paper);
+  color:var(--itf-ink);font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+#transcriptClose:hover{border-color:var(--itf-danger);color:var(--itf-danger)}
+#transcriptBody{padding:20px 26px 24px;font-size:15.5px;line-height:1.62;color:var(--itf-ink);overflow:hidden}
+
+/* ── title screen ── */
+.title-screen{position:absolute;inset:0;overflow:hidden;background:linear-gradient(150deg,var(--itf-primary) 0%,var(--itf-primary-dark) 70%,var(--itf-stage) 100%)}
+.title-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.title-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--itf-ink-rgb),.38) 0%,rgba(var(--itf-ink-rgb),.66) 46%,rgba(var(--itf-ink-rgb),.84) 100%)}
+.title-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px 60px;text-align:center}
+.title-lockup{display:flex;align-items:center;gap:14px;background:var(--itf-paper);border-radius:12px;padding:9px 18px}
+.title-lockup img{height:48px;width:auto}
+.title-lockup .rule{width:1px;height:40px;background:var(--itf-line)}
+.title-eyebrow{display:flex;align-items:center;gap:12px;color:var(--itf-accent-soft);font-size:12.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}
+.title-eyebrow .tr{width:36px;height:2px;background:var(--itf-accent)}
+.title-heading{font-size:42px;font-weight:800;color:var(--itf-paper);line-height:1.12;max-width:980px;letter-spacing:-.4px}
+.title-lead{font-size:16px;color:var(--itf-paper);font-weight:600;text-shadow:0 1px 10px rgba(var(--itf-ink-rgb),.6)}
+.title-meta{display:flex;gap:10px;margin-top:4px}
+.title-meta span{font-size:12px;font-weight:700;color:var(--itf-accent-soft);border:1px solid rgba(var(--itf-paper-rgb),.35);border-radius:999px;padding:7px 15px;background:rgba(var(--itf-paper-rgb),.08)}
+.title-cta{margin-top:12px;min-height:64px;border:none;border-radius:14px;background:var(--itf-accent);color:var(--itf-paper);
+  font-family:inherit;font-size:16.5px;font-weight:800;padding:0 34px;cursor:pointer;display:flex;align-items:center;gap:11px;
+  box-shadow:0 8px 26px rgba(var(--itf-ink-rgb),.35);transition:filter .15s,transform .15s}
+.title-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.title-cta svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── allunan bidiyo ── */
+.video-screen{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--itf-stage)}
+.video-area{position:relative;flex:1;min-height:0;background:var(--itf-stage-deep)}
+.video-area video{width:100%;height:100%;object-fit:contain;display:block;background:var(--itf-stage-deep)}
+.video-poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;
+  background:linear-gradient(150deg,var(--itf-primary) 0%,var(--itf-primary-dark) 65%,var(--itf-stage) 100%);text-align:center;padding:24px}
+.video-poster.hidden{display:none}
+.pose-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.pose-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--itf-ink-rgb),.12) 0%,rgba(var(--itf-ink-rgb),.42) 55%,rgba(var(--itf-ink-rgb),.84) 100%)}
+.video-poster.pose{background:transparent}
+.video-poster.pose .vtitle{text-shadow:0 2px 14px rgba(var(--itf-ink-rgb),.75)}
+.video-poster.pose .vlead{text-shadow:0 1px 10px rgba(var(--itf-ink-rgb),.7)}
+.video-poster.pose .vhint{color:var(--itf-paper);text-shadow:0 1px 8px rgba(var(--itf-ink-rgb),.7)}
+.video-poster .vmarks{display:flex;align-items:center;gap:12px;background:var(--itf-paper);border-radius:11px;padding:7px 15px}
+.video-poster .vmarks img{height:40px;width:auto}
+.video-poster .vmarks .rule{width:1px;height:32px;background:var(--itf-line)}
+.video-poster .vtitle{font-size:24px;font-weight:800;color:var(--itf-paper)}
+.video-poster .vlead{font-size:14px;color:rgba(var(--itf-paper-rgb),.82)}
+.video-play-circle{width:84px;height:84px;border-radius:50%;border:none;background:var(--itf-accent);color:var(--itf-paper);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(var(--itf-ink-rgb),.4);transition:transform .15s,filter .15s}
+.video-play-circle:hover{transform:scale(1.06);filter:brightness(1.08)}
+.video-play-circle svg{width:34px;height:34px;fill:currentColor;margin-left:5px}
+.video-poster .vhint{font-size:12px;font-weight:700;color:var(--itf-accent-soft);letter-spacing:1.4px;text-transform:uppercase}
+.video-missing{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:linear-gradient(150deg,var(--itf-primary) 0%,var(--itf-primary-dark) 65%,var(--itf-stage) 100%);text-align:center;padding:26px 90px}
+.video-missing .vmarks{display:flex;align-items:center;gap:12px;background:var(--itf-paper);border-radius:11px;padding:7px 15px}
+.video-missing .vmarks img{height:38px;width:auto}
+.video-missing .vmarks .rule{width:1px;height:30px;background:var(--itf-line)}
+.video-missing .vm-title{font-size:21px;font-weight:800;color:var(--itf-paper)}
+.video-missing .vm-note{font-size:13px;font-weight:700;color:var(--itf-accent-soft);border:1px solid rgba(var(--itf-paper-rgb),.35);border-radius:999px;padding:6px 15px}
+.video-missing .vm-text{font-size:13.5px;line-height:1.55;color:rgba(var(--itf-paper-rgb),.88);max-width:900px}
+.video-info-bar{height:58px;flex-shrink:0;background:var(--itf-paper);border-top:1px solid var(--itf-line);display:flex;align-items:center;gap:14px;padding:0 24px}
+.video-info-bar .vt{font-size:14.5px;font-weight:800;color:var(--itf-primary-dark);white-space:nowrap}
+.video-info-bar .vl{font-size:12.5px;color:var(--itf-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── allunan widget ── */
+.widget-body{position:absolute;inset:0;overflow:hidden}
+.widget-inner{width:1280px;height:720px;transform-origin:top left;flex-shrink:0}
+.widget-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:var(--itf-surface);color:var(--itf-muted);font-size:14px;text-align:center;padding:40px}
+.widget-fallback svg{width:40px;height:40px;fill:none;stroke:var(--itf-accent-deep);stroke-width:1.6;stroke-linecap:round}
+.spinner{width:38px;height:38px;border-radius:50%;border:3px solid var(--itf-line);border-top-color:var(--itf-primary);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── allunan gwaji ── */
+.quiz-screen{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--itf-surface);padding:16px 30px 14px}
+.quiz-topbar{display:flex;align-items:center;gap:14px;height:40px;flex-shrink:0}
+.quiz-topbar .qt{font-size:15.5px;font-weight:800;color:var(--itf-primary-dark);white-space:nowrap}
+.quiz-topbar .qsub{font-size:11.5px;font-weight:700;color:var(--itf-accent-deep);background:var(--itf-accent-soft);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.quiz-dots{display:flex;gap:6px;flex:1;justify-content:flex-end;align-items:center}
+.qdot{width:13px;height:13px;border-radius:50%;background:var(--itf-line);border:2px solid transparent;flex-shrink:0}
+.qdot.current{border-color:var(--itf-accent-deep);background:var(--itf-accent-soft)}
+.qdot.correct{background:var(--itf-success)}
+.qdot.wrong{background:var(--itf-danger)}
+.quiz-body{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:8px}
+.quiz-q{font-size:17px;font-weight:700;color:var(--itf-ink);line-height:1.35;margin-bottom:10px}
+.quiz-q .qhint{display:block;font-size:12px;font-weight:600;color:var(--itf-muted);font-style:italic;margin-top:3px}
+.quiz-opts{display:flex;flex-direction:column;gap:8px}
+.quiz-opts.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qopt{min-height:64px;display:flex;align-items:center;gap:12px;text-align:left;background:var(--itf-paper);
+  border:1.5px solid var(--itf-line);border-radius:12px;padding:9px 16px;font-family:inherit;font-size:14px;font-weight:600;
+  color:var(--itf-ink);cursor:pointer;transition:border-color .15s,background .15s;line-height:1.35}
+.qopt:hover:not(:disabled){border-color:var(--itf-primary)}
+.qopt .mark{width:26px;height:26px;border-radius:8px;border:2px solid var(--itf-line);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.qopt .mark svg{width:14px;height:14px;fill:none;stroke:var(--itf-paper);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.qopt.selected{border-color:var(--itf-primary);background:rgba(var(--itf-primary-rgb),.07)}
+.qopt.selected .mark{border-color:var(--itf-primary);background:var(--itf-primary)}
+.qopt.selected .mark svg{opacity:1}
+.qopt.correct-reveal{border-color:var(--itf-success);background:rgba(var(--itf-success-rgb),.09)}
+.qopt.correct-reveal .mark{border-color:var(--itf-success);background:var(--itf-success)}
+.qopt.correct-reveal .mark svg{opacity:1}
+.qopt.wrong-reveal{border-color:var(--itf-danger);background:rgba(var(--itf-danger-rgb),.07)}
+.qopt.wrong-reveal .mark{border-color:var(--itf-danger);background:var(--itf-danger)}
+.qopt.wrong-reveal .mark svg{opacity:1}
+.qopt:disabled{cursor:default}
+.quiz-feedback{margin-top:10px;border-radius:12px;padding:11px 16px;font-size:13.5px;line-height:1.45;display:none;flex-shrink:0}
+.quiz-feedback.show{display:block}
+.quiz-feedback.good{background:rgba(var(--itf-success-rgb),.1);border:1.5px solid var(--itf-success);color:var(--itf-ink)}
+.quiz-feedback.bad{background:rgba(var(--itf-danger-rgb),.07);border:1.5px solid var(--itf-danger);color:var(--itf-ink)}
+.quiz-feedback b.ok{color:var(--itf-success)}
+.quiz-feedback b.no{color:var(--itf-danger)}
+.quiz-foot{height:58px;flex-shrink:0;display:flex;align-items:center;gap:10px;border-top:1px solid var(--itf-line);margin-top:8px}
+.quiz-foot .spacer{flex:1}
+.qbtn{min-height:48px;border:none;border-radius:11px;font-family:inherit;font-size:14px;font-weight:800;padding:0 22px;cursor:pointer;transition:filter .15s,opacity .15s}
+.qbtn:hover:not(:disabled){filter:brightness(1.07)}
+.qbtn:disabled{opacity:.4;cursor:not-allowed}
+.qbtn.primary{background:var(--itf-primary);color:var(--itf-paper)}
+.qbtn.accent{background:var(--itf-accent);color:var(--itf-paper)}
+.qbtn.ghost{background:var(--itf-paper);color:var(--itf-primary-dark);border:1.5px solid var(--itf-line)}
+/* classify */
+.qclassify-pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.qchip{min-height:52px;border-radius:11px;border:1.5px solid var(--itf-line);background:var(--itf-paper);font-family:inherit;
+  font-size:13px;font-weight:700;color:var(--itf-ink);padding:8px 14px;cursor:pointer;transition:all .15s;line-height:1.3}
+.qchip:hover{border-color:var(--itf-accent)}
+.qchip.selected{border-color:var(--itf-accent-deep);background:var(--itf-accent-soft);box-shadow:0 0 0 2px rgba(var(--itf-accent-rgb),.35)}
+.qclassify-bins{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}
+.qbucket{border:2px dashed var(--itf-line);border-radius:14px;background:var(--itf-paper);padding:10px 14px;cursor:pointer;
+  display:flex;flex-direction:column;gap:7px;transition:border-color .15s,background .15s;font-family:inherit;text-align:left}
+.qbucket:hover{border-color:var(--itf-primary)}
+.qbucket.armed{border-color:var(--itf-accent);background:var(--itf-accent-soft)}
+.qbucket .bt{font-size:14px;font-weight:800;color:var(--itf-primary-dark);display:flex;align-items:center;gap:8px}
+.qbucket .bt .bin-ico{width:22px;height:22px;border-radius:7px;background:var(--itf-primary);color:var(--itf-paper);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.qbucket .placed{display:flex;flex-wrap:wrap;gap:6px}
+.qbucket .pchip{font-size:12px;font-weight:700;border-radius:8px;padding:5px 10px;background:rgba(var(--itf-primary-rgb),.08);border:1px solid rgba(var(--itf-primary-rgb),.3);color:var(--itf-ink)}
+.qbucket .pchip.ok{background:rgba(var(--itf-success-rgb),.1);border-color:var(--itf-success)}
+.qbucket .pchip.no{background:rgba(var(--itf-danger-rgb),.08);border-color:var(--itf-danger)}
+/* sequence */
+.qseq-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+.qslot{min-height:96px;border:2px dashed var(--itf-line);border-radius:12px;background:var(--itf-paper);padding:8px 10px;cursor:pointer;
+  font-family:inherit;display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;transition:border-color .15s}
+.qslot .sn{width:26px;height:26px;border-radius:50%;background:var(--itf-accent-soft);color:var(--itf-accent-deep);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.qslot.filled{border-style:solid;border-color:var(--itf-primary)}
+.qslot.filled .sn{background:var(--itf-primary);color:var(--itf-paper)}
+.qslot .st{font-size:12.5px;font-weight:700;color:var(--itf-ink);line-height:1.3}
+.qslot .st.empty{color:var(--itf-muted);font-weight:600;font-style:italic}
+.qslot.ok{border-color:var(--itf-success)}
+.qslot.no{border-color:var(--itf-danger)}
+.qseq-pool{display:flex;flex-wrap:wrap;gap:8px}
+/* hotspot */
+.qhot-wrap{display:flex;gap:16px;flex:1;min-height:0}
+.qhot-area{position:relative;flex:1;border-radius:14px;overflow:hidden;background:linear-gradient(150deg,var(--itf-primary),var(--itf-primary-dark));border:1px solid var(--itf-line)}
+.qhot-area img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qhot-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
+.qhot-ph img{position:static;width:auto;height:52px;object-fit:contain;background:var(--itf-paper);border-radius:10px;padding:5px}
+.qhot-ph .pn{font-size:12px;font-weight:800;letter-spacing:1.6px;color:var(--itf-paper);text-transform:uppercase}
+.qhot-ph .pa{font-size:12.5px;color:rgba(var(--itf-paper-rgb),.85);max-width:420px;line-height:1.45}
+.qmark{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid var(--itf-paper);
+  background:rgba(var(--itf-ink-rgb),.55);color:var(--itf-paper);font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+.qmark:hover{transform:scale(1.08);background:rgba(var(--itf-accent-rgb),.8)}
+.qmark.correct-hit{background:var(--itf-success);border-color:var(--itf-paper)}
+.qmark.wrong-hit{background:var(--itf-danger);border-color:var(--itf-paper)}
+.qmark:disabled{cursor:default}
+.qhot-side{width:330px;flex-shrink:0;display:flex;flex-direction:column;gap:10px}
+.qhot-label{font-size:12.5px;line-height:1.4;background:var(--itf-paper);border:1px solid var(--itf-line);border-radius:10px;padding:9px 12px;color:var(--itf-ink)}
+.qhot-label b{color:var(--itf-primary-dark)}
+/* sakamako */
+.quiz-results{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.qr-badge{width:132px;height:132px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:34px;font-weight:800;color:var(--itf-paper);box-shadow:0 8px 26px rgba(var(--itf-ink-rgb),.2)}
+.qr-badge.pass{background:var(--itf-success)}
+.qr-badge.fail{background:var(--itf-accent-deep)}
+.qr-badge small{font-size:13px;font-weight:700;opacity:.85}
+.qr-msg{font-size:20px;font-weight:800;color:var(--itf-primary-dark)}
+.qr-sub{font-size:13.5px;color:var(--itf-muted);max-width:760px;line-height:1.5}
+.qr-sections{display:flex;gap:10px;margin-top:2px}
+.qr-sec{width:150px;background:var(--itf-paper);border:1px solid var(--itf-line);border-radius:11px;padding:9px 12px;text-align:left}
+.qr-sec .sl{font-size:10.5px;font-weight:800;color:var(--itf-muted);text-transform:uppercase;letter-spacing:.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qr-sec .sb{height:6px;border-radius:3px;background:var(--itf-line);overflow:hidden;margin:6px 0 4px}
+.qr-sec .sb i{display:block;height:100%;background:var(--itf-primary)}
+.qr-sec .sv{font-size:11.5px;font-weight:700;color:var(--itf-ink)}
+.qr-actions{display:flex;gap:12px;margin-top:6px}
+.qr-note{font-size:12px;font-weight:700;color:var(--itf-accent-deep)}
+
+/* ── allunan albarkatu ── */
+.resources-screen{position:absolute;inset:0;background:var(--itf-surface);padding:22px 36px;display:flex;flex-direction:column}
+.resources-title{font-size:23px;font-weight:800;color:var(--itf-primary-dark)}
+.resources-lead{font-size:13.5px;color:var(--itf-muted);margin:4px 0 16px}
+.resources-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;min-height:0}
+.resource-card{background:var(--itf-paper);border:1px solid var(--itf-line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:7px;
+  box-shadow:0 2px 10px rgba(var(--itf-ink-rgb),.05);position:relative;overflow:hidden}
+.resource-card .rc-mark{position:absolute;top:12px;right:14px;height:24px;width:auto;opacity:.9}
+.resource-card .rc-ico{width:42px;height:42px;border-radius:11px;background:var(--itf-accent-soft);display:flex;align-items:center;justify-content:center}
+.resource-card .rc-ico svg{width:21px;height:21px;fill:none;stroke:var(--itf-accent-deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.resource-card .rc-name{font-size:15px;font-weight:800;color:var(--itf-primary-dark);padding-right:34px}
+.resource-card .rc-desc{font-size:12px;line-height:1.45;color:var(--itf-muted);flex:1}
+.resource-card .rc-dl{min-height:48px;border-radius:10px;background:var(--itf-primary);color:var(--itf-paper);text-decoration:none;
+  display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:800;transition:filter .15s}
+.resource-card .rc-dl:hover{filter:brightness(1.08)}
+.resource-card .rc-dl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div id="letterbox">
+  <div id="player">
+    <header id="brandBand">
+      <div class="lockup">
+        <img src="brand/kivtsd-logo.png" alt="KIVTSD">
+      </div>
+      <div class="band-title">Gabatarwa ga Tsarin Solar Photovoltaic</div>
+      <div class="band-code">Unit 04 · PWR/SPV/004/L1</div>
+    </header>
+    <main id="stage" aria-live="polite"></main>
+    <div id="outlinePanel" role="region" aria-labelledby="olTitle" aria-hidden="true">
+      <div class="ol-head">
+        <div><span class="ol-kicker">Tsarin sassa</span><h3 id="olTitle">Sashe</h3></div>
+        <span id="olCount"></span>
+        <button id="olClose" type="button" aria-label="Rufe tsarin sassa">&#215;</button>
+      </div>
+      <div class="ol-list" id="olList"></div>
+      <div class="ol-foot"><span>Danna allo don tsallaka zuwa gare shi — tsarin zai rufe bayan zaɓi.</span><span id="olVisited"></span></div>
+      <div class="ol-caret" id="olCaret"></div>
+    </div>
+    <footer id="jobStrip">
+      <button id="btnPrev" class="nav prev" aria-label="Allon da ya gabata">&#9664; Baya</button>
+      <div class="strip-mid">
+        <div class="chips" id="secChips" role="navigation" aria-label="Sassan unit"></div>
+        <div class="strip-status">
+          <span id="screenStatus">S01 · 1 / 42</span>
+          <div class="prog" aria-hidden="true"><i id="progFill"></i></div>
+          <span id="pctText">0%</span>
+        </div>
+      </div>
+      <div class="strip-right">
+        <button id="btnPlay" aria-label="Kunna bayanin murya" title="Kunna bayanin murya">
+          <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,3 20,12 6,21"/></svg>
+          <span id="playLabel">Kunna</span>
+        </button>
+        <button id="btnTranscript" aria-label="Nuna rubutaccen bayani" title="Nuna rubutu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>
+          Rubutu
+        </button>
+        <button id="btnNext" class="nav next" aria-label="Allo na gaba">Gaba &#9654;</button>
+      </div>
+    </footer>
+    <div id="transcriptOverlay" role="dialog" aria-modal="true" aria-label="Rubutaccen bayani">
+      <div class="transcript-panel">
+        <div class="transcript-head">
+          <div class="tt" id="transcriptTitle">Rubutu</div>
+          <button id="transcriptClose" aria-label="Rufe rubutu">&#10005;</button>
+        </div>
+        <div id="transcriptBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+/* Generated from ha-NG screens-all.json by gen_player_locale.js — do not hand-edit. */
+var UNIT_META = {"client_id":"kivtsd","project":"KIVTSD","trade_id":"solar-pv-installation-l1","unit":"U04","unit_code":"PWR/SPV/004/L1","unit_title":"Gabatarwa ga Tsarin Solar Photovoltaic","spine":"golden-42-L1 (owner directive 2026-11-17, parsed.json D6)","persona":"Master Danladi Yusuf, KIVTSD Master Trainer","voice":"Sadaltager","tts_model":"gemini-2.5-flash-preview-tts","design_system":"KIVTSD full-bleed cinematic training-bay chassis; single shield lockup; tokens from registry/clients/kivtsd/brand.json","authored":"2026-11-17","controlling_source":"parsed.json (IDD U04 editable master + TDS nine-field values + NOS PC extraction)"};
+var SCREENS = [{"id":"S01","n":1,"sec":"Farawa","secN":0,"type":"title","unit":"U04","title":"Gabatarwa ga Tsarin Solar Photovoltaic","lead":"Unit 04 — PWR/SPV/004/L1 · KIVTSD","plate":"content/plates-opt/S01-title-cover.jpg","pcs":[],"doc_ref":"S01"},{"id":"S02","n":2,"sec":"Farawa","secN":0,"type":"video","unit":"U04","title":"Barka da Zuwa daga Malamin Ka","lead":"Master Danladi Yusuf · KIVTSD Master Trainer","narration":"Barka da zuwa, abokina. Ni ne Danladi Yusuf, babban malamin horo a Cibiyar Horar da Sana'a da Ci gaban Ƙwarewa ta Jihar Kaduna. Fiye da shekara ashirin da biyar na yi aiki a wuraren solar a ko'ina cikin Najeriya, daga ƙananan aikan rufin gida har zuwa cikakkun wuraren horo. Wannan darasi zai koya maka yadda mataimakin solar na Mataki na 1 yake tunani da aiki. Za mu gane, mu shirya, mu tallafa, mu duba, mu kuma kai rahoto. Babu abin da ya wuce haka. Ka zauna tare da ni, ka yi a hankali, mu gina ėabi'un da ke kare lafiyar jama'a. Wannan ne dukan sirrin wannan sana'a.","video":"content/video/s02-mentor.mp4","pose":"pose1","pcs":[],"doc_ref":"S02"},{"id":"S03","n":3,"sec":"Farawa","secN":0,"type":"widget","unit":"U04","title":"Abin Da Za Ka Iya Yi","lead":"Sakamako huɗu, mataimaki ɗaya mai tsaro","narration":"Bari in nuna maka inda muke nufi. A ƙarshen wannan unit, za ka bayyana ma'anar makamashi mai sabuntawa, ka kuma gane manyan nau'ikansa. Za ka ambaci fasahohin rana guda biyu, ka bayyana abin da solar PV ke yi wa tattalin arzikin Najeriya da muhalli. Za ka gane damar aiki a sassa daban-daban na sarƙar ƙimar solar, daga samar da kaya zuwa shigarwa zuwa kulawa. Za ka kuma karanta manyan kalmomin solar kamar kW, kWh, MPPT, Voc da Isc a cikin manual da zanen haɗin waya. Sakamako huɗu, hanyoyin shaida huɗu. Babu wani ilimi a nan na kawai. Kowane sakamako yana ƙarewa da abin da mai tantancewa zai iya ganin ka yi.","widget":"content/widgets/itf-lo.js","plateData":{"kind":"learning-objectives","image":"content/plates-opt/S03-learning-outcomes.jpg","lead":"Abin da za ka iya yi bayan wannan unit","objectives":["Bayyana ma'anar makamashi mai sabuntawa, lissafa amfaninsa, ka gane manyan nau'ikansa: solar PV, solar thermal, wind turbine, geothermal da biomass/biogas.","Ambaci fasahohin makamashin rana guda biyu, bayyana tarihin solar PV da tasirinsa a Najeriya, ka haɗa kowane amfani da manufar tsarin da ta dace.","Gane damar aiki a sarƙar ƙimar solar PV, ka bayyana makomar masana'antar da fa'idodin tattalin arziki.","Lissafa da bayyana manyan kalmomin solar PV — kVA, kW, kWh, MPPT, Voc, Isc da sanannun fasahohin module — ka karanta su a manual ɗin mai ƙerawa da zanen haɗin waya."]},"pcs":["1.1","1.2","1.3","1.4","1.5","1.6","1.7","2.1","2.2","2.3","2.4","3.1","3.2","3.3","3.4"],"doc_ref":"S03"},{"id":"S04","n":4,"sec":"Farawa","secN":0,"type":"widget","unit":"U04","title":"Iyakarka a Matsayin Mataimakin Mataki na 1","lead":"Ka san ƙasarka kafin ka tsaya a kanta","narration":"Ka saurari wannan sosai, domin yana kare ranka da sunanka. A matsayin mataimakin Mataki na 1, kana kallo, gane abubuwa, shirya aiki, tallafawa, yin rikodi da kai rahoto. Kana aiki a ƙarƙashin kulawa kai tsaye, cikin umarni bayyananne. Ba ka haɗa waya mai caji. Ba ka gano lalacewar lantarki da kanka. Ba ka raba aiki mai caji da wuta, ba ka amincewa da zane-tsari, ba ka kunna tsarin aiki, ba ka sa hannu don amincewa da aiki. Idan wani abu bai bayyana ba ko ya wuce umarninka, ka tsaya ka kai rahoto ga shugaban aiki. Na ga ƙwararrun maza sun rasa yatsu saboda sun tsallake wannan layi. Iyaka ba hukunci ba ce. Ita ce shingen da ke kare makomarka.","widget":"content/widgets/itf-conceptual.js","plateData":{"kind":"conceptual","image":"content/plates-opt/S04-unit-boundary.jpg","lead":"Matsayinka a matsayin mataimakin solar PV na Mataki na 1","points":[{"q":"Abin da ZA KA iya yi","a":"Kallo, gane abubuwa, shiryawa, tallafawa, yin rikodi da kai rahoto — koyaushe a ƙarƙashin kulawa kai tsaye da cikin amintaccen umarni."},{"q":"Abin da BA ZA KA iya yi ba","a":"Haɗa waya mai caji, gano lalacewar lantarki da kanka, raba aiki mai caji da wuta, amincewa da zane-tsari, kunna tsarin aiki, ko sa hannu don amincewa da aikin da aka gama."},{"q":"Me ya sa iyaka ke da muhimmanci","a":"Tana kare ka, ƙungiyarka da jama'a. Idan wani abu bai bayyana ba ko ya wuce ikonka, ka tsaya ka kai rahoto ga shugaban aiki. Wannan ba rauni ba ne — sana'a ce."}]},"pcs":[],"doc_ref":"S04"},{"id":"S05","n":5,"sec":"Farawa","secN":0,"type":"video","unit":"U04","title":"Yadda Wannan Darasi Ke Tafiya","lead":"Sassa biyar, tsari ɗaya na katin aiki","narration":"Bari in jagorance ka ta tsarin wannan darasi. Muna tafiya cikin sassa biyar. Kowane sashe yana buɗewa da yanayin wurin aiki, sannan nunin aiki da za ka iya kallo mataki-mataki. Sannan yanayi na gaske inda dole ka zaɓa, taƙaitaccen bayanin ayyukan workshop, dubawa da ido, da ɗan gwajin ilimi. Ka danna maɓallin sauti idan ka shirya don jin muryata. Babu abin da ke motsi sai ka faɗa. Ka bi kowane sashe a hankali. A wannan sana'a, wanda ke gaggawa shi ne wanda ke maimaita aiki. Mu fara.","video":"content/video/s05-mentor.mp4","pose":"pose2","pcs":[],"doc_ref":"S05"},{"id":"S06","n":6,"sec":"Sashe na 1 — Makamashi Mai Sabuntawa da Albarkatun Rana","secN":1,"type":"widget","unit":"U04","title":"Yanayi — Ambaci Sunan Tushe Da Farko","lead":"Makamashi mai sabuntawa da albarkatun ranar Najeriya","narration":"Kafin mu taɓa kowane kayan aiki, mu tabbatar da tushe. Makamashi mai sabuntawa yana zuwa daga tushen da halitta ke mayar da shi da kanta — rana, iska, ruwa mai gudana, zafin ƙasa, da kayan shuka. Najeriya tana kusa da layin equator, don haka ranarmu tana da ƙarfi kuma tana dawwama kusan duk shekara. Shi ya sa solar ke da muhimmanci a nan. A wannan sashe za ka bayyana makamashi mai sabuntawa, ka lissafa inda muke amfani da shi — samar da wuta, dumama da sanyaya, da sufuri — ka kuma gane manyan nau'ikansa. Gane tushe shi ne farko a kowane aiki. Idan ba za ka iya ambaton sunan tushe ba, ba za ka iya tallafawa aikin cikin tsaro ba.","widget":"content/widgets/itf-conceptual.js","plateData":{"kind":"conceptual","image":"content/plates-opt/S06-renewable-context.jpg","lead":"Me ya sa gane tushe ke zuwa da farko","points":[{"q":"Ma'anar makamashi mai sabuntawa","a":"Makamashi daga tushen da halitta ke mayarwa da kanta: hasken rana, iska, ruwa mai gudana, zafin geothermal da biomass. Ba sa ƙarewa kamar yadda mai a tanki ke ƙarewa."},{"q":"Inda muke amfani da shi","a":"Manyan amfani uku: samar da wutar lantarki, dumama da sanyaya, da sufuri. A wuraren aiki na Najeriya za ka fi haɗuwa da wutar solar — solar PV, ƙaramin iska da biogas."},{"q":"Nau'ikan da dole ka gane","a":"Solar PV, solar thermal, wind turbine, geothermal da biomass/biogas. Ranar Najeriya mai ƙarfi da dawwama ta sa solar ya zama tushen da za ka fi tallafawa."}]},"pcs":["1.1","1.2","1.3"],"evidence":["SPV-L1-U04-EVID-01"],"doc_ref":"S05"},{"id":"S07","n":7,"sec":"Sashe na 1 — Makamashi Mai Sabuntawa da Albarkatun Rana","secN":1,"type":"widget","unit":"U04","title":"Nuni — Gane Tushen Makamashi Mai Sabuntawa","lead":"Shirya, tabbatar, gane tushe, duba, yi rikodi","plate_type":"procedural","variant_hint":"T","tds":"SPV-L1-U04-TDS01","narration":"Ka kalli teburin, abokina. Mataimakin yana karanta katin aiki da farko, domin umarni ya bayyana kafin wani abu ya motsa. Sannan yana duba kowane samfurin tushe mai lakabi da katin — rana, iska, ruwa, zafin ƙasa, kayan shuka. Yana faɗin sunan nau'in a bayyane ga shugaban aiki: solar PV, solar thermal, turbine na iska, geothermal, biomass. Yana duba gane shi da umarnin, sai nan take yake yin rikodi a takardar shaida. Motsi biyar: shirya, tabbatar, gane tushe, duba, yi rikodi. Kowane mataki yana kare na gaba. Ka lura: ba ya yin hasashe. Idan lakabi bai bayyana ba, yana tsayawa ya tambaya.","widget":"content/widgets/itf-demo.js","demo_brief":{"tds":"SPV-L1-U04-TDS01","pa":"SPV-L1-U04-PA01","steps":["Karanta katin aiki ka tabbatar da umarni tare da shugaban aiki","Duba samfuran tushe masu lakabi a teburin horon da aka raba da wuta","Ambaci sunan kowane nau'in makamashi mai sabuntawa: solar PV, solar thermal, wind turbine, geothermal, biomass/biogas","Duba gane tushen da katin aiki","Yi rikodin sakamako a takardar shaida mai kwanan wata"],"teach_points":["Gane tushe kafin aiki","Lakabi mara bayyana = tsaya ka tambaya","Yi rikodin abin da aka tabbatar kawai"],"safety":"Samfuran da aka raba da wuta, kayan kariya (PPE), shugaban aiki yana nan a kowane mataki"},"pcs":["1.1","1.2","1.3"],"evidence":["SPV-L1-U04-EVID-01"],"doc_ref":"S06"},{"id":"S08","n":8,"sec":"Sashe na 1 — Makamashi Mai Sabuntawa da Albarkatun Rana","secN":1,"type":"widget","unit":"U04","title":"Yanayi — Umarni Masu Cin Karo","lead":"CASE-01 · Taron tsare-tsaren gini","narration":"Ga wani yanayi da na gani sau da yawa. Kana taron tsare-tsaren ginin aiki. Katin aiki ya ce solar PV ne na ofishin wurin aiki. Amma wani babban ma'aikaci ya ce maka, kawai ka ɗauko ƙaramin turbine na iska maimakon, ya fi sauri. Ya fi ka girma, don haka kana jin matsi. Me za ka yi? Ka tuna ƙa'idarmu: umarni shi ne katin aiki, ba murya mafi ƙarfi ba. Ka tsaya, ka tabbatar da umarnin da ake sarrafawa tare da shugaban aiki, ka kuma kai rahoton cin karo. Aiki daidai yana kare tsaro da bibiyar shaida. Hanyar gajere tana haifar da sake aiki da haɗarin da ba a sarrafawa ba. Ka zaɓa yanzu, zan nuna maka sakamakon.","widget":"content/widgets/itf-case.js","interaction":"SPV-L1-U04-INT-01","case":"SPV-L1-U04-CASE-01","plateData":{"kind":"case","image":"content/plates-opt/S08-case-conflicting-instruction.jpg","lead":"Katin aiki ya ce abu ɗaya; babban ma'aikaci ya ce wani","situation":"A taron tsare-tsaren gini, amintaccen katin aiki ya bayyana solar PV na ofishin wurin aiki. Wani babban ma'aikaci ya ce ka kawo ƙaramin turbine na iska maimakon, domin ya fi sauri. Shugaban aiki yana teburin.","options":[{"text":"Tsaya, tabbatar da katin aiki tare da shugaban aiki, ka kai rahoton umarnin da ke cin karo.","safe":true,"why":"Daidai ne. Umarnin da ake sarrafawa shi ne katin aiki. Tabbatarwa da kai rahoto suna kare tsaro, inganci da bibiyar shaida — suna kuma riƙe ka cikin ikonka."},{"text":"Bi babban ma'aikaci — ya fi ƙwarewa, don haka dole ya zama daidai.","safe":false,"why":"Ba shi da tsaro. Ƙwarewa ba ta wuce amintaccen umarni ba. Aiki bisa canjin da ba a tabbatar ba yana haifar da sake aiki, haɗarin da ba a sarrafawa ba da shaidar da ba ta da inganci."},{"text":"Kawo tsare-tsaren biyu, bari shugaban aiki ya warware a wurin aiki.","safe":false,"why":"Ba shi da tsaro. Yin abin da ba a umarta ba yana motsa kayayyaki ba tare da iko ba, yana ɓata albarkatun da ake sarrafawa. Tabbatar da farko, yi aiki na biyu."}]},"pcs":["1.1","1.2","1.3"],"evidence":["SPV-L1-U04-EVID-01"],"doc_ref":"S07-S08"},{"id":"S09","n":9,"sec":"Sashe na 1 — Makamashi Mai Sabuntawa da Albarkatun Rana","secN":1,"type":"widget","unit":"U04","title":"Aikin Workshop — Gane Tushen Makamashi Mai Sabuntawa","lead":"PA01 · Minti 45 · EVID-01","narration":"Yanzu bayanin aikin workshop. A wannan aikin za ka gane tushen makamashi mai sabuntawa a wurin horo da aka shirya, a ƙarƙashin idon mai jagorantar horo. Shirye-shiryen suna nan: katin aikin da aka amince da shi, wayoyin da aka kewaye, samfurai masu lakabi, kayan kariya da takardun shaida. Aikinka shi ne tabbatar da umarni, shiryawa, yin gane tushe, duba sakamakon da ido, sannan yin rikodi da kai rahoto. Mai jagorantar horo yana tabbatar da kewayewar wuta da kayan kariya, yana nunawa da farko, sannan yana kula da atisayenka yana tambayoyi. Minti arba'in da biyar. Shaidar da ka tattara tana shiga EVID-01. Ka tuna: ka tsaya da zarar wani abu ya wuce ikon da aka ba ka na hukuma. Wannan ƙa'ida ba ta hutawa.","widget":"content/widgets/itf-conceptual.js","plateData":{"kind":"conceptual","image":"content/plates-opt/S09-workshop-pa01.jpg","lead":"PA01 — Gane Makamashi Mai Sabuntawa da Albarkatun Rana","points":[{"q":"Shirye-shiryen","a":"Kwaikwayon workshop ɗin solar na TVET a Najeriya: amintaccen katin aiki, wayoyin da aka kewaye, kayan aiki da samfurai masu lakabi, kayan kariya da takardun shaida."},{"q":"Aikinka","a":"Tabbatar da umarni, shirya, gane tushen a ƙarƙashin kulawa, duba sakamakon da ido, yi rikodi ka kai rahoto. Ka tsaya idan ya wuce iko."},{"q":"Mai jagorantar horo da shaida","a":"Mai jagorantar horo yana tabbatar da kewayewar wuta da kayan kariya, yana nunawa, yana kulawa da tambayoyi. Tattara bayanan kallo, tambaya-da-amsa da jerin dubawa mai kwanan wata na SPV-L1-U04-EVID-01. Tsawon lokaci: minti 45."}]},"pa":"SPV-L1-U04-PA01","pcs":["1.1","1.2","1.3"],"evidence":["SPV-L1-U04-EVID-01"],"doc_ref":"PA01"},{"id":"S10","n":10,"sec":"Sashe na 1 — Makamashi Mai Sabuntawa da Albarkatun Rana","secN":1,"type":"widget","unit":"U04","title":"Dubawa da Ido — Alamun Gane Tushe Daidai","lead":"Aikin da aka gama ba lallai ya zama daidai ba","narration":"Aikin da aka gama ba lallai ne ya zama daidai ba. Ka sake jin haka. Kafin ka kai rahoton gamawa, ka duba alamun da ido ke gani. Shin kowane samfuri yana ɗauke da lakabi bayyananne? Shin gane tushen da ka yi rikodi ya dace da katin aiki, nau'i-nau'i? Shin teburin yana da tsari, kayan aiki suna sarrafu, kayan kariya daidai ne? Idan wani abu bai dace ba, ba ka gano lalacewa kuma ba ka gyarawa. Kana kai rahoton rashin dacewa ga shugaban aiki, ka bar wanda ke da iko ya yi aiki. Dubawa ba shakka ba ce. Dubawa ita ce ɗabi'ar da ke bambanta mataimakin da mai tantancewa ke amincewa da shi da wanda dole ya kalla kowane minti.","widget":"content/widgets/itf-procedural.js","plateData":{"kind":"procedural","image":"content/plates-opt/S10-visual-check-id.jpg","lead":"Duba waɗannan alamun kafin ka kai rahoto","steps":["Kowane samfurin tushe yana ɗauke da lakabi bayyananne, daidai — babu tag da ya ɓace ko ya dushe.","Gane tushen da ka yi rikodi ya dace da katin aiki, nau'i-nau'i.","Teburin yana da tsari: kayan aiki suna sarrafu, kebul a tsare, kayan kariya daidai, kewayewar wuta a bayyane.","Ana kai rahoton kowane rashin dacewa ga shugaban aiki — ba kai ne za ka gano lalacewa ko ka gyara ba."]},"pcs":["1.1","1.2","1.3"],"evidence":["SPV-L1-U04-EVID-01"],"doc_ref":"S09"},{"id":"S11","n":11,"sec":"Sashe na 1 — Makamashi Mai Sabuntawa da Albarkatun Rana","secN":1,"type":"widget","unit":"U04","title":"Gwajin Ilimi — Sashe na 1","lead":"CK-01 · Yunkuri biyu · Hanyar EVID-01","narration":"Ƙaramin gwaji yanzu, don kulle sashen a zuciyarka. Tambayoyi uku kan makamashi mai sabuntawa: ma'anar, amfaninsa, da fasahohin rana guda biyu. Kana da yunkuri biyu. Idan ka rasa ɗaya, zan nuna maka ainihin ra'ayin da za ka sake dubawa — wannan gyaran ilimi ne, ba hukunci ba. Ka kuma saurare: wannan gwajin atisaye ne. Ba shaidar ƙwarewarka ba ce. Ainihin shaidarka ita ce abin da mai tantancewa zai gani kana yi a workshop. Ka amsa da gaskiya, abokina. Rasa da gaskiya yana koyar da kai fiye da hasashen da ya yi sa'a. Mu kulle wannan sashe.","widget":"content/widgets/itf-ck.js","ck":"SPV-L1-U04-CK-01","plateData":{"kind":"ck","attempts":2,"items":[{"type":"choice","text":"Wanne ne daga cikin waɗannan yake tushen makamashi mai sabuntawa?","options":["Solar PV","Injin dizal","Injin fetir","Wutar gawayi"],"answer":0,"feedback":"Solar PV yana amfani da hasken rana, wanda halitta ke mayarwa kullum. Dizal, fetir da gawayi man ne masu ƙarewa — da aka ƙone su, sun ƙare.","pc":"1.1"},{"type":"multi","text":"Zaɓi DUK amfanin makamashi mai sabuntawa da NOS ta ambata.","options":["Samar da wutar lantarki","Dumama da sanyaya","Sufuri","Ƙone gawayi don zafi"],"answer":[0,1,2],"feedback":"NOS ta lissafa amfani uku: samar da wutar lantarki, dumama da sanyaya, da sufuri. Gawayi ba mai sabuntawa ba ne.","pc":"1.2"},{"type":"choice","text":"Wanne nau'i biyu ne ke ambaton fasahohin makamashin rana guda biyu?","options":["Solar PV da solar thermal","Wind turbine da geothermal","Biomass da biogas","Solar PV da hybrid na dizal"],"answer":0,"feedback":"Solar PV yana mayar da haske kai tsaye zuwa wutar lantarki; solar thermal yana kama zafin rana. Duk biyu na rana ne, amma ayyukansu daban-daban ne.","pc":"1.4"}]},"pcs":["1.1","1.2","1.3","1.4"],"evidence":["SPV-L1-U04-EVID-01"],"doc_ref":"S10"},{"id":"S12","n":12,"sec":"Sashe na 2 — Amfanin Solar PV da Manufar Tsari","secN":2,"type":"widget","unit":"U04","title":"Yanayi — Fasahohi Biyu, Rana Ɗaya","lead":"Solar PV da solar thermal, da labarin solar na Najeriya","narration":"Rana tana ba mu kyautai biyu, muna girbe su ta hanyoyi daban-daban. Solar PV yana mayar da haske kai tsaye zuwa wutar lantarki. Solar thermal yana kama zafin rana don dumama ruwa, busharwa da sanyaya. Rana ɗaya, aiki daban — kada ka rikitar da su a katin aiki. A Najeriya, solar PV ya yi mana hidima shekaru da yawa: wutar ƙauyuka, hasumiyar sadarwa, janyo ruwa, fitilun titi. Yana ƙirƙirar ayyukan yi, yana rage kuɗin mai, yana kai wuta inda grid bai isa ba. Kuma yayin da yake aiki, ba ya fitar da hayaki kuma ba ya yin hayaniya. Wannan ne labarin tattalin arziki da muhalli da dole ka iya faɗa.","widget":"content/widgets/itf-conceptual.js","plateData":{"kind":"conceptual","image":"content/plates-opt/S12-two-technologies.jpg","lead":"Rana ɗaya, girbi daban-daban","points":[{"q":"Fasahohin rana guda biyu","a":"Solar PV yana mayar da haske kai tsaye zuwa wutar lantarki. Solar thermal yana kama zafi don dumama ruwa, busharwa da sanyaya. Ba a musayar su a katin aiki."},{"q":"Solar PV a Najeriya","a":"An yi amfani da shi shekaru da yawa wajen wutar ƙauyuka, hasumiyar sadarwa, janyo ruwa da fitilun titi — yana kai wuta inda grid bai isa ba."},{"q":"Tasirin tattalin arziki da muhalli","a":"Solar PV yana ƙirƙirar ayyukan yi a sarƙar ƙima, yana rage kuɗin mai, yana faɗaɗa damar samun wuta. A lokacin aiki ba ya fitar da hayaki kuma ba ya yin hayaniya — wuta mai tsafta da ke kare lafiya da dukiya."}]},"pcs":["1.4","1.5","1.6","1.7"],"evidence":["SPV-L1-U04-EVID-02"],"doc_ref":"S11"},{"id":"S13","n":13,"sec":"Sashe na 2 — Amfanin Solar PV da Manufar Tsari","secN":2,"type":"widget","unit":"U04","title":"Nuni — Haɗa Amfani da Tsarin Da Ya Dace","lead":"Manufa kafin kayan aiki","plate_type":"procedural","variant_hint":"T","tds":"SPV-L1-U04-TDS02","narration":"Ka kalli yadda mataimakin ke haɗa manufa da tsari. Yana karanta katin aiki: abokin ciniki yana buƙatar ruwan zafi na hostel, ba wutar lantarki ba. A teburin akwai samfurai biyu masu lakabi — module na PV da thermal collector. Yana ambaton sunan kowace fasaha, sannan yana haɗa amfanin da wadda ta dace. Ruwan zafi na nufin thermal. Wutar lantarki na nufin PV. Yana duba haɗawar da katin, yana tabbatarwa tare da shugaban aiki, yana yin rikodi. Ka ga tsarin: ba ya barin wani ɓangare ya bar teburin har sai manufarsa ta tabbata. Fasahar da ba ta dace ba a aiki ɓarna ce da ba za a iya gyarawa ba.","widget":"content/widgets/itf-demo.js","demo_brief":{"tds":"SPV-L1-U04-TDS02","pa":"SPV-L1-U04-PA02","steps":["Karanta katin aiki ka bayyana manufar abokin ciniki","Duba samfuran module na PV da thermal collector masu lakabi","Ambaci sunan kowace fasaha da aikinta: haske zuwa wuta vs kama zafi","Haɗa kowane katin amfani da fasahar da ta dace","Duba haɗawar da katin, tabbatar tare da shugaban aiki, yi rikodi"],"teach_points":["Manufa ce ke zaɓar fasaha","PV = wutar lantarki; thermal = zafi","Kada a yi musaya a katin aiki"],"safety":"Samfuran da aka raba da wuta, kayan kariya (PPE), shugaban aiki yana nan"},"pcs":["1.4","1.5","1.6","1.7"],"evidence":["SPV-L1-U04-EVID-02"],"doc_ref":"S12"},{"id":"S14","n":14,"sec":"Sashe na 2 — Amfanin Solar PV da Manufar Tsari","secN":2,"type":"widget","unit":"U04","title":"Yanayi — Hanyar Gajere Mara Tsaro","lead":"CASE-02 · Wurin shirya kayayyaki","narration":"A wurin shirya kayayyaki, ka sami modules na PV da thermal collectors a jere tare, lakabi suna fuskantar bango. Wani ma'aikaci ya ce, ɗauki kowane ɗayansu, duk suna amfani da rana, don haka abu ɗaya ne. Yanzu ka fi sani. Ba abu ɗaya ba ne. Hanyar gajere a nan ita ce motsa kayan da ba a tabbatar ba don gamsar da umarnin gaggawa. Matakin ka: gano karkacewar, riƙe kayan a sarrafe, ka kai rahoto ga shugaban aiki domin a tabbatar da lakabi da adadi kafin wani abu ya motsa. Aiki daidai yana kare inganci da bibiyar shaida. Hanyar gajere tana haifar da sake aiki, haɗarin da ba a sarrafawa ba da shaidar da ba ta da inganci. Ka zaɓa, abokina.","widget":"content/widgets/itf-case.js","case":"SPV-L1-U04-CASE-02","plateData":{"kind":"case","image":"content/plates-opt/S14-case-unsafe-shortcut.jpg","lead":"Kaya a cakude, lakabi a ɓoye, umarnin gaggawa","situation":"A wurin shirya kayayyaki, modules na PV da solar thermal collectors suna jere tare, lakabi suna fuskantar bango. Wani ma'aikaci ya ce ka ɗauki kowane ɗayansu zuwa wurin horo domin 'dukan suna amfani da rana'. Katin aiki ya bayyana modules na PV kawai.","options":[{"text":"Gano karkacewar, riƙe kayan a sarrafe, ka kai rahoto domin a tabbatar da lakabi da adadi kafin motsawa.","safe":true,"why":"Daidai ne. Ka gano haɗarin, ka kare mutane da dukiya, ka kai rahoto cikin ikonka. Kayan da aka tabbatar suna kare inganci da shaida."},{"text":"Ɗauki kayan saman da sauri — rana ɗaya ce, don haka kayan dole su zama ɗaya.","safe":false,"why":"Ba shi da tsaro. PV da thermal ayyuka daban-daban suke yi. Motsa kayan da ba a tabbatar ba yana haifar da sake aiki, haɗarin da ba a sarrafawa ba da shaidar da ba ta da inganci."},{"text":"Juya lakabin da kanka, ka yanke wanne ne wanne, ka motsa abin da ya yi kama da daidai.","safe":false,"why":"Ya wuce iko. Gane kaya bisa katin aiki mataki ne na tabbatarwa a ƙarƙashin kulawa, ba hukuncin kai ɗaya ba. Kai rahoto ka bar wanda ke da iko ya tabbatar."}]},"pcs":["1.4","1.5","1.6","1.7"],"evidence":["SPV-L1-U04-EVID-02"],"doc_ref":"S13"},{"id":"S15","n":15,"sec":"Sashe na 2 — Amfanin Solar PV da Manufar Tsari","secN":2,"type":"widget","unit":"U04","title":"Aikin Workshop — Amfani da Manufar Tsari","lead":"PA02 · Minti 45 · EVID-02","narration":"Bayanin workshop na biyu. A nan za ka yi atisayen amfani da manufar tsari a wurin horo da aka shirya. Katin aiki, wayoyin da aka kewaye, samfuran PV da thermal masu lakabi, kayan kariya, takardun shaida — duk sun shirya. Kana tabbatar da umarni, shiryawa, haɗa amfani da fasahohi a ƙarƙashin kulawa, duba sakamakon da ido, sannan yin rikodi da kai rahoto. Mai jagorantar horo yana nunawa da farko, yana kula da atisayenka, yana tambayar dalilanka, yana tabbatar da shaidar. Minti arba'in da biyar, tana shiga EVID-02. Idan manufa ba ta bayyana ba, tsaya ka tambaya. Tambayar da aka yi da wuri ta fi araha fiye da tsarin da aka shigar ba daidai ba. Wannan ne dukan darasin a nan.","widget":"content/widgets/itf-conceptual.js","plateData":{"kind":"conceptual","image":"content/plates-opt/S15-workshop-pa02.jpg","lead":"PA02 — Atisayen Amfanin Solar PV da Manufar Tsari","points":[{"q":"Shirye-shiryen","a":"Kwaikwayon workshop ɗin solar na TVET a Najeriya: amintaccen katin aiki, wayoyin da aka kewaye, samfuran PV da thermal masu lakabi, kayan kariya da takardun shaida."},{"q":"Aikinka","a":"Tabbatar da umarni, shirya, haɗa amfani da fasahar da ta dace a ƙarƙashin kulawa, duba sakamakon da ido, yi rikodi ka kai rahoto."},{"q":"Mai jagorantar horo da shaida","a":"Mai jagorantar horo yana tabbatar da kewayewar wuta da kayan kariya, yana nunawa, yana kulawa da tambayoyi. Tattara bayanan kallo, tambaya-da-amsa da aikin hannu mai kwanan wata na SPV-L1-U04-EVID-02. Tsawon lokaci: minti 45."}]},"pa":"SPV-L1-U04-PA02","pcs":["1.4","1.5","1.6","1.7"],"evidence":["SPV-L1-U04-EVID-02"],"doc_ref":"PA02"},{"id":"S16","n":16,"sec":"Sashe na 2 — Amfanin Solar PV da Manufar Tsari","secN":2,"type":"widget","unit":"U04","title":"Dubawa da Ido — Rarraba Amfanin","lead":"INT-02 · Danna don haɗa kowane aiki da fasaharsa","narration":"Yanzu idanunka za su yi aikin. A allo akwai ayyuka shida na gaske da za ka haɗu da su a Najeriya: wutar rufin asibiti, ruwan zafin hostel, fitilar titi, na'urar bushar da amfanin gona, famfon rijiyar borehole, da solar chiller. Ka danna kowane aiki, sannan ka danna fasahar da ke biyan sa — solar PV ko solar thermal. Ka tuna ƙa'idar: wutar lantarki na nufin PV, zafi na nufin thermal. Bayan kowane haɗawa zan gaya maka dalili, domin tunanin ya zauna a kanka, ba amsar kawai ba. Wannan shi ne dubawa da ido na wannan sashe. Rarraba duk shida daidai, ka tabbatar za ka iya karanta manufa kafin kayan aiki.","widget":"content/widgets/itf-classify.js","interaction":"SPV-L1-U04-INT-02","plateData":{"kind":"classify","image":"content/plates-opt/S16-classify-applications.jpg","lead":"Wutar lantarki na nufin PV. Zafi na nufin thermal.","bins":[{"id":"pv","label":"Solar PV"},{"id":"thermal","label":"Solar Thermal"}],"items":[{"text":"Wutar lantarki ta rufin asibiti","bin":"pv","why":"Asibitin yana buƙatar wutar lantarki — haske zuwa wuta shi ne aikin solar PV."},{"text":"Ruwan zafi na hostel","bin":"thermal","why":"Ruwan zafi kama zafi ne — solar thermal, ba PV ba."},{"text":"Fitilar titi ta solar","bin":"pv","why":"Fitilar tana aiki da wutar da aka ajiye daga module na PV."},{"text":"Na'urar bushar da amfanin gona ta solar","bin":"thermal","why":"Busharwa tana amfani da zafin rana kai tsaye — amfanin thermal."},{"text":"Famfon rijiyar borehole mai wutar solar","bin":"pv","why":"Injin famfon yana aiki da wutar PV."},{"text":"Solar absorption chiller","bin":"thermal","why":"Sanyaya ta absorption tana aiki da zafin da aka kama — fasahar thermal."}]},"pcs":["1.4","1.5","1.6","1.7"],"evidence":["SPV-L1-U04-EVID-02"],"doc_ref":"S14-S15"},{"id":"S17","n":17,"sec":"Sashe na 2 — Amfanin Solar PV da Manufar Tsari","secN":2,"type":"widget","unit":"U04","title":"Gwajin Ilimi — Sashe na 2","lead":"CK-02 · Yunkuri biyu · Hanyar EVID-02","narration":"Wurin duba na biyu. Tambayoyi huɗu kan fasahohi biyu, labarin solar na Najeriya, da tasirin tattalin arziki da muhalli. Yunkuri biyu, kowane rashin daidai zai mayar da kai ga ainihin ra'ayin, ba dukan sashe ba. Wannan atisaye ne na zuciyarka; hannayenka za su tabbatar da ƙwarewa a workshop. Ka yi tunani kamar mataimaki a wurin horo na gaske: me abokin ciniki ke buƙata, wace fasaha ce ke biyan sa, me kuma solar ke ba Najeriya a madadin? Ka amsa sarai da gaskiya. Haka ilimi ke zama ɗabi'a. Ka yi a hankali, abokina, ka amsa kamar ƙwararre.","widget":"content/widgets/itf-ck.js","ck":"SPV-L1-U04-CK-02","plateData":{"kind":"ck","attempts":2,"items":[{"type":"choice","text":"Abokin ciniki yana son ruwan zafi na hostel. Wace fasaha ce ke biyan wannan manufa?","options":["Solar thermal","Solar PV","Wind turbine","Biomass digester"],"answer":0,"feedback":"Ruwan zafi kama zafi ne — solar thermal. PV zai ba da wutar lantarki, ba zafi kai tsaye ba.","pc":"1.4"},{"type":"multi","text":"Zaɓi DUK hanyoyin da aka yi amfani da solar PV a Najeriya.","options":["Wutar ƙauyuka","Hasumiyar sadarwa","Janyo ruwa","Fitilun titi","Hakar gawayi"],"answer":[0,1,2,3],"feedback":"Solar PV ya yi wa Najeriya hidima a wutar ƙauyuka, sadarwa, janyo ruwa da fitilun titi shekaru da yawa. Hakar gawayi ba amfanin solar ba ne.","pc":"1.5"},{"type":"choice","text":"Wace fa'idar tattalin arziki ce ta tsarin solar PV?","options":["Suna ƙirƙirar ayyukan yi suna rage kuɗin mai","Suna buƙatar kai mai kullum","Suna aiki a birane kawai","Suna maye gurbin buƙatar kulawa"],"answer":0,"feedback":"Solar PV yana ƙirƙirar ayyukan yi a sarƙar ƙima yana rage kuɗin mai yayin da yake faɗaɗa damar samun wuta. Ba ya buƙatar kawo mai ko kaɗan.","pc":"1.6"},{"type":"choice","text":"Me yake gaskiya game da solar PV yayin da yake aiki?","options":["Ba ya fitar da hayaki kuma ba ya yin hayaniya","Yana fitar da hayaki kamar injin","Yana yin hayaniya har a buƙatar kariyar kunne","Yana ƙone mai a shiru"],"answer":0,"feedback":"A lokacin aiki, PV ba ya fitar da komai kuma ba ya yin hayaniya — wannan ne kyautarsa ga muhalli. Babu mai, babu hayaki, babu amo.","pc":"1.7"}]},"pcs":["1.4","1.5","1.6","1.7"],"evidence":["SPV-L1-U04-EVID-02"],"doc_ref":"S16"},{"id":"S18","n":18,"sec":"Sashe na 3 — Sarƙar Ƙimar Aikin Solar PV","secN":3,"type":"widget","unit":"U04","title":"Yanayi — Inda Ka Dace a Sarƙar","lead":"Ayyukan yi daga samar da kaya zuwa kulawa","narration":"Bari in nuna maka hanyar da ke gabanka. Solar PV ba aiki ɗaya ba ne — sarƙa ce. Ana ƙera kayan aiki ana samar da su, ana sayarwa ana rabawa, ana zana su cikin tsare-tsare, ana shigarwa, sannan ana kulawa da su shekaru. Kowane haɗi yana buƙatar mutane: masu ma'ajiya, technicians na sayarwa, mataimakan zane-tsari, masu shigarwa, ƙungiyoyin kulawa, masu horarwa. Kana shiga ta haɗin mataimaki, kuma wannan wuri mai ƙarfi ne na farawa. Kasuwar off-grid ta Najeriya tana ƙara girma, don haka sarƙar tana ƙara tsawo. Ni ma na fara ɗaukar kayan aiki kamar kai. Yau ina horar da mutanen da ke ɗaukar su. Sarƙar tana da wuri ga kowa wanda yake son koyonta yadda ya kamata.","widget":"content/widgets/itf-conceptual.js","plateData":{"kind":"conceptual","image":"content/plates-opt/S18-career-chain.jpg","lead":"Masana'anta ɗaya, ayyuka da yawa","points":[{"q":"Sarƙar ƙima","a":"Samar da kayan aiki, sayarwa da rabawa, zane-tsarin tsari, shigarwa, da aiki da kulawa. Kowane haɗi yana ɗaukar mutane masu ƙwarewa daban-daban."},{"q":"Ayyukan da za ka iya girma zuwa","a":"Mataimakin shigarwa yau; mai shigarwa, technician na kulawa, technician na sayarwa ko ma'ajiya, tallafin zane-tsari, da mai horarwa gobe. Sarƙar tana lada wa ma'aikata amintattu masu tsaro."},{"q":"Makoma da fa'idar tattalin arziki","a":"Buƙatar off-grid da wutar ajiya mai ƙaruwa a Najeriya tana ci gaba da faɗaɗa masana'antar. Solar yana rage kuɗin mai, yana ƙirƙirar ayyukan yi na gida, yana riƙe kuɗin wuta cikin al'umma."}]},"pcs":["2.1","2.2","2.3","2.4"],"evidence":["SPV-L1-U04-EVID-03"],"doc_ref":"S17"},{"id":"S19","n":19,"sec":"Sashe na 3 — Sarƙar Ƙimar Aikin Solar PV","secN":3,"type":"widget","unit":"U04","title":"Nuni — Haɗa Matsayi da Sarƙar","lead":"Kowane matsayi yana da wuri da iyaka","plate_type":"procedural","variant_hint":"S","tds":"SPV-L1-U04-TDS03","narration":"Ka kalli wurin horo. Shugaban aiki ya shimfiɗa katunan tasha biyar a teburin: samar da kaya, rabawa, zane-tsari, shigarwa, kulawa. Mataimakin yana karanta katin aiki, sannan yana yawo a sarƙar. A kowace tasha yana ambaton matsayin da ke aiki a can da abin da wannan matsayi zai iya yi da wanda ba zai iya ba. Mai ma'ajiya yana duba kaya; mai shigarwa yana ɗaura modules da haɗa waya a ƙarƙashin iko; ƙungiyar kulawa tana gwadawa da gyara. Yana haɗa kowane katin matsayi da tasharsa, yana duba taswirar da umarnin, yana yin rikodi. Ka lura: ba ya da'awar matsayin da ya wuce matakinsa. Sanin wurinka a sarƙar shi ne yadda za ka girma a cikinta.","widget":"content/widgets/itf-demo.js","demo_brief":{"tds":"SPV-L1-U04-TDS03","pa":"SPV-L1-U04-PA03","steps":["Karanta katin aiki ka tabbatar da aikin taswira","Yawo tashoshi biyar: samar da kaya, rabawa, zane-tsari, shigarwa, kulawa","Ambaci matsayin kowace tasha da iyakar ikonsa","Haɗa kowane katin matsayi da tasharsa","Duba taswirar da umarnin ka yi rikodi"],"teach_points":["Kowane haɗi yana ɗaukar mutane","Matsayi yana ɗauke da iyakokin iko","Girma yana bin amintaccen aiki mai tsaro"],"safety":"Wurin horon da aka raba da wuta, kayan kariya (PPE), shugaban aiki yana nan"},"pcs":["2.1","2.2","2.3","2.4"],"evidence":["SPV-L1-U04-EVID-03"],"doc_ref":"S18"},{"id":"S20","n":20,"sec":"Sashe na 3 — Sarƙar Ƙimar Aikin Solar PV","secN":3,"type":"widget","unit":"U04","title":"Yanayi — Karkacewar Kayan Aiki","lead":"CASE-03 · Wurin horon solar PV da aka kewaye","narration":"A wurin horon da aka kewaye, katin aiki ya bayyana MC4 connectors da daidai kayan crimping. Wani abokin aiki ya ba ka haɗin waya da aka murɗa maimakon. Zai riƙe, in ji shi, me ya sa za a ɓata lokaci wajen neman crimper? Ka san amsar. Hanyar da aka bayyana tana nan domin haɗin da aka murɗa yana lalacewa, yana yin zafi yana haifar da gobara. Matakin ka shi ne bin hanyar da aka bayyana, da neman jagora idan kayan aiki ya ɓace — ba yin na kanka ba. Kai rahoton rashin, riƙe wurin horo cikin tsaro, ka jira daidai kayan aiki. Aiki daidai yana kare inganci da bibiyar shaida. Hanyar gajere tana haifar da sake aiki da haɗarin da ba a sarrafawa ba. Ka zaɓa.","widget":"content/widgets/itf-case.js","case":"SPV-L1-U04-CASE-03","plateData":{"kind":"case","image":"content/plates-opt/S20-case-tool-deviation.jpg","lead":"An bayyana connector daidai; an bayar da hanyar gajere mara daidai","situation":"Katin aikin wurin horon da aka kewaye ya bayyana MC4 connectors da daidai kayan crimping. Crimper ya ɓace daga kit ɗin. Wani abokin aiki ya ba da haɗin waya da aka murɗa, yana cewa zai riƙe kuma zai adana lokaci.","options":[{"text":"Bi hanyar da aka bayyana: kai rahoton rashin crimper, nemi jagora, ka jira daidai kayan aiki.","safe":true,"why":"Daidai ne. Ka bi hanyar, ka nemi jagora cikin ikonka, ka riƙe aikin cikin tsaro da bibiya."},{"text":"Yi haɗin da aka murɗa — yana riƙewa, kuma wurin horon an kewaye shi ko yaya.","safe":false,"why":"Ba shi da tsaro. Haɗin da aka murɗa yana yin zafi yana lalacewa. Kewayewar yau ba ta sa munin haɗi ya zama mai tsaro gobe ba. Yin abin da ba a umarta ba ba a karɓa shi a wannan sana'a."},{"text":"Yi amfani da haɗin da aka murɗa yanzu ka rubuta shi domin shugaban aiki ya gyara daga baya.","safe":false,"why":"Ba shi da tsaro. Shigar da karkacewar da aka sani da kai rahoto daga baya har yanzu yana haifar da haɗarin da ba a sarrafawa ba da shaidar da ba ta da inganci. Tsaya kafin karkacewar, ba bayan ta ba."}]},"pcs":["2.1","2.2","2.3","2.4"],"evidence":["SPV-L1-U04-EVID-03"],"doc_ref":"S19"},{"id":"S21","n":21,"sec":"Sashe na 3 — Sarƙar Ƙimar Aikin Solar PV","secN":3,"type":"widget","unit":"U04","title":"Aikin Workshop — Gina Sarƙar Ƙima","lead":"PA03 + INT-03 · Danna matakai cikin tsari","narration":"Bayanin workshop na uku, da atisaye a ciki. A allo, matakan sarƙar ƙima biyar sun watse. Ka danna su cikin daidai tsari, daga samar da sassan naʼura zuwa aiki da kulawa. Tsarin yana da muhimmanci domin kowane mataki yana mika aiki ga na gaba — munin mika aiki a farko yana zama lalacewa a duk matakan da ke biye baya. Bayan ka gina sarƙar, aikin workshop ɗin kansa: haɗa matsayi da tashoshi a wurin horo da aka shirya a ƙarƙashin kulawa, duba sakamakon da ido, yi rikodi ka kai rahoto. Minti arba'in da biyar, tana shiga EVID-03. Ka gina sarƙar a nan da farko, domin hannayenka su riga su san hanya.","widget":"content/widgets/itf-sequence.js","interaction":"SPV-L1-U04-INT-03","pa":"SPV-L1-U04-PA03","plateData":{"kind":"sequence","image":"content/plates-opt/S21-sequence-value-chain.jpg","lead":"Danna matakai cikin tsarin da aiki ke gudana","items":["Samar da kayan aiki","Sayarwa da rabawa","Zane-tsarin tsari","Shigarwa","Aiki da kulawa"],"answer":[0,1,2,3,4],"feedback":"Daidai tsari: ana samar da kayan aiki, ana sayarwa ana rabawa, ana zana su cikin tsari, ana shigarwa, sannan ana aiki da su ana kulawa. Kowane mataki yana mika amintaccen aiki ga na gaba.","workshop":{"pa":"SPV-L1-U04-PA03","duration":"Minti 45","evidence":"SPV-L1-U04-EVID-03","action":"Haɗa matsayi da tashoshi a wurin horo da aka shirya a ƙarƙashin kulawa, duba sakamakon da ido, yi rikodi ka kai rahoto."}},"pcs":["2.1","2.2","2.3","2.4"],"evidence":["SPV-L1-U04-EVID-03"],"doc_ref":"S20-S21"},{"id":"S22","n":22,"sec":"Sashe na 3 — Sarƙar Ƙimar Aikin Solar PV","secN":3,"type":"video","unit":"U04","title":"Ra'ayin Malami — Girma a Cikin Sarƙar","lead":"Kalma daga wurin aiki","narration":"Bari in gaya maka abin da na gani da idona. Yara maza da suka fara a matsayin mataimaka, suna ɗaukar panels suna riƙe tsani, yanzu manyan masu shigarwa ne da masu horarwa. Me ya canza? Ba sa'a ba. Sun riƙe iyaka, sun yi tambayoyi, sun yi rikodin aikinsu da gaskiya, ba su bar girman kai ya tura su wuce ikonsu ba. Sarƙar solar a Najeriya tana ci gaba da girma. Akwai wuri gare ka. Amma masana'antar tana ɗaga ma'aikacin da za ta iya amincewa da shi, ba wanda ke yin hasashe ba. Ka zama wannan amintaccen ma'aikaci, abokina. Wannan ita ce hanya.","video":"content/video/s22-mentor.mp4","pose":"pose3","pcs":["2.1","2.2","2.3","2.4"],"doc_ref":"S22"},{"id":"S23","n":23,"sec":"Sashe na 3 — Sarƙar Ƙimar Aikin Solar PV","secN":3,"type":"widget","unit":"U04","title":"Gwajin Ilimi — Sashe na 3","lead":"CK-03 · Yunkuri biyu · Hanyar EVID-03","narration":"Wurin duba na uku. Tambayoyi huɗu kan sarƙar ƙima, ayyukan da ke cikinta, makomar masana'antar, da fa'idarta ta tattalin arziki. Yunkuri biyu kamar koyaushe. Idan ka rasa, sake duba ainihin ra'ayin ka dawo da ƙarfi. Ka tuna abin da wannan sashe ke koyarwa da gaske: ba kawai kana koyon kayan aiki da wayoyi ba. Kana koyon inda ka tsaya a masana'anta, da yadda za ka hau cikinta cikin tsaro. Mai tantancewa zai nemi wannan fahimtar a workshop. Ka amsa yanzu, mu ga abin da ya zauna a kanka. Sarƙar tana da wuri gare ka, abokina.","widget":"content/widgets/itf-ck.js","ck":"SPV-L1-U04-CK-03","plateData":{"kind":"ck","attempts":2,"items":[{"type":"sequence","text":"Danna matakan sarƙar ƙima cikin tsarin da aiki ke gudana.","items":["Shigarwa","Samar da kayan aiki","Aiki da kulawa","Sayarwa da rabawa","Zane-tsarin tsari"],"answer":[1,3,4,0,2],"feedback":"Samar da kaya da farko, sannan sayarwa da rabawa, zane-tsari, shigarwa, a ƙarshe aiki da kulawa.","pc":"2.1"},{"type":"choice","text":"Wanne matsayi ne na matakin shigarwa a sarƙar?","options":["Mai shigarwa yana ɗaura modules da haɗa waya a ƙarƙashin iko","Mai ma'ajiya yana karɓar kayan aiki","Technician na sayarwa yana bayar da kuɗin tsari","Mai zane-tsari yana ƙididdige array"],"answer":0,"feedback":"Mai shigarwa yana aiki a matakin shigarwa. Ma'ajiya, sayarwa da zane-tsari suna wasu haɗe-haɗen sarƙar.","pc":"2.2"},{"type":"choice","text":"Me ya sa makomar ayyukan yi a masana'antar solar ta Najeriya ke da ƙarfi?","options":["Buƙatar off-grid da wutar ajiya mai ƙaruwa tana faɗaɗa masana'antar","Solar yana maye gurbin kowace sana'a","Grid ya isa kowane ƙauye","Mai yana zama kyauta"],"answer":0,"feedback":"Buƙatar off-grid da wutar ajiya ta Najeriya tana ƙaruwa, don haka sarƙar ƙima tana ƙara matsayi.","pc":"2.3"},{"type":"multi","text":"Zaɓi DUK fa'idodin tattalin arziki na tsarin solar PV.","options":["Yana ƙirƙirar ayyukan yi na gida","Yana rage kuɗin mai","Yana riƙe kuɗin wuta cikin al'umma","Yana buƙatar kai dizal kullum"],"answer":[0,1,2],"feedback":"Solar yana ƙirƙirar ayyukan yi, yana rage kuɗin mai yana riƙe kuɗin wuta a gida. Ba ya buƙatar kawo dizal.","pc":"2.4"}]},"pcs":["2.1","2.2","2.3","2.4"],"evidence":["SPV-L1-U04-EVID-03"],"doc_ref":"S22"},{"id":"S24","n":24,"sec":"Sashe na 4 — Muhimman Kalmomin Solar PV","secN":4,"type":"widget","unit":"U04","title":"Yanayi — Harshen Lakabin Na'ura","lead":"kW, kWh, kVA, MPPT, Voc, Isc","narration":"Kowace sana'a tana da harshenta, solar ba ta bambanta ba. Ka saurari muhimmanci sau ɗaya, yadda ya kamata. kW shi ne ƙarfi — gudun yin aiki, kamar girman famfo. kWh shi ne makamashi — ƙarfi sau lokaci, kamar ruwan da ya cika tanki da gaske. kVA shi ne apparent power, abin da inverter dole ya ɗauka. MPPT ita ce hanyar bibiya da ke fitar da ƙarfi mafi yawa daga module. Voc shi ne ƙarfin wuta na open circuit; Isc ita ce current ɗin short circuit. Kuma modules suna zuwa da fasahohin monocrystalline, polycrystalline da thin-film. Waɗannan kalmomi suna kan lakabin na'ura da cikin manuals. Ka koya su a nan, workshop ɗin zai yi maka magana a fili.","widget":"content/widgets/itf-conceptual.js","plateData":{"kind":"conceptual","image":"content/plates-opt/S24-terminology-context.jpg","lead":"Kalmomin da za ka haɗu da su a kowane lakabin na'ura","points":[{"q":"Ƙarfi da makamashi","a":"kW shi ne ƙarfi — gudun yin aiki. kWh shi ne makamashi — ƙarfi sau lokaci. kVA shi ne apparent power, jimillar nauyin da inverter dole ya ɗauka."},{"q":"Kalmomin module da na'urar sarrafawa","a":"Voc shi ne ƙarfin wuta na open circuit; Isc ita ce current ɗin short circuit. MPPT (maximum power point tracking) ita ce hanyar da ke fitar da ƙarfi mafi yawa daga module. Fasahohin module: monocrystalline, polycrystalline, thin-film."},{"q":"Me ya sa kalmomin ke da muhimmanci","a":"Manuals ɗin masu ƙerawa da zanen haɗin waya an rubuta su da waɗannan kalmomi. Ka kuskura karanta rating ɗaya, ka kuskura girman dukan tsari. Kalmomi ƙwarewar tsaro ce, ba ƙamus na nuni ba."}]},"pcs":["3.1","3.2","3.3","3.4"],"evidence":["SPV-L1-U04-EVID-04"],"doc_ref":"S23"},{"id":"S25","n":25,"sec":"Sashe na 4 — Muhimman Kalmomin Solar PV","secN":4,"type":"widget","unit":"U04","title":"Nuni — Karanta Lakabin Na'ura","lead":"Wurin horon yana magana da ratings","plate_type":"procedural","variant_hint":"P","tds":"SPV-L1-U04-TDS04","narration":"Yanzu za mu karanta wurin horon da kansa. Wannan shi ne wurin horonmu — na'urar sarrafa caji ta MPPT, hybrid inverter, tarin batir. Mataimakin yana karanta katin aiki, sannan yana matsawa zuwa kowane lakabin na'ura. 60 amps a na'urar sarrafawa. 5 kilowatts a inverter. 12 volts, ɗari biyu amp-hours a kowane batir. Yana faɗin kowane rating a bayyane, yana ambaton sunan kalmar da ta dace, yana duba shi da guntun manual ɗin da ke tebur. Sai nan take yake yin rikodi. Lakabin na'ura alkawari ne daga mai ƙerawa. Aikinka shi ne karanta wannan alkawari daidai, ba kusan ba.","widget":"content/widgets/itf-demo.js","demo_brief":{"tds":"SPV-L1-U04-TDS04","pa":"SPV-L1-U04-PA04","steps":["Karanta katin aiki ka tabbatar da aikin karatu","Nemo kowane lakabin na'ura: na'urar sarrafa caji ta MPPT, hybrid inverter, tarin batir","Karanta kowane rating a bayyane: 60 A, 5 kW, 12 V 200 Ah","Haɗa kowane rating da kalmar da ta dace ta amfani da guntun manual","Duba da katin aiki ka yi rikodi a takardar shaida"],"teach_points":["Karanta daidai, ba kusan ba","Ratings na lakabin na'ura alkawuran mai ƙerawa ne","Guntun manual yana tabbatar da kalmar"],"safety":"Wurin horon da aka raba da wuta, kayan kariya (PPE), shugaban aiki yana nan","photo_anchor":"Owner-approved training-bay setting from brand/poses (labelled MPPT 60A controller, 5 kW hybrid inverter, 12V 200Ah battery bank)"},"pcs":["3.1","3.2","3.3","3.4"],"evidence":["SPV-L1-U04-EVID-04"],"doc_ref":"S24"},{"id":"S26","n":26,"sec":"Sashe na 4 — Muhimman Kalmomin Solar PV","secN":4,"type":"widget","unit":"U04","title":"Yanayi — Sakamakon Da Ba A Zato Ba","lead":"CASE-04 · Tashar haɗin gwiwa da abokin ciniki a wurin aiki","narration":"A tashar haɗin gwiwa, abokin ciniki yana jira. Ka duba lakabin inverter: 5 kW. Amma takardar abokin ciniki ta ce 5 kVA. Wani abokin aiki ya yi watsi da shi — abu ɗaya ne, rubuta ka ci gaba. Ba abu ɗaya ba ne, kuma yanzu ka sani. kW da kVA suna auna abubuwa daban-daban. Wannan sakamako ne da ba a zato ba, kuma aikinka a bayyane yake: yi rikodin shaida daidai yadda aka samu, ka kai rahoton rashin daidaituwa ga shugaban aiki. Kada ka daidaita shi da kanka, kada ka sa hannu a kan wani abu. Aiki daidai yana kare bibiyar shaida da amincin abokin ciniki. Hanyar gajere tana haifar da shaidar da ba ta da inganci. Ka zaɓa.","widget":"content/widgets/itf-case.js","case":"SPV-L1-U04-CASE-04","plateData":{"kind":"case","image":"content/plates-opt/S26-case-unexpected-result.jpg","lead":"Lakabin na'ura da takardar abokin ciniki sun sha bamban","situation":"A tashar haɗin gwiwa da abokin ciniki, lakabin inverter yana karatu 5 kW yayin da takardar abokin ciniki ta ce 5 kVA. Wani abokin aiki ya ce abu ɗaya ne yana tura ka ka rubuta ka ci gaba. Ana iya kiran shugaban aiki a waya.","options":[{"text":"Yi rikodin rashin daidaituwa daidai yadda aka samu, ka kai rahoto ga shugaban aiki kafin a sa hannu a kan wani abu.","safe":true,"why":"Daidai ne. Ka yi rikodin shaida ta gaskiya, ka kai rahoto fiye da ikonka. kW da kVA abubuwa ne daban-daban; wanda aka ba iko kawai zai iya daidaita su."},{"text":"Rubuta 5 kVA don ya dace da takardar abokin ciniki — dole abokin ciniki ya zama daidai.","safe":false,"why":"Ba shi da tsaro. Yin rikodin abin da ba ka gani ba yana ƙirƙirar shaidar ƙarya. Lakabin na'ura shi ne gaskiyar zahiri; dole a kai rahoton rashin daidaituwa, ba a ɓoye shi ba."},{"text":"Auna matsakaicin lambobin biyu ka rubuta 5 — zai gamsar da takardun biyu.","safe":false,"why":"Ba shi da tsaro. Ƙirƙirar lamba ƙarya ce. Shaida dole ta nuna abin da aka samu da gaske, tare da kai rahoton bambanci ta hanyar da ta dace."}]},"pcs":["3.1","3.2","3.3","3.4"],"evidence":["SPV-L1-U04-EVID-04"],"doc_ref":"S25"},{"id":"S27","n":27,"sec":"Sashe na 4 — Muhimman Kalmomin Solar PV","secN":4,"type":"widget","unit":"U04","title":"Aikin Workshop — Atisayen Kalmomi da Alamomi","lead":"PA04 · Minti 45 · EVID-04","narration":"Bayanin workshop na huɗu. A nan za ka yi atisayen kalmomi da alamomi a kan lakabin na'ura na gaske da guntayen manual. An shirya wurin horon: katin aiki, wayoyin da aka kewaye, kayan aiki masu lakabi, kayan kariya, takardun hujja. Za ka tabbatar da umarni, ka karanta ka bayyana kalmomin a ƙarƙashin kulawa, ka haɗa alamomi da ma'anonsu, ka duba sakamakon da ido, sannan ka yi rikodi ka kai rahoto. Mai jagorantar horo yana nuna hanyar karatu, yana kula da atisayenka, yana tambayarka kan kowace kalma. Minti arba'in da biyar, yana shiga EVID-04. Karanta daidai. A wannan sana'a, kusan daidai yake da kuskure. Mai tantancewa zai gode maka wata rana.","widget":"content/widgets/itf-conceptual.js","plateData":{"kind":"conceptual","image":"content/plates-opt/S27-workshop-pa04.jpg","lead":"PA04 — Atisayen Muhimman Kalmomin Solar PV da Alamomi","points":[{"q":"Shirye-shiryen","a":"Kwaikwayon workshop ɗin solar na TVET a Najeriya: amintaccen katin aiki, wayoyin da aka kewaye, kayan aiki masu lakabi da lakabin na'ura, guntayen manual, kayan kariya da takardun shaida."},{"q":"Aikinka","a":"Tabbatar da umarni, karanta da bayyana kalmomi a ƙarƙashin kulawa, haɗa alamomi da ma'anoni, duba sakamakon da ido, yi rikodi ka kai rahoto."},{"q":"Mai jagorantar horo da shaida","a":"Mai jagorantar horo yana tabbatar da kewayewar wuta da kayan kariya, yana nunawa, yana kulawa da tambayoyi. Tattara bayanan kallo, tambaya-da-amsa da aikin da aka yi mai kwanan wata na SPV-L1-U04-EVID-04. Tsawon lokaci: minti 45."}]},"pa":"SPV-L1-U04-PA04","pcs":["3.1","3.2","3.3","3.4"],"evidence":["SPV-L1-U04-EVID-04"],"doc_ref":"PA04"},{"id":"S28","n":28,"sec":"Sashe na 4 — Muhimman Kalmomin Solar PV","secN":4,"type":"widget","unit":"U04","title":"Dubawa da Ido — Duba Lakabin Na'ura","lead":"INT-04 · Danna filin da kowace tambaya ke nema","narration":"Idanu kan lakabin na'ura, abokina. Zan nemi rating, kai kuma ka danna ainihin filin da ke amsa shi a lakabin module. Ƙarfin wuta na open circuit. Current ɗin short circuit. Ƙarfi mafi girma. Hanyar bibiya a lakabin na'urar sarrafawa. Kowanne danna shi ne yanke shawara, zan gaya maka me ya sa filin ya zama daidai ko kuskure. Wannan ita ce hanyar da mai tantancewa zai gwada ka a workshop: ba haddar ma'anoni ba, sai gano gaskiya a lakabi da sauri daidai. Ka kwantar da hankalinka. Karatu a hankali ya fi hasashen sauri a kowane lokaci.","widget":"content/widgets/itf-hotspot.js","interaction":"SPV-L1-U04-INT-04","plateData":{"kind":"hotspot","image":"content/plates-opt/S28-nameplate-inspection.jpg","lead":"Danna filin da ke amsa kowace tambaya","spots":[{"id":"voc","x":8,"y":18,"w":38,"h":16,"label":"Voc 49.5 V","why":"Voc shi ne ƙarfin wuta na open circuit — ƙarfin wutar module lokacin da ba a haɗa nauyi ba."},{"id":"isc","x":8,"y":40,"w":38,"h":16,"label":"Isc 13.9 A","why":"Isc ita ce current ɗin short circuit — wutar da ke gudana lokacin da aka haɗa ƙarshen wayoyi ba tare da nauyi ba."},{"id":"pmax","x":54,"y":18,"w":38,"h":16,"label":"Pmax 550 W","why":"Pmax shi ne ƙarfi mafi girma da module ke bayarwa a wurinsa na ƙarfi mafi girma (maximum power point)."},{"id":"mppt","x":54,"y":40,"w":38,"h":16,"label":"MPPT 60 A","why":"MPPT ita ce hanyar bibiya; lakabin na'urar sarrafawa yana nuna current ɗin da aka ƙididdige mata."}],"tasks":[{"ask":"Danna ƙarfin wuta na open circuit.","spot":"voc"},{"ask":"Danna current ɗin short circuit.","spot":"isc"},{"ask":"Danna rating na ƙarfi mafi girma.","spot":"pmax"},{"ask":"Danna lakabin hanyar bibiya na na'urar sarrafawa.","spot":"mppt"}]},"pcs":["3.1","3.2","3.3","3.4"],"evidence":["SPV-L1-U04-EVID-04"],"doc_ref":"S26-S27"},{"id":"S29","n":29,"sec":"Sashe na 4 — Muhimman Kalmomin Solar PV","secN":4,"type":"widget","unit":"U04","title":"Gwajin Ilimi — Sashe na 4","lead":"CK-04 · Yunkuri biyu · Hanyar EVID-04","narration":"Wurin duba na huɗu, gwajin harshe. Tambayoyi huɗu: lissafa muhimmman kalmomi, bayyana su, karanta su a manual ɗin mai ƙerawa, da amfani da su a zanen haɗin waya. Yunkuri biyu. Idan kalma ta ɓace, sake duba ma'anarta ka dawo. Waɗannan kalmomi kayan aiki ne da ba za ka iya ɗauka a akwatin kayan aiki ba, amma za ka yi amfani da su kowace rana a rayuwarka ta solar. Mai tantancewa zai nuna lakabin na'ura ya neme ka ka karanta shi. Bayan wannan wurin duba, ya kamata ka iya amsawa ba tare da tsoro ba. Mu gani. Kalmomin kayan aikinka ne yanzu.","widget":"content/widgets/itf-ck.js","ck":"SPV-L1-U04-CK-04","plateData":{"kind":"ck","attempts":2,"items":[{"type":"multi","text":"Zaɓi DUK muhimmman kalmomin solar PV da NOS ta ambata.","options":["kVA","kW","kWh","MPPT","Voc","Isc","RPM"],"answer":[0,1,2,3,4,5],"feedback":"NOS ta lissafa kVA, kW, kWh, MPPT, Voc da Isc, tare da sanannun fasahohin module. RPM kalmar inji ce, ba rating na PV ba.","pc":"3.1"},{"type":"choice","text":"Me kWh ke aunawa?","options":["Makamashi — ƙarfi sau lokaci","Ƙarfi — gudun yin aiki","Ƙarfin wuta a open circuit","Current a short circuit"],"answer":0,"feedback":"kWh makamashi ne: kilowatt ɗaya na tsawon awa ɗaya. kW shi ne gudun; kWh shi ne yawan da aka bayar.","pc":"3.2"},{"type":"choice","text":"A manual ɗin mai ƙerawa, Voc yana gaya maka…","options":["ƙarfin wutar module lokacin da ba a haɗa nauyi ba","current ɗin module a cikakken nauyi","ƙarfin ajiyar batir","ingancin inverter"],"answer":0,"feedback":"Voc shi ne ƙarfin wuta na open circuit — ana aunawa lokacin da babu abin da ke jan current. Shi ne ƙarfin wuta mafi girma da module ke nunawa.","pc":"3.3"},{"type":"choice","text":"Me ya sa kalmomi ke da muhimmanci wajen karanta zanen haɗin waya?","options":["Alamomi da ratings na zane an rubuta su da waɗannan kalmomi, don haka kuskuren karanta ɗaya yana kuskura girman tsari","Zane yana amfani da hotuna kawai, babu kalmomi","Kalmomi ado ne na zaɓi","Injiniyoyi kawai ke buƙatar kalmomin"],"answer":0,"feedback":"Zanen haɗin waya yana lakanta kowane rating da alama da kalmomin PV. Ka kuskura karanta Voc ko Isc, ka kuskura girman kariya da wayoyi — al'amarin tsaro ne, ba al'amarin rubutu ba.","pc":"3.4"}]},"pcs":["3.1","3.2","3.3","3.4"],"evidence":["SPV-L1-U04-EVID-04"],"doc_ref":"S28"},{"id":"S30","n":30,"sec":"Sashe na 5 — Haɗawa da Miƙa Aiki","secN":5,"type":"widget","unit":"U04","title":"Yanayi — Haɗa Sassan Wuri Guda","lead":"Ƙa'ida ɗaya ta ratsa dukan unit","narration":"Mun yawo sassa huɗu, yanzu za mu ɗaure su zama ɗabi'a ɗaya. Gane tushe da farko. Duba umarni. Shirya cikin tsaro. Aiwatar da aikinka kawai cikin matsayinka na mataimaki. Kai rahoton duk abin da ba ka tabbatar ba. Wannan ƙa'ida ɗaya ta ratsa gane makamashi mai sabuntawa, haɗa amfani, sarƙar ayyukan yi, da harshen lakabin na'ura. A wannan sashe na ƙarshe za ka yi atisayen miƙa aiki — lokacin da aikinka ya zama alhakin wani. Miƙa aiki mai kyau na gaskiya ne, cikakke, mai kwanan wata. Yana gaya wa mutum na gaba daidai abin da aka yi, abin da aka duba, da abin da ya rage. Haka aminci ke tafiya a sarƙar.","widget":"content/widgets/itf-conceptual.js","plateData":{"kind":"conceptual","image":"content/plates-opt/S30-integration-context.jpg","lead":"Babbar ƙa'idar unit","points":[{"q":"Ƙa'ida ɗaya, sassa huɗu","a":"Gane tushe da farko, duba umarni, shirya cikin tsaro, yi aiki kawai cikin matsayin mataimaki da aka ba ka, ka kai rahoton duk abin da ba ka tabbatar ba."},{"q":"Me ne miƙa aiki","a":"Lokacin da aikinka ya zama alhakin wani mutum. Dole ya zama na gaskiya, cikakke, mai kwanan wata — abin da aka yi, abin da aka duba, abin da ya rage."},{"q":"Me ya sa haɗawa ke da muhimmanci","a":"Mai tantancewa ba ya gwada gaskiyoyi daban-daban. Yana kallon dukan ɗabi'ar tana tafiya daga farko zuwa ƙarshe: gane tushe, shirya, tallafa, duba, yi rikodi, kai rahoto."}]},"pcs":["1.1","1.2","1.3","1.4","1.5","1.6","1.7","2.1","2.2","2.3","2.4","3.1","3.2","3.3","3.4"],"evidence":["SPV-L1-U04-EVID-01","SPV-L1-U04-EVID-02","SPV-L1-U04-EVID-03","SPV-L1-U04-EVID-04"],"doc_ref":"S29"},{"id":"S31","n":31,"sec":"Sashe na 5 — Haɗawa da Miƙa Aiki","secN":5,"type":"widget","unit":"U04","title":"Nuni — Kammala Miƙa Aiki","lead":"Duba, yi rikodi, kai rahoto, miƙa aiki","plate_type":"procedural","variant_hint":"S","tds":null,"narration":"Ka kalli tashar miƙa aiki. Mataimakin yana kammala aikin tallafinsa, sannan yana gudanar da dubawar da ido: lakabi daidai, tebur a tsare, kayan aiki a ƙidaya, kewayewar wuta tana nan har yanzu. Yana buɗe takardar shaida yana yin rikodin abin da ya yi, umarnin da ya bi, da sakamakon da ya duba. Yana sa kwanan wata yana sa hannunsa — ba na shugaban aiki ba. Sannan yana kiran shugaban aiki, yana kai rahoto a bayyane, yana miƙa takardar. Inda wani abu ya rage a buɗe, yana faɗinsa a fili. Babu giɓi a ɓoye. Shugaban aiki yana dubawa yana karɓa. Wannan shi ne cikakken miƙa aiki: na gaskiya, a bayyane, kuma ana iya bibiyarsa daga mataki na farko zuwa na ƙarshe.","widget":"content/widgets/itf-demo.js","demo_brief":{"source":"IDD integration band + CASE-05 (no fifth TDS exists; D1/D6)","steps":["Gudanar da dubawar da ido: lakabi, tebur, kayan aiki, yanayin kewayewar wuta","Yi rikodin abin da aka yi, umarnin da aka bi, da sakamakon da aka duba","Sa kwanan wata da hannu a takardar shaida a matsayin mataimaki","Kai rahoto a bayyane ga shugaban aiki, ka faɗi duk abin da ya rage a buɗe","Miƙa takardar; shugaban aiki yana dubawa yana karɓa"],"teach_points":["Na gaskiya, cikakke, mai kwanan wata","Ana faɗin abubuwan da ke buɗe, ba a ɓoye su","Mataimaki yana sa hannu a matsayin mataimaki — ba maimakon shugaban aiki ba"],"safety":"Wurin horon da aka raba da wuta, kayan kariya (PPE), shugaban aiki yana nan a miƙa aiki"},"pcs":["1.1","1.2","1.3","3.1","3.2"],"evidence":["SPV-L1-U04-EVID-01","SPV-L1-U04-EVID-04"],"doc_ref":"S29-S30"},{"id":"S32","n":32,"sec":"Sashe na 5 — Haɗawa da Miƙa Aiki","secN":5,"type":"widget","unit":"U04","title":"Yanayi — Miƙa Aiki Mara Cika","lead":"CASE-05 · Tashar miƙa aiki da duba shaida","narration":"A tashar duba shaida, takardar miƙa aikin abokin aikinka ta kusa cika. Kusa. Kwanan wata ba ya nan, ginshiƙin haɗin PC babu komai. Ya ce, mika ta haka, mai tantancewa zai fahimta. Ka koyi abin da ya fi haka. Shaidar da ba ta da kwanan wata da haɗin PC ba za a iya tabbatarwa ba, kuma shaidar da ba za a iya tabbatarwa ba mara inganci ce. Matakin ka: kammala dubawar da ido da rahoton miƙa aiki yadda ya kamata — sa kwanan wata, cika haɗin PC, faɗi abin da ya rage a buɗe — kafin a mika wani abu. Aiki daidai yana kare bibiyar shaida da ci gaban shirin. Hanyar gajere tana haifar da shaida mara inganci. Ka zaɓa, abokina.","widget":"content/widgets/itf-case.js","case":"SPV-L1-U04-CASE-05","plateData":{"kind":"case","image":"content/plates-opt/S32-case-incomplete-handover.jpg","lead":"Takardar da ta kusa cika takarda ce mara cika","situation":"A tashar miƙa aiki da duba shaida, takardar abokin aiki ba ta da kwanan wata da ginshiƙin haɗin PC. Yana tura ka ka mika ta yadda take domin mai tantancewa zai fahimta. An rufe karɓar takardu cikin minti goma.","options":[{"text":"Kammala dubawar da ido da rahoton miƙa aiki: ƙara kwanan wata, cika haɗin PC, faɗi abubuwan da ke buɗe, sannan ka mika.","safe":true,"why":"Daidai ne. Ka kammala dubawa da rahoto cikin matsayinka. Shaida mai kwanan wata da haɗin PC ana iya tabbatarwa — haka take zama mai inganci."},{"text":"Mika ta yadda take — mai tantancewa ya san an yi aikin yau.","safe":false,"why":"Shaida mara inganci. Ba tare da kwanan wata da haɗin PC ba, mai tantancewa ba zai iya tabbatar da gaskiyarta ko cikonta ba. Ilimin da aka zata ba shaida ba ne."},{"text":"Cika kwanan watan jiya daga tunani don takardar ta yi kama da cikakkiya.","safe":false,"why":"Ƙirƙirar ƙarya. Kwanan wata da aka yi hasashe yana ƙaryata rikodi. Shaida dole ta zama ta gaskiya kuma ta zamani — kai rahoton giɓi maimakon ƙirƙirar lamba."}]},"pcs":["1.1","1.2","1.3"],"evidence":["SPV-L1-U04-EVID-01"],"doc_ref":"S29"},{"id":"S33","n":33,"sec":"Sashe na 5 — Haɗawa da Miƙa Aiki","secN":5,"type":"widget","unit":"U04","title":"Aikin Workshop — Shirye-Shiryen Haɗewa","lead":"Ayyuka huɗu duka, mataimaki ɗaya a shirye","narration":"Wannan shi ne bayanin shirye-shiryen dukan ranar workshop. Ayyuka huɗu suna jiran ka: gane tushe, haɗa amfani, taswirar sarƙar ƙima, da atisayen kalmomi. Kowanne yana tafiya minti arba'in da biyar a ƙarƙashin kulawa kai tsaye, kowanne yana shiga hanyar shaidarsa. Kafin ka fara kowanne, tabbatar da abubuwa biyar: umarni a bayyane yake, wurin horo an kewaye shi kuma yana da tsaro, kayan kariyarka daidai ne, kayan aiki da kayayyaki sun dace da katin aiki, kuma takardar shaidarka a shirye take. Idan ɗaya daga cikin biyar ya kasa, ka tsaya ka kai rahoto. Ka fara kawai lokacin da duk komai a shirye yake. Wannan jumla ita ce bambanci tsakanin ƙwararre da mai hasashe.","widget":"content/widgets/itf-conceptual.js","plateData":{"kind":"conceptual","image":"content/plates-opt/S33-integrated-readiness.jpg","lead":"PA01–PA04 · Minti 45 kowanne · hanyoyin shaida huɗu","points":[{"q":"Ayyukan huɗu","a":"PA01 gane tushe (EVID-01), PA02 amfani da manufa (EVID-02), PA03 taswirar sarƙar ƙima (EVID-03), PA04 kalmomi da alamomi (EVID-04)."},{"q":"Dubawar shirye-shirye biyar","a":"Umarni a bayyane; wurin horo an kewaye kuma yana da tsaro; kayan kariya daidai; kayan aiki da kayayyaki sun dace da katin aiki; takardar shaida a shirye. Duk wani kasa = tsaya ka kai rahoto."},{"q":"Iyakar tana nan dukan rana","a":"Babu haɗin waya mai wuta, babu binciken kai, babu sa hannun ƙarshe. Kowane aiki yana cikin matsayin mataimakin Mataki na 1 a ƙarƙashin kulawa kai tsaye."}]},"pa":"SPV-L1-U04-PA01","pcs":["1.1","1.2","1.3","1.4","1.5","1.6","1.7","2.1","2.2","2.3","2.4","3.1","3.2","3.3","3.4"],"evidence":["SPV-L1-U04-EVID-01","SPV-L1-U04-EVID-02","SPV-L1-U04-EVID-03","SPV-L1-U04-EVID-04"],"doc_ref":"S30"},{"id":"S34","n":34,"sec":"Sashe na 5 — Haɗawa da Miƙa Aiki","secN":5,"type":"widget","unit":"U04","title":"Dubawa da Ido — Rahoton Miƙa Aiki","lead":"Na gaskiya, cikakke, mai kwanan wata, abin tabbatarwa","narration":"Dubawar da ido ta ƙarshe a unit. Ka kalli rahoton miƙa aiki yadda mai tantancewa zai kalle shi. An yi rikodin kowane aiki tare da umarnin da ya bi? An faɗi sakamakon da aka duba a fili, gami da duk abin da ya rage a buɗe? Takardar tana da kwanan wata da hannun mutum da ya dace — kai a matsayin mataimaki, shugaban aiki a matsayin shugaban aiki? Ginshiƙin haɗin PC yana nuna ainihin ma'aunin da aikin ke tallafawa? Idan wata amsa a'a ce, miƙa aikin bai cika ba. Gyara rikodin, ba labarin ba. Rahoton da mai tantancewa zai iya tabbatarwa ya fi aiki cikakke da babu wanda zai iya tabbatarwa.","widget":"content/widgets/itf-procedural.js","plateData":{"kind":"procedural","image":"content/plates-opt/S34-handover-report-check.jpg","lead":"Karanta rahoton yadda mai tantancewa zai karanta shi","steps":["Kowane aikin da aka yi rikodi yana ambaton umarnin da ya bi.","An faɗi sakamakon da aka duba a fili, gami da duk abin da ya rage a buɗe.","Takardar tana da kwanan wata da hannu: mataimaki a matsayin mataimaki, shugaban aiki a matsayin shugaban aiki.","Ginshiƙin haɗin PC yana nuna ainihin ma'aunin da aikin ke tallafawa.","Ana gyara duk wani giɓi a rikodi kafin mikawa — ba a ɓoye shi ba."]},"pcs":["1.1","1.2","1.3","3.1","3.2"],"evidence":["SPV-L1-U04-EVID-01","SPV-L1-U04-EVID-04"],"doc_ref":"S29"},{"id":"S35","n":35,"sec":"Sashe na 5 — Haɗawa da Miƙa Aiki","secN":5,"type":"widget","unit":"U04","title":"Gwajin Ilimi — Haɗawa","lead":"CK-05 · Yunkuri biyu · An ɗaure da CASE-05","narration":"Wurin duban haɗawa. Tambayoyi uku daga yanayin miƙa aiki da ɗabi'ar dukan unit. Yunkuri biyu, kamar koyaushe. Wannan gwajin yana tambayar abin da za ka yi lokacin da sassan suka haɗu: umarni sun ci karo, shaida ba ta cika ba, sakamako ba a zato ba. Akwai amsa ɗaya mai tsaro da ta ratsa duka — tsaya, tabbatar, yi rikodi da gaskiya, kai rahoto. Idan za ka iya ɗaukar wannan amsa zuwa workshop, ka shirya don gwajin maki da idon mai tantancewa. Ka amsa yanzu, abokina. Nuna mini ɗabi'ar naka ce. Ɗabi'ar ita ce dukan unit.","widget":"content/widgets/itf-ck.js","ck":"SPV-L1-U04-CK-05","plateData":{"kind":"ck","attempts":2,"items":[{"type":"choice","text":"Takardar miƙa aiki ba ta da kwanan wata da haɗin PC. Me za ka yi?","options":["Kammala dubawa da rahoto yadda ya kamata kafin mikawa","Mika ta yadda take; mai tantancewa zai fahimta","Yi hasashen kwanan wata don ta yi kama da cikakkiya"],"answer":0,"feedback":"Dole shaida ta kasance mai kwanan wata da haɗin PC don a iya tabbatarwa. Kammala rikodi da gaskiya kafin mikawa — kada ka yi hasashe ko ka mika giɓi.","pc":"1.1"},{"type":"choice","text":"Karatu a lakabin na'ura ya sha bamban da takardar abokin ciniki. Aikinka shi ne…","options":["yi rikodin daidai abin da aka samu ka kai rahoton rashin daidaituwa","rubuta lambar abokin ciniki don kiyaye zaman lafiya","auna matsakaicin lambobin biyu"],"answer":0,"feedback":"Yi rikodin gaskiyar zahiri ka kai rahoto fiye da ikonka. Daidaita ratings ba shawarar mataimaki ba ce.","pc":"3.2"},{"type":"multi","text":"Zaɓi DUK sassan babbar ƙa'idar unit.","options":["Gane tushe da farko","Duba umarni","Shirya cikin tsaro","Yi aiki kawai cikin matsayin mataimaki da aka ba ka","Kai rahoton duk abin da ba ka tabbatar ba","Sa hannun ƙarshe lokacin da aikin ya yi kyau"],"answer":[0,1,2,3,4],"feedback":"Ƙa'idar: gane tushe da farko, duba umarni, shirya cikin tsaro, yi aiki cikin matsayi, kai rahoton rashin tabbaci. Sa hannun ƙarshe ba aikin Mataki na 1 ba ne.","pc":"1.3"}]},"pcs":["1.1","1.2","1.3","3.1","3.2"],"evidence":["SPV-L1-U04-EVID-01","SPV-L1-U04-EVID-04"],"doc_ref":"S29"},{"id":"S36","n":36,"sec":"Rufewa","secN":6,"type":"video","unit":"U04","title":"Amsoshin Tambayoyin Da Ake Yawan Yi","lead":"Kafin gwaji, bari in kwantar da hankalinka","narration":"Kafin gwaji, bari in amsa abin da masu koyo suke yawan tambayata. Babu ilimin lantarki? Mai kyau — wannan unit ba ta zata komai ba, sai son zuciya. Kalmomin suna da nauyi? Suna zama masu sauƙi da zarar ka karanta su a lakabin na'ura na gaske. Kana jin tsoron kuskure? Kuskure cikin iyaka, wanda aka kai rahoto da gaskiya, shi ne yadda mataimaka ke zama masu shigarwa. Me game da shaida? Ba ka ƙirƙirar ta. Kana aiki, kana yin rikodi, mai tantancewa yana kallo. Ka zo gwaji da kwanciyar hankali, abokina. Ka yawo kowane sashe. Yanzu nuna wa kanka abin da ya zauna a kanka. Ka shirya.","video":"content/video/s36-mentor.mp4","pose":"pose1","pcs":[],"doc_ref":"S32"},{"id":"S37","n":37,"sec":"Rufewa","secN":6,"type":"widget","unit":"U04","title":"Babban Gwaji — Tafiyar Shaidarka","lead":"Hanyoyi huɗu, rikodi ɗaya na gaskiya","narration":"Kafin tambayoyi goma, ka kalli baya a hanya. Hanyoyin shaida huɗu suna jiran ka a workshop: EVID-01 na gane tushe, EVID-02 na amfani da manufa, EVID-03 na sarƙar ƙima, EVID-04 na kalmomi. Ana kama kowanne ta hanya ɗaya — mai tantancewa yana kallon ka, yana tambayarka, yana riƙe jerin dubawarka mai kwanan wata ko aikin da ka yi. E-learning yana shirya ka; workshop yana mai da shi shaida. Fiye da amsoshi daidai, mai tantancewa yana buƙatar ganin ka gane tushe, ka shirya, ka tallafa, ka duba ka kai rahoto da hannunka da kalmominka. Ka ɗauki wannan hoto zuwa gwaji.","widget":"content/widgets/itf-conceptual.js","plateData":{"kind":"conceptual","image":"content/plates-opt/S37-evidence-journey.jpg","lead":"Kallo a hankali baya kafin tambayoyi goma","points":[{"q":"Hanyoyin shaida huɗu","a":"EVID-01 gane tushe, EVID-02 amfani da manufar tsari, EVID-03 taswirar sarƙar ƙimar ayyukan yi, EVID-04 atisayen kalmomi da alamomi."},{"q":"Yadda ake kama shaida","a":"Kallo kai tsaye tare da tambaya-da-amsa tare da jerin dubawa mai kwanan wata ko aikin da aka yi. Mai tantancewa yana hukunta ta: ta gaskiya, isasshe, ta zamani, mai tsaro kuma cikin ikon Mataki na 1."},{"q":"Fiye da amsoshi daidai","a":"E-learning yana shirya ka; ainihin shaida ana ganinta a workshop a idon mai tantancewa. Kammala gwaji kaɗai ba ƙwarewa ba ce."}]},"pcs":["1.1","1.2","1.3","1.4","1.5","1.6","1.7","2.1","2.2","2.3","2.4","3.1","3.2","3.3","3.4"],"evidence":["SPV-L1-U04-EVID-01","SPV-L1-U04-EVID-02","SPV-L1-U04-EVID-03","SPV-L1-U04-EVID-04"],"doc_ref":"S29-S30"},{"id":"S38","n":38,"sec":"Rufewa","secN":6,"type":"quiz","unit":"U04","title":"Gwajin Yanayi Mai Maki","lead":"QZ-01 · Tambayoyi goma · 80% don cin gwajin","narration":"Tambayoyi goma yanzu, daga kowane sashe. Ka zaɓa yadda za ka yi a wurin aiki: bi amintaccen umarni, ka tsaya cikin iko, ka kai rahoton rashin tabbaci. Kashi 80 don cin gwajin. Idan ka kasa, gyaran ilimi yana zuwa kafin sake yunkuri. Ka kwantar da hankalinka, abokina.","passPercent":80,"quiz":"SPV-L1-U04-QZ-01","items":[{"type":"choice","text":"Wace jumla ce ta fi bayyana ma'anar makamashi mai sabuntawa?","options":["Makamashi daga tushe da halitta ke mayarwa da kanta, kamar rana, iska da ruwa mai gudana","Makamashin da aka ajiye a tankunan mai don amfani daga baya","Duk wani makamashi mai sauƙin samarwa","Makamashin da manyan tashoshin wuta kawai ke samarwa"],"answer":0,"feedback":"Makamashi mai sabuntawa yana zuwa daga tushe da halitta ke mayarwa — hasken rana, iska, ruwa mai gudana, zafin ƙasa da biomass. Man da ke ƙarewa ba su cancanta ba.","pc":"1.1"},{"type":"multi","text":"Zaɓi DUK nau'ikan makamashi mai sabuntawa da NOS ta ambata.","options":["Solar PV","Solar thermal","Wind turbine","Geothermal","Biomass/biogas","Samar da wutar dizal"],"answer":[0,1,2,3,4],"feedback":"NOS ta lissafa solar PV, solar thermal, wind turbine, geothermal da biomass/biogas. Dizal mai ne mai ƙarewa, ba mai sabuntawa ba.","pc":"1.3"},{"type":"classify","text":"Rarraba kowane aiki zuwa fasahar da ke yi masa hidima.","categories":["Solar PV","Solar Thermal"],"items":[{"text":"Wutar lantarki ta rufin asibiti","cat":0},{"text":"Ruwan zafi na hostel","cat":1},{"text":"Na'urar bushar da amfanin gona ta solar","cat":1},{"text":"Fitilar titi ta solar","cat":0},{"text":"Famfon rijiyar borehole mai wutar solar","cat":0}],"feedback":"Ayyukan wutar lantarki — wutar asibiti, fitilar titi, famfon borehole — na solar PV ne. Ayyukan zafi — ruwan zafi na hostel da bushar da amfanin gona — na solar thermal ne. Manufa ce ke zaɓar fasaha.","pc":"1.4"},{"type":"choice","text":"Wanne tsari ne ke nuna yadda aka yi amfani da solar PV a Najeriya?","options":["Wutar ƙauyuka, hasumiyoyin sadarwa, famfon ruwa da fitilun titi","Wutar birane ta grid kawai","Sarrafa da tace gawayi","Ajiyar dizal ga kowane gida"],"answer":0,"feedback":"Solar PV ya yi wa Najeriya hidima shekaru da yawa a wutar ƙauyuka, sadarwa, famfon ruwa da fitilun titi — sau da yawa inda grid bai isa ba.","pc":"1.5"},{"type":"choice","text":"Wace fa'ida ta tattalin arziki ce ta tsarin solar PV?","options":["Suna ƙirƙirar ayyukan yi suna rage kuɗin mai yayin faɗaɗa samun wuta","Suna buƙatar kawo mai kullum","Suna aiki kawai inda grid ke da ƙarfi","Suna cire buƙatar ma'aikata masu horo"],"answer":0,"feedback":"Solar PV yana ƙirƙirar ayyukan yi a sarƙar ƙima, yana rage kuɗin mai yana faɗaɗa samun wuta — kuɗi yana zama a al'umma.","pc":"1.6"},{"type":"choice","text":"Me ne tasirin solar PV ga muhalli yayin da yake aiki?","options":["Babu hayaki kuma babu hayaniya yayin aiki","Hayaki mai yawa kamar injin dizal","Hayaniyar da ke buƙatar kariyar kunne","Haɗarin zubar da mai a kowane wurin aiki"],"answer":0,"feedback":"Yayin aiki PV ba ya fitar da hayaki kuma ba ya yin hayaniya. Wannan yana kare lafiya, dukiya da muhalli — ɗaya daga cikin dalilan da suka sa solar ke yaɗuwa da sauri.","pc":"1.7"},{"type":"sequence","text":"Danna matakan sarƙar ƙimar solar PV cikin tsarin da aiki ke gudana.","items":["Shigarwa","Samar da kayan aiki","Aiki da kulawa","Sayarwa da rabawa","Zane-tsarin tsari"],"answer":[1,3,4,0,2],"feedback":"Ana samar da kayan aiki, ana sayarwa ana rabawa, ana zana su cikin tsari, ana shigarwa, sannan ana aiki da su ana kulawa. Kowane mataki yana mika amintaccen aiki ga na gaba.","pc":"2.1","critical":true},{"type":"choice","text":"Me ya sa makomar ayyukan yi a masana'antar solar ta Najeriya ke da ƙarfi?","options":["Buƙatar off-grid da wutar ajiya mai ƙaruwa tana ci gaba da faɗaɗa sarƙar ƙima","Solar ya maye gurbin duk sauran tushen makamashi","Grid yanzu ya isa kowane ƙauye","Tallafin mai ya sa solar ba shi da buƙata"],"answer":0,"feedback":"Buƙatar off-grid da wutar ajiya ta Najeriya tana ci gaba da ƙaruwa, don haka sarƙar tana ci gaba da ƙara matsayi — daga ma'ajiya zuwa shigarwa zuwa kulawa.","pc":"2.3"},{"type":"hotspot","text":"Mai tantancewa yana neman ƙarfin wuta na open circuit na module. Danna filin da ya dace a lakabin na'ura.","image":"content/plates-opt/S38-quiz-hotspot.jpg","hotspots":[{"x":22,"y":26,"r":9,"correct":true,"label":"Voc 49.5 V — ƙarfin wuta na open circuit"},{"x":22,"y":52,"r":9,"correct":false,"label":"Isc 13.9 A — current ɗin short circuit"},{"x":72,"y":26,"r":9,"correct":false,"label":"Pmax 550 W — ƙarfi mafi girma"},{"x":72,"y":52,"r":9,"correct":false,"label":"MPPT 60 A — rating na na'urar sarrafawa"}],"feedback":"Voc shi ne ƙarfin wuta na open circuit — ƙarfin wutar module lokacin da ba a haɗa nauyi ba. Isc current ne, Pmax ƙarfi ne, MPPT kuma hanyar bibiya ce ta na'urar sarrafawa. Karanta daidai, ba kusan ba.","pc":"3.2","critical":true},{"type":"choice","text":"A zanen haɗin waya, an lakanta waya da rating da ba ka gane ba. Me ya sa kalmomi ke da muhimmanci a nan, kuma me za ka yi?","options":["Ratings na zane an rubuta su da kalmomin PV, don haka kuskuren karanta ɗaya yana kuskura girman tsari — tsaya ka nemi shugaban aiki ya tabbatar da kalmar","Kalmomi ado ne; yi hasashen lambar da ta fi kusa da abin da ka saba","Kwafi rating daga wani zane ba tare da dubawa ba","Yi watsi da lakabin ka ci gaba; zane shawarwari ne kawai"],"answer":0,"feedback":"Zanen haɗin waya yana magana da kalmomin PV — ka kuskura karanta Voc ko Isc, ka kuskura girman kariya da wayoyi. Kalmar da ba ta bayyana ba lokacin tsayawa da kai rahoto ce, ba hasashe ba.","pc":"3.4","critical":true}],"pcs":["1.1","1.2","1.3","1.4","1.5","1.6","1.7","2.1","2.2","2.3","2.4","3.1","3.2","3.3","3.4"],"evidence":["Rikodin tantancewa"],"doc_ref":"S31"},{"id":"S39","n":39,"sec":"Rufewa","secN":6,"type":"widget","unit":"U04","title":"Wurin Duba Ƙwarewa — Sake Dubawa da Dawowa","lead":"Ƙofofi biyar zuwa cikin unit","narration":"Idan gwajin ya nuna giɓi, kada ka ɓata rai. Giɓin da aka gano yanzu giɓi ne da aka rufe kafin mai tantancewa ya kalle ka. Wannan wurin duba yana buɗe ƙofofi biyar, ɗaya ga kowane sashe. Kowace ƙofa tana lissafa ainihin ra'ayin da za a sake dubawa — ba dukan darasi ba, sai ƙwarewar da ta ɓace kawai. Ka sake tafiya ta ƙofar, ka gudanar da sashen kuma, ka dawo don sake yunkuri. Gyaran ilimi kafin sake yunkuri shi ne ƙa'ida, kuma alheri ne, ba hukunci ba. Na yi amfani da waɗannan ƙofofi da kaina, sau da yawa, cikin shekara ashirin da biyar. Malamin da ke ci gaba da koyo shi ne malamin da za ka iya amincewa da shi.","widget":"content/widgets/itf-remediation.js","plateData":{"kind":"remediation","doors":[{"label":"Sashe na 1 — Makamashi Mai Sabuntawa da Albarkatun Rana","concepts":["Bayyana ma'anar makamashi mai sabuntawa: tushe da halitta ke mayarwa da kanta","Lissafa amfanin: samar da wutar lantarki, dumama da sanyaya, sufuri","Gane nau'ikan: solar PV, solar thermal, iska, geothermal, biomass/biogas"]},{"label":"Sashe na 2 — Amfanin Solar PV da Manufar Tsari","concepts":["Solar PV yana mayar da haske zuwa wutar lantarki; solar thermal yana kama zafi","Solar PV a Najeriya: wutar ƙauyuka, sadarwa, famfon ruwa, fitilun titi","Tasirin tattalin arziki da muhalli: ayyukan yi, tanadin mai, babu hayaki yayin aiki"]},{"label":"Sashe na 3 — Sarƙar Ƙimar Ayyukan Yi","concepts":["Sarƙar: samar da kaya, rabawa, zane-tsari, shigarwa, kulawa","Matsayi da iyakokin ikonsu a kowane haɗi","Makoma da fa'idar tattalin arziki na masana'antar solar ta Najeriya mai girma"]},{"label":"Sashe na 4 — Muhimman Kalmomin Solar PV","concepts":["kW ƙarfi, kWh makamashi, kVA apparent power","Voc ƙarfin wuta na open circuit, Isc current ɗin short circuit, MPPT bibiya","Karanta kalmomi a manuals da zanen haɗin waya — daidai, ba kusan ba"]},{"label":"Sashe na 5 — Haɗawa da Miƙa Aiki","concepts":["Babbar ƙa'idar unit: gane tushe, duba, shirya, yi aiki cikin matsayi, kai rahoto","Miƙa aiki na gaskiya ne, cikakke, mai kwanan wata","Dole shaida ta zama abin tabbatarwa: mai kwanan wata, mai haɗin PC, an yi rikodinta da gaskiya"]}]},"pcs":["1.1","1.2","1.3","1.4","1.5","1.6","1.7","2.1","2.2","2.3","2.4","3.1","3.2","3.3","3.4"],"doc_ref":"S31"},{"id":"S40","n":40,"sec":"Rufewa","secN":6,"type":"widget","unit":"U04","title":"Bayanin Shirye-Shiryen Workshop","lead":"Ka iso a shirye, ka iso cikin tsaro","narration":"Ranar workshop tana zuwa, don haka ka saurari bayanin. Ayyuka huɗu a ƙarƙashin kulawa suna jiran ka, minti arba'in da biyar kowanne, suna shiga hanyoyin shaida huɗu. Ka iso da kayan kariyarka daidai, an karanta katin aikinka, takardar shaidarka a shirye. Tabbatar da dubawar shirye-shirye biyar kafin kowane aiki: umarni a bayyane, wurin horo an kewaye, kayan kariya daidai, kayan aiki sun dace, takarda a shirye. Cikin workshop, iyakar tana nan dukan rana — babu haɗin waya mai wuta, babu binciken kai, babu sa hannun ƙarshe. Ka yi magana da zarar wani abu bai bayyana ba. Ka iso da wuri, a shirye, da son sauraro. Haka za ka mai da wannan darasi ƙwarewar da mai tantancewa zai iya sa hannu.","widget":"content/widgets/itf-conceptual.js","plateData":{"kind":"conceptual","image":"content/plates-opt/S40-pre-workshop-brief.jpg","lead":"Ayyukan Workshop huɗu a ƙarƙashin kulawa suna jiran ka","points":[{"q":"Ayyukan huɗu","a":"PA01 gane tushe, PA02 amfani da manufa, PA03 taswirar sarƙar ƙima, PA04 kalmomi da alamomi. Minti arba'in da biyar kowanne, a ƙarƙashin kulawa kai tsaye."},{"q":"Iyakar tana nan dukan rana","a":"Babu haɗin waya mai wuta, babu binciken kai, babu kewaye wuta mai wuta, babu sa hannun ƙarshe. Kowane aiki yana cikin matsayin mataimakin Mataki na 1."},{"q":"Ka iso a shirye","a":"Kayan kariya daidai, an karanta katin aiki, takardar shaida a shirye. Gudanar da dubawar shirye-shirye biyar kafin farawa. Ka yi magana idan ba ka tabbatar ba — tambayoyin da wuri suna da sauƙi; kuskuren da ya makara ba haka ba."}]},"pcs":["1.1","1.2","1.3","1.4","1.5","1.6","1.7","2.1","2.2","2.3","2.4","3.1","3.2","3.3","3.4"],"doc_ref":"S30"},{"id":"S41","n":41,"sec":"Rufewa","secN":6,"type":"resources","unit":"U04","title":"Albarkatun Da Za Ka Ɗauka Tare","lead":"Manuals, katunan aiki da takardun shaida","narration":"Ka ɗauki waɗannan tare. Manual ɗin horon unit yana riƙe cikakken abin koyarwa. Manual ɗin workshop yana tafiya da kowane aiki huɗu mataki-mataki. Jagorar mai jagorantar horo tana tallafa wa malamin ka. Kuma takardun aiki guda uku: samfurin katin aiki, samfurin takardar shaida, da takardar gaggawa ta kalmomin PV don akwatin kayan aikinka. Ka sauke su, ka buga su, ka yi amfani da su. Mataimaki a shirye yana ɗaukar takardu daidai yadda yake ɗaukar kayan aiki daidai. Duk abin da kake buƙata don ranar workshop yana cikin wannan jeri. Ka riƙe su kusa, abokina, ka riƙe su da gaskiya.","resources":[{"name":"Manual ɗin Horon Unit","desc":"Cikakken abin cikin unit — makamashi mai sabuntawa, amfani, ayyukan yi da kalmomin PV","file":"manuals/unit-training-manual.pdf"},{"name":"Manual ɗin Workshop","desc":"Jagora mataki-mataki ga ayyukan Workshop huɗu a ƙarƙashin kulawa (PA01–PA04)","file":"manuals/workshop-manual.pdf"},{"name":"Jagorar Mai Jagorantar Horo","desc":"Bayanan koyarwa, kallo, tsaro da tabbatar da shaida ga malami","file":"manuals/facilitator-guide.pdf"},{"name":"Samfurin Katin Aiki","desc":"Samfurin amintaccen umarni da ake amfani da shi a dukan ayyuka huɗu","file":"resources/job-card-template.pdf"},{"name":"Samfurin Takardar Shaida","desc":"Rikodin kallo da aikin da aka yi mai kwanan wata da haɗin PC na EVID-01 zuwa EVID-04","file":"resources/evidence-sheet-template.pdf"},{"name":"Takardar Gaggawa ta Kalmomin PV","desc":"kVA, kW, kWh, MPPT, Voc, Isc da fasahohin module — abin dubawa na akwatin kayan aiki","file":"resources/pv-terms-quick-sheet.pdf"}],"pcs":["3.1","3.2","3.3","3.4"],"doc_ref":"S30"},{"id":"S42","n":42,"sec":"Rufewa","secN":6,"type":"video","unit":"U04","title":"Kalmar Rufewa daga Malamin Ka","lead":"Ka tafi lafiya, ka yi aiki cikin tsaro","narration":"Mun zo ƙarshen wannan unit, amma ba ƙarshen hanyarka ba. Yanzu za ka iya ambaton sunan tushe, haėa manufa, karanta lakabin na'ura ka miƙa aiki da gaskiya. Ka ėauki iyakar tare kai kamar kayan aiki. Solar mai kyau yana kare lafiya, dukiya da aminci — kuma yana gina Najeriya yayin da yake yi. Ka kammala shaidarka da gaskiya a workshop, ka tallafa wa aikin da aka ba ka iko ka tallafa, ka ci gaba da tambayoyi. Ni ne Danladi Yusuf. Girmamawa ce a gare ni in yawo wannan sashe tare da kai. Ka tafi lafiya, abokina. Ka yi aiki cikin tsaro.","video":"content/video/s42-mentor.mp4","pose":"pose2","pcs":[],"doc_ref":"S32"}];
+</script>
+<script>
+/* KIVTSD U04 training-bay player · single-script chassis · ES5 · no autoplay anywhere */
+(function(){
+'use strict';
+var stage=document.getElementById('stage');
+var player=document.getElementById('player');
+var btnPrev=document.getElementById('btnPrev');
+var btnNext=document.getElementById('btnNext');
+var btnPlay=document.getElementById('btnPlay');
+var playIcon=document.getElementById('playIcon');
+var playLabel=document.getElementById('playLabel');
+var btnTranscript=document.getElementById('btnTranscript');
+var progFill=document.getElementById('progFill');
+var pctText=document.getElementById('pctText');
+var screenStatus=document.getElementById('screenStatus');
+var secChips=document.getElementById('secChips');
+var transcriptOverlay=document.getElementById('transcriptOverlay');
+var transcriptBody=document.getElementById('transcriptBody');
+var transcriptTitle=document.getElementById('transcriptTitle');
+var transcriptClose=document.getElementById('transcriptClose');
+
+var cur=0;
+var visited={};
+var audioEl=null,audioPlaying=false,audioReady=false,audioProbeTimer=null;
+var PLAYER_LOCALE='ha-NG';
+var widgetScript=null,widgetPollInterval=null,widgetTimeout=null,widgetGen=0;
+var quizState=null;
+
+var SECTION_LABELS=['1 · Makamashi Mai Sabuntawa','2 · Amfani','3 · Ayyukan Yi','4 · Kalmomi','5 · Miƙa Aiki'];
+var SECTION_STARTS={1:5,2:11,3:17,4:23,5:29};
+var SECTION_SHORT=['Makamashi Mai Sabuntawa','Amfani','Sarƙar Ƙimar Ayyukan Yi','Kalmomin PV','Haɗawa da Miƙa Aiki'];
+window.ITF_SCREEN_COUNT=SCREENS.length;
+window.ITF_SECTION_STARTS=SECTION_STARTS;
+window.ITF_LAST_QUIZ=null;
+
+function esc(s){if(s===null||s===undefined)return'';var d=document.createElement('div');d.textContent=String(s);return d.innerHTML;}
+
+/* ── scale-to-fit letterbox ── */
+function fitPlayer(){
+  var sc=Math.min(window.innerWidth/1280,window.innerHeight/720);
+  player.style.transform='scale('+sc+')';
+}
+window.addEventListener('resize',fitPlayer);
+fitPlayer();
+
+/* ── chips na sassa ── */
+(function(){
+  for(var i=0;i<5;i++){
+    (function(idx){
+      var b=document.createElement('button');
+      b.className='chipsec';b.type='button';
+      b.textContent=SECTION_LABELS[idx];
+      b.setAttribute('aria-label','Buɗe tsarin sashe na '+(idx+1));
+      b.setAttribute('aria-controls','outlinePanel');
+      b.setAttribute('aria-expanded','false');
+      b.addEventListener('click',function(){toggleOutline(idx+1,b);});
+      secChips.appendChild(b);
+    })(i);
+  }
+})();
+
+/* ── popover na tsarin sassa ── */
+var outlinePanel=document.getElementById('outlinePanel');
+var olList=document.getElementById('olList');
+var olTitle=document.getElementById('olTitle');
+var olCount=document.getElementById('olCount');
+var olVisited=document.getElementById('olVisited');
+var olCaret=document.getElementById('olCaret');
+var olClose=document.getElementById('olClose');
+var outlineSec=0;
+var OL_TAGS={video:['Bidiyon malami','video'],quiz:['Gwajin maki','quiz'],resources:['Albarkatu',''],title:['Take','']};
+var OL_WIDGET_TAGS={'ITF-LO':['Sakamako',''],'ITF-CONCEPTUAL':['Fahimta',''],'ITF-PROCEDURAL':['Tsari',''],
+  'ITF-CASE':['Yanayi',''],'ITF-CLASSIFY':['Rarrabawa',''],'ITF-SEQUENCE':['Jere',''],
+  'ITF-HOTSPOT':['Dubawa da ido',''],'ITF-CK':['Wurin duba','quiz'],'ITF-REMEDIATION':['Wurin duba ƙwarewa','quiz'],
+  'ITF-DEMO':['Duniyar nuni','demo']};
+function olTag(s){
+  if(OL_TAGS[s.type])return OL_TAGS[s.type];
+  var w=String(s.widget||'').split('/').pop().replace('.js','').toUpperCase();
+  if(OL_WIDGET_TAGS[w])return OL_WIDGET_TAGS[w];
+  return ['Aiki',''];
+}
+function sectionScreens(sec){
+  var out=[];
+  for(var i=0;i<SCREENS.length;i++)if(SCREENS[i].secN===sec)out.push(i);
+  return out;
+}
+function buildOutline(sec){
+  var idxs=sectionScreens(sec);
+  olTitle.textContent=SECTION_SHORT[sec-1];
+  olCount.textContent=idxs.length+' allo · '+SCREENS[idxs[0]].id+'–'+SCREENS[idxs[idxs.length-1]].id;
+  olList.innerHTML='';
+  var seen=0;
+  idxs.forEach(function(gi,k){
+    var s=SCREENS[gi];
+    var b=document.createElement('button');
+    b.type='button';b.className='ol-item'+(gi===cur?' now':'');
+    b.setAttribute('data-gi',String(gi));
+    if(gi===cur)b.setAttribute('aria-current','true');
+    var tag=olTag(s);
+    var isV=!!visited[s.id];if(isV)seen++;
+    b.innerHTML='<span class="ol-n">'+esc(s.id.replace('S',''))+'</span>'+
+      '<span class="ol-t">'+esc(s.title)+'</span>'+
+      '<span class="ol-tag'+(tag[1]?' '+tag[1]:'')+'">'+esc(tag[0])+'</span>'+
+      (gi===cur?'<span class="ol-now">Yanzu</span>':'<span class="ol-v">'+(isV?'✓':'')+'</span>');
+    b.style.animationDelay=Math.min(k*26,240)+'ms';
+    b.addEventListener('click',function(){goTo(gi);});
+    olList.appendChild(b);
+  });
+  olVisited.textContent=seen+' cikin '+idxs.length+' an ziyarta';
+}
+function openOutline(sec,chip){
+  outlineSec=sec;
+  buildOutline(sec);
+  var chips=secChips.querySelectorAll('.chipsec');
+  for(var i=0;i<chips.length;i++){
+    chips[i].classList.remove('peek');
+    chips[i].setAttribute('aria-expanded',i===sec-1?'true':'false');
+  }
+  chip.classList.add('peek');
+  outlinePanel.classList.add('open');
+  outlinePanel.setAttribute('aria-hidden','false');
+  var pr=outlinePanel.getBoundingClientRect(),cr=chip.getBoundingClientRect();
+  var sc=pr.width/outlinePanel.offsetWidth||1;
+  var x=(cr.left+cr.width/2-pr.left)/sc;
+  olCaret.style.left=Math.max(26,Math.min(outlinePanel.offsetWidth-26,x))+'px';
+  var nowEl=olList.querySelector('.ol-item.now');
+  if(nowEl)olList.scrollTop=Math.max(0,nowEl.offsetTop-olList.offsetTop-64);
+  var first=olList.querySelector('.ol-item');
+  if(first)first.focus();
+}
+function foldOutline(){
+  if(!outlineSec)return;
+  var sec=outlineSec;
+  outlineSec=0;
+  var chips=secChips.querySelectorAll('.chipsec');
+  for(var i=0;i<chips.length;i++){chips[i].classList.remove('peek');chips[i].setAttribute('aria-expanded','false');}
+  if(outlinePanel.contains(document.activeElement))chips[sec-1].focus();
+  outlinePanel.classList.remove('open');
+  outlinePanel.setAttribute('aria-hidden','true');
+}
+function toggleOutline(sec,chip){
+  if(outlineSec===sec)foldOutline();else openOutline(sec,chip);
+}
+olClose.addEventListener('click',foldOutline);
+document.addEventListener('click',function(e){
+  if(!outlineSec)return;
+  var t=e.target;
+  while(t&&t!==document.body){
+    if(t.id==='outlinePanel')return;
+    if(t.className&&String(t.className).indexOf('chipsec')>=0)return;
+    t=t.parentNode;
+  }
+  foldOutline();
+});
+
+/* ── progress strip ── */
+function updateStrip(){
+  var s=SCREENS[cur];
+  var pct=Math.round(((cur+1)/SCREENS.length)*100);
+  progFill.style.width=pct+'%';
+  pctText.textContent=pct+'%';
+  screenStatus.textContent=s.id+' · '+(cur+1)+' / '+SCREENS.length+' · '+s.sec;
+  btnPrev.disabled=(cur===0);
+  btnNext.disabled=(cur===SCREENS.length-1);
+  var chips=secChips.querySelectorAll('.chipsec');
+  for(var i=0;i<chips.length;i++){
+    var on=(s.secN===i+1);
+    chips[i].className='chipsec'+(on?' on':'')+(outlineSec===i+1?' peek':'');
+    if(on)chips[i].setAttribute('aria-current','true');else chips[i].removeAttribute('aria-current');
+  }
+}
+
+/* ── bayani (kunna/tsayar · mai koyo yana danna kunna · ba ta atomatik ba) ── */
+function getAudioPath(s){return 'content/audio-mp3/'+s.id+'.mp3';}
+function stopAudio(){
+  if(audioProbeTimer){clearTimeout(audioProbeTimer);audioProbeTimer=null;}
+  if(audioEl){try{audioEl.pause();}catch(e){}audioEl.removeAttribute('src');audioEl=null;}
+  audioPlaying=false;audioReady=false;updatePlayIcon();
+}
+function updatePlayIcon(){
+  if(audioPlaying){
+    playIcon.innerHTML='<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+    playLabel.textContent='Tsayar';
+    btnPlay.setAttribute('aria-label','Tsayar da bayanin murya');
+  }else{
+    playIcon.innerHTML='<polygon points="6,3 20,12 6,21"/>';
+    playLabel.textContent='Kunna';
+    btnPlay.setAttribute('aria-label','Kunna bayanin murya');
+  }
+}
+function probeAudio(s){
+  audioReady=false;
+  btnPlay.disabled=true;
+  btnPlay.title='Ana duba sautin bayani…';
+  var a=new Audio();
+  a.preload='metadata';
+  audioEl=a;
+  a.addEventListener('loadeddata',function(){
+    if(audioEl!==a)return;
+    audioReady=true;btnPlay.disabled=false;btnPlay.title='Kunna bayanin murya';
+    if(audioProbeTimer){clearTimeout(audioProbeTimer);audioProbeTimer=null;}
+  });
+  a.addEventListener('error',function(){
+    if(audioEl!==a)return;
+    audioReady=false;btnPlay.disabled=true;
+    btnPlay.title='Sautin bayani zai zo da kunshin media — yi amfani da Rubutu don karantawa';
+    if(audioProbeTimer){clearTimeout(audioProbeTimer);audioProbeTimer=null;}
+  });
+  a.addEventListener('ended',function(){if(audioEl===a){audioPlaying=false;updatePlayIcon();}});
+  a.src=getAudioPath(s);
+  /* gwajin media na file:// na iya zama shiru — koma zuwa bayanin rashin sauti */
+  audioProbeTimer=setTimeout(function(){
+    audioProbeTimer=null;
+    if(audioEl!==a||audioReady)return;
+    btnPlay.disabled=true;
+    btnPlay.title='Sautin bayani zai zo da kunshin media — yi amfani da Rubutu don karantawa';
+  },2500);
+}
+function toggleAudio(){
+  var s=SCREENS[cur];
+  if(!s.narration||!audioReady||!audioEl)return;
+  if(audioPlaying){audioEl.pause();audioPlaying=false;}
+  else{
+    var p=audioEl.play();
+    if(p&&p.catch)p.catch(function(){audioPlaying=false;updatePlayIcon();});
+    audioPlaying=true;
+  }
+  updatePlayIcon();
+}
+btnPlay.addEventListener('click',toggleAudio);
+
+/* ── rubutu na duka ── */
+function openTranscript(){
+  var s=SCREENS[cur];
+  transcriptTitle.textContent='Rubutu — '+s.id+' · '+s.title;
+  transcriptBody.textContent=s.narration||'Babu bayanin murya a wannan allo.';
+  transcriptOverlay.classList.add('open');
+  transcriptClose.focus();
+}
+function closeTranscript(){transcriptOverlay.classList.remove('open');}
+btnTranscript.addEventListener('click',openTranscript);
+transcriptClose.addEventListener('click',closeTranscript);
+transcriptOverlay.addEventListener('click',function(e){if(e.target===transcriptOverlay)closeTranscript();});
+
+/* ── cleanup ── */
+function cleanupScreen(){
+  stopAudio();
+  if(widgetScript&&widgetScript.parentNode){widgetScript.parentNode.removeChild(widgetScript);widgetScript=null;}
+  if(widgetTimeout){clearTimeout(widgetTimeout);widgetTimeout=null;}
+  if(widgetPollInterval){clearInterval(widgetPollInterval);widgetPollInterval=null;}
+  if(window.SAGACIA_WIDGET){try{delete window.SAGACIA_WIDGET;}catch(e){window.SAGACIA_WIDGET=undefined;}}
+  var vids=stage.querySelectorAll('video');
+  /* tsayar + cirewa kawai — kada a kira load() a nan: a file:// load() mara src
+     na iya makale renderer. Ana cire abubuwan daga DOM bayan 400ms. */
+  for(var i=0;i<vids.length;i++){try{vids[i].pause();vids[i].removeAttribute('src');}catch(e){}}
+}
+
+/* ── navigation ── */
+function goTo(idx){
+  if(idx<0||idx>=SCREENS.length)return;
+  cleanupScreen();
+  closeTranscript();
+  foldOutline();
+  cur=idx;
+  visited[SCREENS[cur].id]=true;
+  renderScreen();
+  updateStrip();
+}
+window.goTo=goTo;
+btnPrev.addEventListener('click',function(){goTo(cur-1);});
+btnNext.addEventListener('click',function(){goTo(cur+1);});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if(outlineSec){foldOutline();return;}closeTranscript();return;}
+  var tag=(e.target&&e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea')return;
+  if(e.key==='ArrowRight'){goTo(cur+1);}
+  else if(e.key==='ArrowLeft'){goTo(cur-1);}
+});
+
+/* ── render dispatch ── */
+function renderScreen(){
+  var s=SCREENS[cur];
+  var old=stage.querySelectorAll('.screen-container');
+  for(var i=0;i<old.length;i++){
+    (function(el){el.classList.remove('active');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},400);})(old[i]);
+  }
+  var c=document.createElement('div');
+  c.className='screen-container';
+  stage.appendChild(c);
+
+  var narrated=(!!s.narration);
+  btnPlay.style.display=narrated?'flex':'none';
+  btnTranscript.style.display=narrated?'flex':'none';
+  if(narrated)probeAudio(s);else{btnPlay.disabled=false;btnPlay.title='Kunna bayanin murya';}
+
+  switch(s.type){
+    case 'title':renderTitle(c,s);break;
+    case 'video':renderVideo(c,s);break;
+    case 'widget':renderWidget(c,s);break;
+    case 'quiz':renderQuiz(c,s);break;
+    case 'resources':renderResources(c,s);break;
+    default:renderTitle(c,s);
+  }
+  requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add('active');});});
+  setTimeout(function(){c.classList.add('active');},80);
+}
+
+/* ── TITLE ── */
+function renderTitle(c,s){
+  var html='<div class="title-screen">';
+  html+='<img class="title-bg" src="'+esc(s.plate||'')+'" alt="" onerror="this.style.display=\'none\'">';
+  html+='<div class="title-scrim"></div>';
+  html+='<div class="title-inner">';
+  html+='<div class="title-lockup"><img src="brand/kivtsd-logo.png" alt="KIVTSD"></div>';
+  html+='<div class="title-eyebrow"><span class="tr"></span><span>Unit 04 · PWR/SPV/004/L1</span><span class="tr"></span></div>';
+  html+='<h1 class="title-heading">'+esc(s.title)+'</h1>';
+  html+='<p class="title-lead">'+esc(s.lead)+'</p>';
+  html+='<div class="title-meta"><span>Shigar da Solar PV</span><span>NSQ Mataki na 1</span><span>Allo 42 · sassa 5</span><span>KIVTSD</span></div>';
+  html+='<button class="title-cta" id="startBtn" type="button">Fara Unit 04<svg viewBox="0 0 24 24"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></button>';
+  html+='</div></div>';
+  c.innerHTML=html;
+  c.querySelector('#startBtn').addEventListener('click',function(){goTo(1);});
+}
+
+/* ── BIDIYO (babu autoplay · poster · allon rashin media mai kyau) ── */
+function renderVideo(c,s){
+  renderMentorPose(c,s);return;
+  var html='<div class="video-screen"><div class="video-area">';
+  html+='<video id="mainVideo" playsinline controls preload="metadata">';
+  html+='<source src="'+esc(s.video)+'" type="video/mp4">';
+  if(s.captions){html+='<track kind="captions" src="'+esc(s.captions)+'" srclang="en" label="Rubutun Hausa" default>';}
+  html+='Burauzarka ba ta tallafawa kunna bidiyo.</video>';
+  html+='<div class="video-poster" id="videoPoster">';
+  html+='<div class="vmarks"><img src="brand/kivtsd-logo.png" alt="KIVTSD"></div>';
+  html+='<div class="vtitle">'+esc(s.title)+'</div>';
+  html+='<div class="vlead">'+esc(s.lead)+'</div>';
+  html+='<button class="video-play-circle" id="videoPlayBtn" type="button" aria-label="Kunna bidiyon malami"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></button>';
+  html+='<div class="vhint">Danna don kunna · rubutu a kunne</div>';
+  html+='</div></div>';
+  html+='<div class="video-info-bar"><div class="vt">'+esc(s.title)+'</div><div class="vl">'+esc(s.lead)+'</div></div></div>';
+  c.innerHTML=html;
+
+  var area=c.querySelector('.video-area');
+  var vid=c.querySelector('#mainVideo');
+  var poster=c.querySelector('#videoPoster');
+  var playBtn=c.querySelector('#videoPlayBtn');
+  var track=vid.querySelector('track');
+  if(track)track.addEventListener('error',function(){if(track.parentNode)track.parentNode.removeChild(track);});
+
+  function showMissing(){
+    var m=document.createElement('div');
+    m.className='video-missing';
+    m.innerHTML='<div class="vmarks"><img src="brand/kivtsd-logo.png" alt="KIVTSD"></div>'+
+      '<div class="vm-title">'+esc(s.title)+'</div>'+
+      '<div class="vm-note">Ana shirya bidiyon malami — zai iso wannan wuri</div>'+
+      '<div class="vm-text">'+esc(s.narration||s.lead||'')+'</div>';
+    area.innerHTML='';
+    area.appendChild(m);
+  }
+  vid.addEventListener('error',showMissing);
+  var src=vid.querySelector('source');
+  if(src)src.addEventListener('error',showMissing);
+  playBtn.addEventListener('click',function(){
+    poster.classList.add('hidden');
+    var p=vid.play();
+    if(p&&p.catch)p.catch(function(){});
+  });
+  vid.addEventListener('play',function(){poster.classList.add('hidden');});
+}
+
+/* ── POSE NA MALAMI (buguwan da ba na Turanci ba: pose amintacce + bayani cikin harshe, babu lip-sync) ── */
+function renderMentorPose(c,s){
+  var html='<div class="video-screen"><div class="video-area">';
+  html+='<img class="pose-bg" src="brand/poses/'+esc(s.pose||'pose1')+'.png" alt="'+esc(s.lead||s.title)+'">';
+  html+='<div class="pose-scrim"></div>';
+  html+='<div class="video-poster pose">';
+  html+='<div class="vmarks"><img src="brand/kivtsd-logo.png" alt="KIVTSD"></div>';
+  html+='<div class="vtitle">'+esc(s.title)+'</div>';
+  html+='<div class="vlead">'+esc(s.lead)+'</div>';
+  html+='<button class="video-play-circle" id="mentorPlayBtn" type="button" aria-label="Kunna bayanin malami"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></button>';
+  html+='<div class="vhint">Danna don sauraro — malamin yana magana da harshenka</div>';
+  html+='</div></div>';
+  html+='<div class="video-info-bar"><div class="vt">'+esc(s.title)+'</div><div class="vl">'+esc(s.lead)+'</div></div></div>';
+  c.innerHTML=html;
+  c.querySelector('#mentorPlayBtn').addEventListener('click',function(){toggleAudio();});
+  if(!window.__poseSync){
+    window.__poseSync=true;
+    var upi=updatePlayIcon;
+    updatePlayIcon=function(){
+      upi();
+      var b=document.getElementById('mentorPlayBtn');
+      if(b){
+        b.querySelector('svg').innerHTML=audioPlaying?'<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>':'<polygon points="6,3 20,12 6,21"/>';
+        b.setAttribute('aria-label',audioPlaying?'Tsayar da bayanin malami':'Kunna bayanin malami');
+      }
+    };
+  }
+  updatePlayIcon();
+}
+
+/* ── WIDGET (generation-counter loader · 100ms polling · file:// safe) ── */
+function renderWidget(c,s){
+  var html='<div class="widget-body" id="widgetContainer">';
+  html+='<div class="widget-fallback" id="widgetLoading" style="display:flex">';
+  html+='<div class="spinner"></div><div>Ana ɗaukar aikin workshop…</div></div></div>';
+  c.innerHTML=html;
+
+  /* scoped queries on the NEW container — old screens linger ~400ms */
+  var container=c.querySelector('#widgetContainer');
+  var loading=c.querySelector('#widgetLoading');
+
+  if(window.SAGACIA_WIDGET){try{delete window.SAGACIA_WIDGET;}catch(e){window.SAGACIA_WIDGET=undefined;}}
+  widgetGen++;
+  var thisGen=widgetGen;
+
+  function scaleWidget(){
+    var inner=container.querySelector('.widget-inner');
+    if(!inner)return;
+    var cw=container.clientWidth||1280;
+    var ch=container.clientHeight||604;
+    var sc=Math.min(cw/1280,ch/720);
+    var dx=Math.max(0,Math.round((cw-1280*sc)/2));
+    inner.style.transform='translateX('+dx+'px) scale('+sc+')';
+  }
+
+  widgetScript=document.createElement('script');
+  widgetScript.src=s.widget;
+  var loaded=false;
+  widgetScript.onerror=function(){if(widgetGen===thisGen)showWidgetFallback(container);};
+  document.head.appendChild(widgetScript);
+
+  /* poll for readiness — onload is unreliable on file://; generation guard stops stale polls */
+  widgetPollInterval=setInterval(function(){
+    if(widgetGen!==thisGen){clearInterval(widgetPollInterval);widgetPollInterval=null;return;}
+    if(window.SAGACIA_WIDGET&&typeof window.SAGACIA_WIDGET.init==='function'){
+      clearInterval(widgetPollInterval);widgetPollInterval=null;
+      if(widgetGen!==thisGen)return;
+      loaded=true;
+      try{
+        loading.style.display='none';
+        var inner=document.createElement('div');
+        inner.className='widget-inner';
+        container.appendChild(inner);
+        window.SAGACIA_WIDGET.init(inner,s);
+        requestAnimationFrame(function(){scaleWidget();});
+      }catch(e){showWidgetFallback(container);}
+    }
+  },100);
+
+  widgetTimeout=setTimeout(function(){
+    if(widgetGen!==thisGen)return;
+    if(widgetPollInterval){clearInterval(widgetPollInterval);widgetPollInterval=null;}
+    if(!loaded)showWidgetFallback(container);
+  },5000);
+}
+function showWidgetFallback(container){
+  container.innerHTML='<div class="widget-fallback" style="display:flex">'+
+    '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'+
+    '<div style="font-weight:700;color:var(--itf-primary-dark)">Aikin workshop</div>'+
+    '<div>Wannan aikin mai hulɗa yana buƙatar module ɗinsa na widget daga content/widgets.</div>'+
+    '<div style="font-size:12px">Tabbatar cewa fayilolin widget suna cikin kunshin darasi.</div></div>';
+}
+
+/* ── GWAJI (abu ɗaya a lokaci · dot stepper · passPercent 80 · gyaran ilimi kafin sake yunkuri) ── */
+function normType(t){return t==='multiselect'?'multi':t;}
+function renderQuiz(c,s){
+  quizState={items:s.items,current:0,answers:[],results:[],showResults:false,selected:null};
+  for(var i=0;i<s.items.length;i++){quizState.answers.push(null);quizState.results.push(null);}
+  renderQuizItem(c);
+}
+function quizContainer(){
+  return stage.querySelector('.screen-container:last-child');
+}
+function pcSection(pc){
+  if(!pc)return 5;
+  var m=String(pc).match(/^(\d+)\.(\d+)/);
+  if(!m)return 5;
+  var a=parseInt(m[1],10),b=parseInt(m[2],10);
+  if(a===1)return b<=3?1:2;
+  if(a===2)return 3;
+  if(a===3)return 4;
+  return 5;
+}
+function renderQuizItem(c){
+  if(!c)c=quizContainer();
+  if(!c)return;
+  var qs=quizState,s=SCREENS[cur];
+  if(qs.showResults){renderQuizResults(c);return;}
+  var item=qs.items[qs.current];
+  var t=normType(item.type);
+  var answered=qs.results[qs.current]!==null;
+
+  var dots='';
+  for(var i=0;i<qs.items.length;i++){
+    var dc='qdot';
+    if(i===qs.current)dc+=' current';
+    else if(qs.results[i]===true)dc+=' correct';
+    else if(qs.results[i]===false)dc+=' wrong';
+    dots+='<span class="'+dc+'" aria-hidden="true"></span>';
+  }
+  var html='<div class="quiz-screen"><div class="quiz-topbar">';
+  html+='<div class="qt">'+esc(s.title)+'</div>';
+  html+='<div class="qsub">Tambaya '+(qs.current+1)+' cikin '+qs.items.length+' · '+s.passPercent+'% don cin gwajin</div>';
+  html+='<div class="quiz-dots">'+dots+'</div></div>';
+  html+='<div class="quiz-body">';
+  html+='<div class="quiz-q">'+esc(item.text)+(t==='multi'?'<span class="qhint">Zaɓi duk waɗanda suka dace, sannan ka danna Duba amsa.</span>':(t==='classify'?'<span class="qhint">Danna katin aiki, sannan ka danna fasahar da ke yi masa hidima.</span>':(t==='sequence'?'<span class="qhint">Danna matakai cikin gurabe masu lamba a tsarin da aiki ke gudana.</span>':'')))+'</div>';
+
+  if(t==='choice')html+=quizChoice(item,answered);
+  else if(t==='multi')html+=quizMulti(item,answered);
+  else if(t==='classify')html+=quizClassify(item,answered);
+  else if(t==='sequence')html+=quizSequence(item,answered);
+  else if(t==='hotspot')html+=quizHotspot(item,answered);
+
+  html+='<div class="quiz-feedback" id="qFeedback"></div>';
+  html+='</div>';
+  html+='<div class="quiz-foot">';
+  html+='<button class="qbtn ghost" id="qBack" type="button"'+(qs.current===0?' disabled':'')+'>◀ Baya</button>';
+  html+='<div class="spacer"></div>';
+  if(t==='multi'||t==='classify'||t==='sequence'){
+    html+='<button class="qbtn accent" id="qCheck" type="button"'+(answered?' disabled':'')+'>Duba amsa</button>';
+  }
+  if(t==='sequence'&&!answered){
+    html+='<button class="qbtn ghost" id="qUndo" type="button">Janye</button>';
+  }
+  var last=(qs.current===qs.items.length-1);
+  html+='<button class="qbtn primary" id="qNext" type="button"'+(answered?'':' disabled')+'>'+(last?'Ga sakamako ▶':'Gaba ▶')+'</button>';
+  html+='</div></div>';
+  c.innerHTML=html;
+
+  if(answered){
+    var fb=c.querySelector('#qFeedback');
+    fb.className='quiz-feedback show '+(qs.results[qs.current]?'good':'bad');
+    fb.innerHTML=(qs.results[qs.current]?'<b class="ok">✓ Daidai.</b> ':'<b class="no">✕ Ba daidai ba.</b> ')+esc(item.feedback||'');
+  }
+  attachQuizHandlers(c,item,t,answered);
+}
+function quizChoice(item,answered){
+  var qs=quizState;
+  var html='<div class="quiz-opts'+(item.options.length>4?' grid2':'')+'">';
+  for(var i=0;i<item.options.length;i++){
+    var cls='qopt';
+    if(answered){
+      if(i===item.answer)cls+=' correct-reveal';
+      else if(qs.answers[qs.current]===i)cls+=' wrong-reveal';
+    }else if(qs.answers[qs.current]===i)cls+=' selected';
+    html+='<button type="button" class="'+cls+'" data-idx="'+i+'"'+(answered?' disabled':'')+'>';
+    html+='<span class="mark"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>'+esc(item.options[i])+'</span></button>';
+  }
+  return html+'</div>';
+}
+function quizMulti(item,answered){
+  var qs=quizState;
+  var sel=Array.isArray(qs.answers[qs.current])?qs.answers[qs.current]:[];
+  var html='<div class="quiz-opts'+(item.options.length>4?' grid2':'')+'">';
+  for(var i=0;i<item.options.length;i++){
+    var cls='qopt',isSel=sel.indexOf(i)>=0;
+    if(answered){
+      if(item.answer.indexOf(i)>=0)cls+=' correct-reveal';
+      else if(isSel)cls+=' wrong-reveal';
+    }else if(isSel)cls+=' selected';
+    html+='<button type="button" class="'+cls+'" data-idx="'+i+'" aria-pressed="'+(isSel?'true':'false')+'"'+(answered?' disabled':'')+'>';
+    html+='<span class="mark"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>'+esc(item.options[i])+'</span></button>';
+  }
+  return html+'</div>';
+}
+function quizClassify(item,answered){
+  var qs=quizState;
+  var asg=qs.answers[qs.current]||{};
+  var html='<div class="qclassify-pool">';
+  for(var i=0;i<item.items.length;i++){
+    if(asg[String(i)]!==undefined)continue;
+    html+='<button type="button" class="qchip'+(qs.selected===i?' selected':'')+'" data-idx="'+i+'">'+esc(item.items[i].text)+'</button>';
+  }
+  html+='</div><div class="qclassify-bins">';
+  for(var ci=0;ci<item.categories.length;ci++){
+    html+='<button type="button" class="qbucket'+(qs.selected!==null&&qs.selected!==undefined?' armed':'')+'" data-cat="'+ci+'"'+(answered?' disabled':'')+'>';
+    html+='<span class="bt"><span class="bin-ico">'+(ci+1)+'</span>'+esc(item.categories[ci])+'</span><span class="placed">';
+    for(var ii=0;ii<item.items.length;ii++){
+      if(asg[String(ii)]===ci){
+        var pc='pchip';
+        if(answered)pc+=(item.items[ii].cat===ci?' ok':' no');
+        html+='<span class="'+pc+'">'+(answered?(item.items[ii].cat===ci?'✓ ':'✕ '):'')+esc(item.items[ii].text)+'</span>';
+      }
+    }
+    html+='</span></button>';
+  }
+  return html+'</div>';
+}
+function quizSequence(item,answered){
+  var qs=quizState;
+  var order=Array.isArray(qs.answers[qs.current])?qs.answers[qs.current]:[];
+  var html='<div class="qseq-slots">';
+  for(var p=0;p<item.items.length;p++){
+    var filled=p<order.length;
+    var sc='qslot'+(filled?' filled':'');
+    if(answered&&filled)sc+=(order[p]===item.answer[p]?' ok':' no');
+    html+='<button type="button" class="'+sc+'" data-pos="'+p+'"'+(answered||!filled?' disabled':'')+'>';
+    html+='<span class="sn">'+(p+1)+'</span><span class="st'+(filled?'':' empty')+'">'+(filled?esc(item.items[order[p]]):'Danna mataki a ƙasa')+'</span></button>';
+  }
+  html+='</div><div class="qseq-pool">';
+  for(var i=0;i<item.items.length;i++){
+    if(order.indexOf(i)>=0)continue;
+    html+='<button type="button" class="qchip" data-idx="'+i+'"'+(answered?' disabled':'')+'>'+esc(item.items[i])+'</button>';
+  }
+  return html+'</div>';
+}
+function quizHotspot(item,answered){
+  var qs=quizState;
+  var html='<div class="qhot-wrap"><div class="qhot-area">';
+  html+='<div class="qhot-ph"><img src="brand/kivtsd-logo.png" alt="KIVTSD"><div class="pn">KIVTSD — Wurin Horon Solar</div><div class="pa">'+esc(item.text)+'</div></div>';
+  if(item.image)html+='<img src="'+esc(item.image)+'" alt="Hoton duba lakabin module" onerror="this.style.display=\'none\'">';
+  for(var i=0;i<item.hotspots.length;i++){
+    var hs=item.hotspots[i];
+    var mc='qmark';
+    if(answered){
+      if(hs.correct)mc+=' correct-hit';
+      else if(qs.answers[qs.current]===i)mc+=' wrong-hit';
+    }
+    html+='<button type="button" class="'+mc+'" style="left:'+hs.x+'%;top:'+hs.y+'%" data-idx="'+i+'" aria-label="Filin lakabi '+(i+1)+'"'+(answered?' disabled':'')+'>'+(i+1)+'</button>';
+  }
+  html+='</div><div class="qhot-side">';
+  for(var j=0;j<item.hotspots.length;j++){
+    var h=item.hotspots[j];
+    var reveal=answered&&(h.correct||qs.answers[qs.current]===j);
+    html+='<div class="qhot-label"><b>Fili '+(j+1)+'.</b> '+(reveal?esc(h.label):'Danna alamomi masu lamba don duba kowane fili.')+'</div>';
+  }
+  html+='</div></div>';
+  return html;
+}
+function attachQuizHandlers(c,item,t,answered){
+  var qs=quizState;
+  if(answered){
+    c.querySelector('#qNext').addEventListener('click',function(){
+      if(qs.current===qs.items.length-1){quizFinish();}
+      else{qs.current++;qs.selected=null;renderQuizItem();}
+    });
+    var bk=c.querySelector('#qBack');
+    if(bk)bk.addEventListener('click',function(){if(qs.current>0){qs.current--;qs.selected=null;renderQuizItem();}});
+    return;
+  }
+  var i;
+  if(t==='choice'){
+    var opts=c.querySelectorAll('.qopt');
+    for(i=0;i<opts.length;i++){
+      (function(el){
+        el.addEventListener('click',function(){
+          var idx=parseInt(el.getAttribute('data-idx'),10);
+          qs.answers[qs.current]=idx;
+          qs.results[qs.current]=(idx===item.answer);
+          renderQuizItem();
+        });
+      })(opts[i]);
+    }
+  }else if(t==='multi'){
+    if(!Array.isArray(qs.answers[qs.current]))qs.answers[qs.current]=[];
+    var mopts=c.querySelectorAll('.qopt');
+    for(i=0;i<mopts.length;i++){
+      (function(el){
+        el.addEventListener('click',function(){
+          var idx=parseInt(el.getAttribute('data-idx'),10);
+          var arr=qs.answers[qs.current];
+          var pos=arr.indexOf(idx);
+          if(pos>=0)arr.splice(pos,1);else arr.push(idx);
+          renderQuizItem();
+        });
+      })(mopts[i]);
+    }
+  }else if(t==='hotspot'){
+    var marks=c.querySelectorAll('.qmark');
+    for(i=0;i<marks.length;i++){
+      (function(el){
+        el.addEventListener('click',function(){
+          var idx=parseInt(el.getAttribute('data-idx'),10);
+          qs.answers[qs.current]=idx;
+          qs.results[qs.current]=!!item.hotspots[idx].correct;
+          renderQuizItem();
+        });
+      })(marks[i]);
+    }
+  }else if(t==='classify'){
+    var chips=c.querySelectorAll('.qchip');
+    for(i=0;i<chips.length;i++){
+      (function(el){
+        el.addEventListener('click',function(){
+          var idx=parseInt(el.getAttribute('data-idx'),10);
+          qs.selected=(qs.selected===idx)?null:idx;
+          renderQuizItem();
+        });
+      })(chips[i]);
+    }
+    var buckets=c.querySelectorAll('.qbucket');
+    for(i=0;i<buckets.length;i++){
+      (function(el){
+        el.addEventListener('click',function(){
+          if(qs.selected===null||qs.selected===undefined)return;
+          var cat=parseInt(el.getAttribute('data-cat'),10);
+          if(!qs.answers[qs.current])qs.answers[qs.current]={};
+          qs.answers[qs.current][String(qs.selected)]=cat;
+          qs.selected=null;
+          renderQuizItem();
+        });
+      })(buckets[i]);
+    }
+  }else if(t==='sequence'){
+    if(!Array.isArray(qs.answers[qs.current]))qs.answers[qs.current]=[];
+    var schips=c.querySelectorAll('.qseq-pool .qchip');
+    for(i=0;i<schips.length;i++){
+      (function(el){
+        el.addEventListener('click',function(){
+          var idx=parseInt(el.getAttribute('data-idx'),10);
+          var order=qs.answers[qs.current];
+          if(order.length<item.items.length&&order.indexOf(idx)<0){order.push(idx);renderQuizItem();}
+        });
+      })(schips[i]);
+    }
+    var slots=c.querySelectorAll('.qslot.filled');
+    for(i=0;i<slots.length;i++){
+      (function(el){
+        el.addEventListener('click',function(){
+          var pos=parseInt(el.getAttribute('data-pos'),10);
+          qs.answers[qs.current].splice(pos,1);
+          renderQuizItem();
+        });
+      })(slots[i]);
+    }
+    var undo=c.querySelector('#qUndo');
+    if(undo)undo.addEventListener('click',function(){qs.answers[qs.current].pop();renderQuizItem();});
+  }
+  var check=c.querySelector('#qCheck');
+  if(check)check.addEventListener('click',function(){quizSubmitItem(item,t);});
+  var back=c.querySelector('#qBack');
+  if(back)back.addEventListener('click',function(){if(qs.current>0){qs.current--;qs.selected=null;renderQuizItem();}});
+}
+function quizSubmitItem(item,t){
+  var qs=quizState;
+  var ans=qs.answers[qs.current];
+  var correct=false;
+  if(t==='multi'){
+    if(Array.isArray(ans)&&ans.length){
+      correct=JSON.stringify(ans.slice().sort())===JSON.stringify(item.answer.slice().sort());
+    }
+  }else if(t==='sequence'){
+    if(Array.isArray(ans)&&ans.length===item.items.length){
+      correct=JSON.stringify(ans)===JSON.stringify(item.answer);
+    }
+  }else if(t==='classify'){
+    if(ans&&typeof ans==='object'){
+      correct=true;
+      for(var i=0;i<item.items.length;i++){
+        if(ans[String(i)]!==item.items[i].cat)correct=false;
+      }
+      if(Object.keys(ans).length!==item.items.length)correct=false;
+    }
+  }
+  qs.results[qs.current]=correct;
+  renderQuizItem();
+}
+function quizFinish(){
+  var qs=quizState;
+  for(var i=0;i<qs.items.length;i++){
+    if(qs.results[i]===null)qs.results[i]=false;
+  }
+  qs.showResults=true;
+  renderQuizItem();
+}
+function renderQuizResults(c){
+  var qs=quizState,s=SCREENS[cur];
+  var score=0;
+  for(var i=0;i<qs.results.length;i++)if(qs.results[i]===true)score++;
+  var total=qs.items.length;
+  var pct=Math.round(score/total*100);
+  var pass=s.passPercent||80;
+  var passed=pct>=pass;
+
+  var sections=[];
+  for(var k=0;k<5;k++)sections.push({label:SECTION_SHORT[k],correct:0,total:0});
+  for(var j=0;j<qs.items.length;j++){
+    var sec=pcSection(qs.items[j].pc);
+    sections[sec-1].total++;
+    if(qs.results[j]===true)sections[sec-1].correct++;
+  }
+  window.ITF_LAST_QUIZ={pct:pct,score:score,total:total,passed:passed,passPercent:pass,sections:sections};
+
+  var html='<div class="quiz-screen"><div class="quiz-topbar"><div class="qt">'+esc(s.title)+' — Sakamako</div>'+
+    '<div class="qsub">'+score+' / '+total+' daidai · '+pass+'% don cin gwajin</div></div>';
+  html+='<div class="quiz-results">';
+  html+='<div class="qr-badge '+(passed?'pass':'fail')+'">'+pct+'%<small>'+score+'/'+total+'</small></div>';
+  html+='<div class="qr-msg">'+(passed?'Ka ci gwajin — ka yi kyau, abokina.':'Giɓin da aka gano yanzu giɓi ne da aka rufe kafin mai tantancewa ya kalle ka.')+'</div>';
+  html+='<div class="qr-sub">'+(passed?'Ka nuna ƙwarewa mai ƙarfi a dukan unit. Ka ɗauka shi zuwa hanyoyin shaidar workshop.':'Gyaran ilimi yana zuwa kafin sake yunkuri. Buɗe Wurin Duba Ƙwarewa, ka sake tafiya ta ƙofofin sassan da ka rasa, sannan ka dawo ka sake yunkuri.')+'</div>';
+  html+='<div class="qr-sections">';
+  for(var m=0;m<sections.length;m++){
+    var st=sections[m];
+    var sp=st.total?Math.round(st.correct/st.total*100):0;
+    html+='<div class="qr-sec"><div class="sl">'+esc(st.label)+'</div><div class="sb"><i style="width:'+sp+'%"></i></div><div class="sv">'+(st.total?st.correct+' / '+st.total:'—')+'</div></div>';
+  }
+  html+='</div><div class="qr-actions">';
+  if(!passed){
+    html+='<button class="qbtn accent" id="qRemediate" type="button">Buɗe Wurin Duba Ƙwarewa</button>';
+    html+='<button class="qbtn primary" id="qRetry" type="button"'+(visited['S39']?'':' disabled title="Gyaran ilimi kafin sake yunkuri — ziyarci Wurin Duba Ƙwarewa da farko"')+'>Sake gwaji</button>';
+  }
+  html+='<button class="qbtn '+(passed?'primary':'ghost')+'" id="qContinue" type="button">Ci gaba ▶</button>';
+  html+='</div>';
+  if(!passed&&!visited['S39'])html+='<div class="qr-note">Gyaran ilimi kafin sake yunkuri shi ne ƙa\'ida — Wurin Duba Ƙwarewa yana buɗe ƙofofi biyar zuwa cikin unit.</div>';
+  html+='</div></div>';
+  c.innerHTML=html;
+  var rem=c.querySelector('#qRemediate');
+  if(rem)rem.addEventListener('click',function(){goTo(38);});
+  var retry=c.querySelector('#qRetry');
+  if(retry)retry.addEventListener('click',function(){renderQuiz(c,SCREENS[cur]);});
+  c.querySelector('#qContinue').addEventListener('click',function(){goTo(cur+1);});
+}
+
+/* ── ALBARKATU ── */
+function renderResources(c,s){
+  var icons={
+    book:'<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    wrench:'<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+    clipboard:'<svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>'
+  };
+  var dl='<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+  var html='<div class="resources-screen"><div class="resources-title">'+esc(s.title)+'</div>'+
+    '<div class="resources-lead">'+esc(s.lead)+'</div><div class="resources-grid">';
+  var rs=s.resources||[];
+  for(var i=0;i<rs.length;i++){
+    var r=rs[i];
+    var ico=i<3?icons.book:(i===3?icons.clipboard:(i===4?icons.clipboard:icons.wrench));
+    html+='<div class="resource-card"><img class="rc-mark" src="brand/kivtsd-logo.png" alt="KIVTSD">';
+    html+='<div class="rc-ico">'+ico+'</div>';
+    html+='<div class="rc-name">'+esc(r.name)+'</div>';
+    html+='<div class="rc-desc">'+esc(r.desc)+'</div>';
+    html+='<a class="rc-dl" href="'+esc(r.file)+'" download>'+dl+' Sauke</a></div>';
+  }
+  html+='</div></div>';
+  c.innerHTML=html;
+}
+
+/* ── boot ── */
+visited[SCREENS[0].id]=true;
+renderScreen();
+updateStrip();
+})();
+</script>
+<script src="content/ptv3-mount.js"></script>
+</body>
+</html>
