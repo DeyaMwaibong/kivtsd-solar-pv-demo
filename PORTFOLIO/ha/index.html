@@ -886,11 +886,9 @@ function renderWidget(c,s){
   widgetScript=document.createElement('script');
   widgetScript.src=s.widget;
   var loaded=false;
-  widgetScript.onerror=function(){if(widgetGen===thisGen)showWidgetFallback(container);};
-  document.head.appendChild(widgetScript);
 
-  /* poll for readiness — onload is unreliable on file://; generation guard stops stale polls */
-  widgetPollInterval=setInterval(function(){
+  function tryInitWidget(){
+    if(loaded)return;
     if(widgetGen!==thisGen){clearInterval(widgetPollInterval);widgetPollInterval=null;return;}
     if(window.SAGACIA_WIDGET&&typeof window.SAGACIA_WIDGET.init==='function'){
       clearInterval(widgetPollInterval);widgetPollInterval=null;
@@ -905,7 +903,14 @@ function renderWidget(c,s){
         requestAnimationFrame(function(){scaleWidget();});
       }catch(e){showWidgetFallback(container);}
     }
-  },100);
+  }
+  widgetScript.onload=tryInitWidget;
+  widgetScript.onerror=function(){if(widgetGen===thisGen)showWidgetFallback(container);};
+  document.head.appendChild(widgetScript);
+
+  /* onload fast path + 100ms poll fallback (onload can be unreliable on file://): a
+     poll-only loader is a 100ms latency floor on every widget screen */
+  widgetPollInterval=setInterval(tryInitWidget,100);
 
   widgetTimeout=setTimeout(function(){
     if(widgetGen!==thisGen)return;
