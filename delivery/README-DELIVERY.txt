@@ -76,6 +76,11 @@ VERIFICATION ON THIS BUILD
       one adjudicated ASR paraphrase (PCM S13:s4). See _KNOWN_ISSUES.txt.
     - MANIFEST.csv lists bytes + sha256 for every file; the live site is
       verified file-by-file against the committed blob hashes after publish.
+      The hashes are of the SHIPPED files exactly as git stores them and
+      GitHub Pages serves them: text files are stored with LF line endings.
+      A Windows checkout made with core.autocrlf=true converts some text
+      files to CRLF locally, so local hashes of those files can differ from
+      the manifest -- compare against the live site or a ZIP download instead.
 
 ROLLBACK
 
