@@ -1,0 +1,553 @@
+{
+  "unit": "PWR/SPV/004/L1",
+  "edition": "EN",
+  "language": "English",
+  "repo": "kivtsd-solar-pv-demo",
+  "brand": "KIVTSD",
+  "total_plates": 60,
+  "style": "ELIMI Variant-P documentary photo plates: Nigerian TVET solar training bay, PPE-only cast (hard hat, hi-vis, safety glasses), one teaching point per plate, no baked overlay text (equipment/label prop text only), 1792x1024",
+  "teaching_rule": "The photo itself teaches - visible defect, correct practice, tool state, safety condition",
+  "plates": [
+    {
+      "screen": "S01",
+      "file": "plates-opt/S01-title-cover.jpg",
+      "description": "Title cover: photovoltaic array and training bay for Unit 04 - Solar Photovoltaic Systems.",
+      "teaching_intent": "Opens the unit and sets the solar PV context."
+    },
+    {
+      "screen": "S03",
+      "file": "plates-opt/S03-learning-outcomes.jpg",
+      "description": "Learning-outcomes board: what the learner will be able to do after the unit.",
+      "teaching_intent": "States the outcomes before practice begins."
+    },
+    {
+      "screen": "S04",
+      "file": "plates-opt/S04-unit-boundary.jpg",
+      "description": "Level 1 assistant boundary: the tasks a Level 1 assistant may and may not do.",
+      "teaching_intent": "Marks the scope of the role before any practical work."
+    },
+    {
+      "screen": "S06",
+      "file": "plates-opt/S06-renewable-context.jpg",
+      "description": "Renewable-energy context scene: solar PV array with wind turbine, biogas dome and solar thermal tube in view.",
+      "teaching_intent": "Name the source first; also the hotspot plate for quiz item 6 (solar PV array)."
+    },
+    {
+      "screen": "S08",
+      "file": "plates-opt/S08-case-conflicting-instruction.jpg",
+      "description": "Two-panel case contrast: a conflicting instruction at the bay (left: wrong path) against the correct response (right).",
+      "teaching_intent": "Practise choosing the safe response to a conflicting instruction."
+    },
+    {
+      "screen": "S09",
+      "file": "plates-opt/S09-workshop-pa01.jpg",
+      "description": "Workshop activity PA01: renewable source identification at the bench.",
+      "teaching_intent": "Hands-on identification of renewable sources."
+    },
+    {
+      "screen": "S10",
+      "file": "plates-opt/S10-visual-check-id.jpg",
+      "description": "Visual check: signs of a correct identification.",
+      "teaching_intent": "Gives the learner a visible success criterion."
+    },
+    {
+      "screen": "S12",
+      "file": "plates-opt/S12-two-technologies.jpg",
+      "description": "Solar PV module beside a solar thermal collector: two technologies, one sun.",
+      "teaching_intent": "Separate the two solar technologies by what they produce."
+    },
+    {
+      "screen": "S14",
+      "file": "plates-opt/S14-case-unsafe-shortcut.jpg",
+      "description": "Two-panel case contrast: taking an unsafe shortcut (left) against the correct response (right).",
+      "teaching_intent": "Recognise and refuse an unsafe shortcut."
+    },
+    {
+      "screen": "S15",
+      "file": "plates-opt/S15-workshop-pa02.jpg",
+      "description": "Workshop activity PA02: application and system purpose.",
+      "teaching_intent": "Match applications to the right system."
+    },
+    {
+      "screen": "S16",
+      "file": "plates-opt/S16-classify-applications.jpg",
+      "description": "Visual check: classify each application by system.",
+      "teaching_intent": "Check classification understanding."
+    },
+    {
+      "screen": "S18",
+      "file": "plates-opt/S18-career-chain.jpg",
+      "description": "Career chain: where the Level 1 assistant fits in the solar value chain.",
+      "teaching_intent": "Locate the learner's role in the chain of work."
+    },
+    {
+      "screen": "S20",
+      "file": "plates-opt/S20-case-tool-deviation.jpg",
+      "description": "Two-panel case contrast: using the wrong tool (left) against the correct response (right).",
+      "teaching_intent": "Recognise tool deviation and correct it."
+    },
+    {
+      "screen": "S21",
+      "file": "plates-opt/S21-sequence-value-chain.jpg",
+      "description": "Sequence activity: build the solar value chain in order.",
+      "teaching_intent": "Order the stages of the value chain."
+    },
+    {
+      "screen": "S24",
+      "file": "plates-opt/S24-terminology-context.jpg",
+      "description": "The language of the nameplate: terminology and symbols on solar equipment labels.",
+      "teaching_intent": "Introduce the vocabulary before reading a real nameplate."
+    },
+    {
+      "screen": "S26",
+      "file": "plates-opt/S26-case-unexpected-result.jpg",
+      "description": "Two-panel case contrast: an unexpected result (left) against the correct response (right).",
+      "teaching_intent": "Decide what to do when a reading is unexpected."
+    },
+    {
+      "screen": "S27",
+      "file": "plates-opt/S27-workshop-pa04.jpg",
+      "description": "Workshop activity PA04: terminology and symbol practice.",
+      "teaching_intent": "Practise nameplate vocabulary and symbols."
+    },
+    {
+      "screen": "S28",
+      "file": "plates-opt/S28-nameplate-inspection.jpg",
+      "description": "Nameplate inspection card: module SPV-550M nameplate and MPPT controller label with the four rated fields (Voc 49.5 V, Isc 13.9 A, Pmax 550 W, MPPT 60 A) at exact hotspot geometry.",
+      "teaching_intent": "Read the rated fields from the correct label."
+    },
+    {
+      "screen": "S30",
+      "file": "plates-opt/S30-integration-context.jpg",
+      "description": "Integration context: bring the parts of the system together.",
+      "teaching_intent": "Connect the parts into one working system."
+    },
+    {
+      "screen": "S32",
+      "file": "plates-opt/S32-case-incomplete-handover.jpg",
+      "description": "Two-panel case contrast: an incomplete handover (left) against the correct response (right).",
+      "teaching_intent": "Recognise what a complete handover must carry."
+    },
+    {
+      "screen": "S33",
+      "file": "plates-opt/S33-integrated-readiness.jpg",
+      "description": "Integrated readiness: the workshop activity that checks the whole job.",
+      "teaching_intent": "Integrated practice before assessment."
+    },
+    {
+      "screen": "S34",
+      "file": "plates-opt/S34-handover-report-check.jpg",
+      "description": "Visual check: the handover report.",
+      "teaching_intent": "Check that the report is complete and honest."
+    },
+    {
+      "screen": "S37",
+      "file": "plates-opt/S37-evidence-journey.jpg",
+      "description": "Capstone: your evidence journey from source identification to handover.",
+      "teaching_intent": "Tie the unit together before the quiz."
+    },
+    {
+      "screen": "S38",
+      "file": "plates-opt/S38-quiz-hotspot.jpg",
+      "description": "Graded scenario quiz: hotspot plate showing the renewable context scene.",
+      "teaching_intent": "Quiz item 6 taps the solar PV array on this scene."
+    },
+    {
+      "screen": "S40",
+      "file": "plates-opt/S40-pre-workshop-brief.jpg",
+      "description": "Pre-workshop brief: what to bring and what to expect at the bay.",
+      "teaching_intent": "Set expectations for the hands-on session."
+    }
+  ],
+  "ptv3_plates": [
+    {
+      "demo": "ptv3/S07.html",
+      "screen": "S07",
+      "step": 0,
+      "file": "ptv3/plates/xxu04s07_p1.jpg",
+      "demo_title": "Identify the Renewable Source",
+      "description": "Wide anchor: job card 'TODAY: CHECK 4 SOURCES / SOLAR PV, SOLAR THERMAL, WIND TURBINE, GEOTHERMAL' with five labelled source samples on the bench.",
+      "teaching_intent": "Sets the 4-vs-5 premise: the card controls what is recorded."
+    },
+    {
+      "demo": "ptv3/S07.html",
+      "screen": "S07",
+      "step": 1,
+      "file": "ptv3/plates/xxu04s07_p2.jpg",
+      "demo_title": "Identify the Renewable Source",
+      "description": "Label close-up: the SOLAR THERMAL label is intentionally faded.",
+      "teaching_intent": "Gate A premise: a faded label must be confirmed, not guessed."
+    },
+    {
+      "demo": "ptv3/S07.html",
+      "screen": "S07",
+      "step": 2,
+      "file": "ptv3/plates/xxu04s07_p3.jpg",
+      "demo_title": "Identify the Renewable Source",
+      "description": "Naming aloud: the assistant names each source type while the supervisor listens.",
+      "teaching_intent": "Models the think-aloud naming step."
+    },
+    {
+      "demo": "ptv3/S07.html",
+      "screen": "S07",
+      "step": 3,
+      "file": "ptv3/plates/xxu04s07_p4.jpg",
+      "demo_title": "Identify the Renewable Source",
+      "description": "Check against the job card: card held up, both point at the listed lines.",
+      "teaching_intent": "Verification against the controlling card."
+    },
+    {
+      "demo": "ptv3/S07.html",
+      "screen": "S07",
+      "step": 4,
+      "file": "ptv3/plates/xxu04s07_p5.jpg",
+      "demo_title": "Identify the Renewable Source",
+      "description": "Record: dated EVIDENCE RECORD sheet, verified rows written, date and signature.",
+      "teaching_intent": "Models honest evidence recording."
+    },
+    {
+      "demo": "ptv3/S07.html",
+      "screen": "S07",
+      "step": 5,
+      "file": "ptv3/plates/xxu04s07_p6.jpg",
+      "demo_title": "Identify the Renewable Source",
+      "description": "Consequence A (guessed name): assistant rubbing neck, supervisor STOP hand raised.",
+      "teaching_intent": "Shows the cost of recording an unverified guess."
+    },
+    {
+      "demo": "ptv3/S07.html",
+      "screen": "S07",
+      "step": 6,
+      "file": "ptv3/plates/xxu04s07_p7.jpg",
+      "demo_title": "Identify the Renewable Source",
+      "description": "Consequence B (five ticked vs card 'CHECK 4 SOURCES'): card beside the evidence sheet with five ticks.",
+      "teaching_intent": "Shows the error of recording more than the instruction asked."
+    },
+    {
+      "demo": "ptv3/S13.html",
+      "screen": "S13",
+      "step": 0,
+      "file": "ptv3/plates/xxu04s13_p1.jpg",
+      "demo_title": "Match the Application to the System",
+      "description": "Wide anchor: job card 'HOT WATER FOR HOSTEL / NOT ELECTRICITY' with two labelled bench samples.",
+      "teaching_intent": "Sets the application-to-system matching task."
+    },
+    {
+      "demo": "ptv3/S13.html",
+      "screen": "S13",
+      "step": 1,
+      "file": "ptv3/plates/xxu04s13_p2.jpg",
+      "demo_title": "Match the Application to the System",
+      "description": "Label cards close-up: the two sample labels.",
+      "teaching_intent": "Read the label before naming the system."
+    },
+    {
+      "demo": "ptv3/S13.html",
+      "screen": "S13",
+      "step": 2,
+      "file": "ptv3/plates/xxu04s13_p3.jpg",
+      "demo_title": "Match the Application to the System",
+      "description": "Naming the two jobs: assistant states what each system does.",
+      "teaching_intent": "Separate thermal and PV by their job."
+    },
+    {
+      "demo": "ptv3/S13.html",
+      "screen": "S13",
+      "step": 3,
+      "file": "ptv3/plates/xxu04s13_p4.jpg",
+      "demo_title": "Match the Application to the System",
+      "description": "Application cards matched to the samples.",
+      "teaching_intent": "Match each application to its system."
+    },
+    {
+      "demo": "ptv3/S13.html",
+      "screen": "S13",
+      "step": 4,
+      "file": "ptv3/plates/xxu04s13_p5.jpg",
+      "demo_title": "Match the Application to the System",
+      "description": "Confirm and record on the evidence sheet.",
+      "teaching_intent": "Confirm before recording."
+    },
+    {
+      "demo": "ptv3/S13.html",
+      "screen": "S13",
+      "step": 5,
+      "file": "ptv3/plates/xxu04s13_p6.jpg",
+      "demo_title": "Match the Application to the System",
+      "description": "Consequence A (interchange): supervisor stop.",
+      "teaching_intent": "Shows the cost of swapping the systems."
+    },
+    {
+      "demo": "ptv3/S13.html",
+      "screen": "S13",
+      "step": 6,
+      "file": "ptv3/plates/xxu04s13_p7.jpg",
+      "demo_title": "Match the Application to the System",
+      "description": "Consequence B (recorded without confirmation).",
+      "teaching_intent": "Shows the cost of recording before confirming."
+    },
+    {
+      "demo": "ptv3/S19.html",
+      "screen": "S19",
+      "step": 0,
+      "file": "ptv3/plates/xxu04s19_p1.jpg",
+      "demo_title": "Map the Role to the Chain",
+      "description": "Wide anchor: 'SOLAR VALUE CHAIN' board with five station labels, empty slots and the JOB CARD.",
+      "teaching_intent": "Sets the value-chain mapping task."
+    },
+    {
+      "demo": "ptv3/S19.html",
+      "screen": "S19",
+      "step": 1,
+      "file": "ptv3/plates/xxu04s19_p2.jpg",
+      "demo_title": "Map the Role to the Chain",
+      "description": "Walking the chain from SUPPLY to MAINTENANCE.",
+      "teaching_intent": "Follow the chain in order."
+    },
+    {
+      "demo": "ptv3/S19.html",
+      "screen": "S19",
+      "step": 2,
+      "file": "ptv3/plates/xxu04s19_p3.jpg",
+      "demo_title": "Map the Role to the Chain",
+      "description": "Naming each role and the Level 1 boundary.",
+      "teaching_intent": "State the role and its boundary."
+    },
+    {
+      "demo": "ptv3/S19.html",
+      "screen": "S19",
+      "step": 3,
+      "file": "ptv3/plates/xxu04s19_p4.jpg",
+      "demo_title": "Map the Role to the Chain",
+      "description": "Five role cards docked in the slots.",
+      "teaching_intent": "Place each role on the chain."
+    },
+    {
+      "demo": "ptv3/S19.html",
+      "screen": "S19",
+      "step": 4,
+      "file": "ptv3/plates/xxu04s19_p5.jpg",
+      "demo_title": "Map the Role to the Chain",
+      "description": "Recording on the evidence sheet.",
+      "teaching_intent": "Record what was checked."
+    },
+    {
+      "demo": "ptv3/S19.html",
+      "screen": "S19",
+      "step": 5,
+      "file": "ptv3/plates/xxu04s19_p6.jpg",
+      "demo_title": "Map the Role to the Chain",
+      "description": "Consequence A (design sign-off): supervisor stop palm.",
+      "teaching_intent": "Shows the cost of acting beyond Level 1."
+    },
+    {
+      "demo": "ptv3/S19.html",
+      "screen": "S19",
+      "step": 6,
+      "file": "ptv3/plates/xxu04s19_p7.jpg",
+      "demo_title": "Map the Role to the Chain",
+      "description": "Consequence B (wrong map): a card in the wrong slot.",
+      "teaching_intent": "Shows the error of misplacing a role."
+    },
+    {
+      "demo": "ptv3/S25.html",
+      "screen": "S25",
+      "step": 0,
+      "file": "ptv3/plates/xxu04s25_p1.jpg",
+      "demo_title": "Read the Nameplate",
+      "description": "Wide anchor: JOB CARD, MPPT 60A controller, 5 kW hybrid inverter, 12 V 200 Ah battery bank, wall chart and outdoor array.",
+      "teaching_intent": "Sets the nameplate-reading task across the three units."
+    },
+    {
+      "demo": "ptv3/S25.html",
+      "screen": "S25",
+      "step": 1,
+      "file": "ptv3/plates/xxu04s25_p2.jpg",
+      "demo_title": "Read the Nameplate",
+      "description": "Controller close-up: 'MPPT 60A' on the label.",
+      "teaching_intent": "Read the controller's rated current."
+    },
+    {
+      "demo": "ptv3/S25.html",
+      "screen": "S25",
+      "step": 2,
+      "file": "ptv3/plates/xxu04s25_p3.jpg",
+      "demo_title": "Read the Nameplate",
+      "description": "Inverter close-up: '5 kW HYBRID' on the label.",
+      "teaching_intent": "Read the inverter's power rating."
+    },
+    {
+      "demo": "ptv3/S25.html",
+      "screen": "S25",
+      "step": 3,
+      "file": "ptv3/plates/xxu04s25_p4.jpg",
+      "demo_title": "Read the Nameplate",
+      "description": "Battery close-up: '12V 200Ah' on the label.",
+      "teaching_intent": "Read the battery's voltage and capacity."
+    },
+    {
+      "demo": "ptv3/S25.html",
+      "screen": "S25",
+      "step": 4,
+      "file": "ptv3/plates/xxu04s25_p5.jpg",
+      "demo_title": "Read the Nameplate",
+      "description": "Recording on the evidence sheet with the manual excerpt.",
+      "teaching_intent": "Confirm each rating against the manual before recording."
+    },
+    {
+      "demo": "ptv3/S25.html",
+      "screen": "S25",
+      "step": 5,
+      "file": "ptv3/plates/xxu04s25_p6.jpg",
+      "demo_title": "Read the Nameplate",
+      "description": "Consequence A (recording the inverter label as the battery's): supervisor stop palm.",
+      "teaching_intent": "Shows the cost of taking the rating from the wrong label."
+    },
+    {
+      "demo": "ptv3/S25.html",
+      "screen": "S25",
+      "step": 6,
+      "file": "ptv3/plates/xxu04s25_p7.jpg",
+      "demo_title": "Read the Nameplate",
+      "description": "Consequence B (dropped zero): 6 A written against a 60 A maximum.",
+      "teaching_intent": "Shows the cost of a transcription slip."
+    },
+    {
+      "demo": "ptv3/S31.html",
+      "screen": "S31",
+      "step": 0,
+      "file": "ptv3/plates/xxu04s31_p1.jpg",
+      "demo_title": "Complete the Handover",
+      "description": "Wide anchor: JOB CARD, solar PV panel and label, tool tray, evidence sheet, four-tick card, DO NOT ENERGISE sign and outdoor array.",
+      "teaching_intent": "Sets the handover task."
+    },
+    {
+      "demo": "ptv3/S31.html",
+      "screen": "S31",
+      "step": 1,
+      "file": "ptv3/plates/xxu04s31_p2.jpg",
+      "demo_title": "Complete the Handover",
+      "description": "Visible check at the bench before recording anything.",
+      "teaching_intent": "Look and check before writing."
+    },
+    {
+      "demo": "ptv3/S31.html",
+      "screen": "S31",
+      "step": 2,
+      "file": "ptv3/plates/xxu04s31_p3.jpg",
+      "demo_title": "Complete the Handover",
+      "description": "Recording on the evidence sheet.",
+      "teaching_intent": "Write only verified rows."
+    },
+    {
+      "demo": "ptv3/S31.html",
+      "screen": "S31",
+      "step": 3,
+      "file": "ptv3/plates/xxu04s31_p4.jpg",
+      "demo_title": "Complete the Handover",
+      "description": "Dating and signing own name.",
+      "teaching_intent": "Own the record with date and signature."
+    },
+    {
+      "demo": "ptv3/S31.html",
+      "screen": "S31",
+      "step": 4,
+      "file": "ptv3/plates/xxu04s31_p5.jpg",
+      "demo_title": "Complete the Handover",
+      "description": "Handover of the sheet to the supervisor.",
+      "teaching_intent": "Complete the handover."
+    },
+    {
+      "demo": "ptv3/S31.html",
+      "screen": "S31",
+      "step": 5,
+      "file": "ptv3/plates/xxu04s31_p6.jpg",
+      "demo_title": "Complete the Handover",
+      "description": "Consequence A (borrowed signature): supervisor stop.",
+      "teaching_intent": "Shows the cost of signing someone else's name."
+    },
+    {
+      "demo": "ptv3/S31.html",
+      "screen": "S31",
+      "step": 6,
+      "file": "ptv3/plates/xxu04s31_p7.jpg",
+      "demo_title": "Complete the Handover",
+      "description": "Consequence B (missing label left unsaid): unlabelled box.",
+      "teaching_intent": "Shows the cost of leaving a gap unreported."
+    }
+  ],
+  "audio": [
+    "S02.mp3",
+    "S03.mp3",
+    "S04.mp3",
+    "S05.mp3",
+    "S06.mp3",
+    "S07-ptv3-vo.mp3",
+    "S07.mp3",
+    "S08.mp3",
+    "S09.mp3",
+    "S10.mp3",
+    "S11.mp3",
+    "S12.mp3",
+    "S13-ptv3-vo.mp3",
+    "S13.mp3",
+    "S14.mp3",
+    "S15.mp3",
+    "S16.mp3",
+    "S17.mp3",
+    "S18.mp3",
+    "S19-ptv3-vo.mp3",
+    "S19.mp3",
+    "S20.mp3",
+    "S21.mp3",
+    "S22.mp3",
+    "S23.mp3",
+    "S24.mp3",
+    "S25-ptv3-vo.mp3",
+    "S25.mp3",
+    "S26.mp3",
+    "S27.mp3",
+    "S28.mp3",
+    "S29.mp3",
+    "S30.mp3",
+    "S31-ptv3-vo.mp3",
+    "S31.mp3",
+    "S32.mp3",
+    "S33.mp3",
+    "S34.mp3",
+    "S35.mp3",
+    "S36.mp3",
+    "S37.mp3",
+    "S38.mp3",
+    "S39.mp3",
+    "S40.mp3",
+    "S41.mp3",
+    "S42.mp3"
+  ],
+  "videos": [
+    "s02-mentor.mp4",
+    "s05-mentor.mp4",
+    "s22-mentor.mp4",
+    "s36-mentor.mp4",
+    "s42-mentor.mp4"
+  ],
+  "widgets": [
+    "itf-case.js",
+    "itf-ck.js",
+    "itf-classify.js",
+    "itf-conceptual.js",
+    "itf-demo.js",
+    "itf-hotspot.js",
+    "itf-lo.js",
+    "itf-procedural.js",
+    "itf-remediation.js",
+    "itf-sequence.js"
+  ],
+  "ptv3_demos": [
+    "S07.html",
+    "S13.html",
+    "S19.html",
+    "S25.html",
+    "S31.html"
+  ]
+}

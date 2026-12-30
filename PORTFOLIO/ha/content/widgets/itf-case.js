@@ -203,7 +203,7 @@
     injectCss(EXTRA_CSS);
     header('Yanke Hukuncin Yanayi · ' + (screen['case'] || 'CASE'));
     var body = el('div', 'ibody');
-    body.appendChild(imagePanel(350, pd.lead || screen.title));
+    body.appendChild(imagePanel(600, pd.lead || screen.title));
     var col = el('div', 'icol');
 
     var sit = el('div', 'icard cs-situation', '<b>Yanayin.</b> ' + esc(pd.situation || ''));

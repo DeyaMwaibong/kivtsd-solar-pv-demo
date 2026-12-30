@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Process Theatre v3 — Complete the Handover</title>
+<title>Process Theatre v3 — S31</title>
 <style>
   /* ---- mount shell: fixed 1280x720 stage, scaled to the viewport (no proto bar) ---- */
   html,body{margin:0;padding:0;background:#0a0910;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ubuntu,Cantarell,sans-serif;}
@@ -62,28 +62,56 @@
 
   /* GEOM slot — world geometry constants. Placed BEFORE the SPEC slot so that
      SPEC data (e.g. hotspot wx:VALVE_X) resolves real numbers, not undefined. */
-  /* WORLD module - Variant S - SPV-L1-U04-S31: handover station
-   (hero evidence sheet left, four visible-check posters + handover point high on
-   the wall, check tokens dock below them, assistant walks the check then crosses
-   to hand the sheet over, supervisor reviews and acknowledges).
-   IDD integration band + CASE-05 (no fifth TDS; D1/D6), TDS shared fields 2/6/7.
-   Geometry before SPEC. */
-  var FLOOR_Y=352;
-  var STX=[580,730,880,1030,1180];
-  var SUP_X=490;
-  var HEAD_Y=200;
-  var ROW_T=0.7;
-  var ST_NAMES=['LABELS','BENCH','TOOLS','ISOLATION','HANDOVER'];
-  var BD_TXT=['CORRECT + LEGIBLE','TIDY + CLEAR','ALL ACCOUNTED FOR','STILL SHOWN','SHEET PASSED OVER'];
-  var TOKENS=['LABELS OK','BENCH TIDY','TOOLS COUNTED','ISOLATION SHOWN','SHEET HANDED'];
-  var WRONG_A=[236,190];
-  var WRONG_B=[580,105];
+  /* WORLD module - Variant P (living camera) - SPV-L1-U04-S31 "Complete the Handover"
+   Seven documentary plates of the Nigerian TVET solar training bay (1792x1024, full-height
+   world 1280 x 731.43): p1 wide anchor (JOB CARD, SOLAR PV panel + label, tool tray,
+   evidence sheet, four-tick card, DO NOT ENERGISE, outdoor array), p2 visible check at the
+   bench, p3 recording on the evidence sheet, p4 dating and signing own name, p5 handover
+   of the sheet, p6 consequence A (borrowed signature - supervisor stop), p7 consequence B
+   (missing label left unsaid - unlabelled box). Living camera keyframes per stage; pulse
+   rings on the active objects; consequence plate + ring + banner ride HIGH above the coach
+   strip. Geometry before SPEC. */
+var PLATES=['plates/xxu04s31_p1.jpg','plates/xxu04s31_p2.jpg','plates/xxu04s31_p3.jpg','plates/xxu04s31_p4.jpg','plates/xxu04s31_p5.jpg','plates/xxu04s31_p6.jpg','plates/xxu04s31_p7.jpg'];
+var WORLD_H=731.43;
+/* which plate each stage index shows (k0..k8); gate A sits over the signing plate, gate B over the label plate */
+var PLATE_FOR=[1,2,3,4,4,5,2,5,1];
+/* consequence flash-forward: stage shown, and the plate that carries the consequence */
+var FLASH_K={A:7,B:7};
+var PLATE_CONS={A:6,B:7};
+/* consequence poses + call-outs (world coords; banner sits high, clear of the reveal strip) */
+var CONS_DEF={
+  A:{x:640,y:370,s:1.15, ring:[710,380], txt:'BORROWED SIGNATURE \u2014 INVALID', ban:[640,198]},
+  B:{x:630,y:544,s:1.25, ring:[630,545], txt:'MISSING LABEL LEFT UNSAID \u2014 STOP', ban:[630,387]}
+};
+/* living camera keyframes per stage: [tempoTime, cx, cy, scale]; tempo spans 0..base[k] */
+var CAMKF={
+  0:[[0,640,300,1.0],[3,640,332,1.03]],
+  1:[[0,590,400,1.12],[1.4,560,400,1.16],[3.2,545,450,1.22],[5.2,518,505,1.24],[7,552,470,1.16]],
+  2:[[0,580,410,1.12],[1.4,560,410,1.18],[3.2,545,440,1.24],[5.2,540,460,1.26],[7,555,430,1.18]],
+  3:[[0,580,418,1.12],[1.4,550,430,1.18],[3.2,520,465,1.25],[5.2,505,488,1.27],[7,530,455,1.18]],
+  4:[[0,560,430,1.16],[2,572,446,1.20]],
+  5:[[0,640,320,1.0],[1.6,640,330,1.05],[3.6,632,345,1.10],[5.4,628,348,1.08],[7,636,335,1.02]],
+  6:[[0,570,400,1.14],[2,582,412,1.18]],
+  7:[[0,620,330,1.04],[1.6,620,345,1.10],[3.6,628,360,1.18],[5.4,626,360,1.16],[7,618,345,1.08]],
+  8:[[0,640,345,1.0],[4,640,360,1.04]]
+};
+/* screen-locked speech-bubble anchor per stage (px in the 1280x460 scene) */
+var SAY_SCREEN={1:{x:1030,y:150},2:{x:1000,y:135},3:{x:1030,y:145},4:{x:1040,y:145},5:{x:1000,y:140}};
+/* pulse rings on the active objects, per stage: [worldX, worldY, startTempo] */
+var PULSE={
+  1:[[200,558,0.8],[357,528,2.2],[657,514,3.4],[575,634,4.6]],
+  2:[[600,552,0.7],[455,565,1.9],[690,585,3.4],[612,592,4.8]],
+  3:[[590,552,0.6],[475,595,1.8],[520,612,3.2]],
+  5:[[545,450,0.8],[643,418,2.2],[698,418,3.8]],
+  7:[[635,355,0.6],[740,462,1.9],[698,418,3.4]],
+  8:[[528,528,0.4],[230,475,1.0],[350,520,1.6],[660,515,2.2],[200,540,2.8]]
+};
 
   var SPEC = {
-  engineId:'PLATE-PROCESS-THEATRE-V3-S-SPV-L1-U04-S31',
-  variant:'S',
+  engineId:'PLATE-PROCESS-THEATRE-V3-P-SPV-L1-U04-S31',
+  variant:'P',
   titleHTML:'<span class="badge">Demo — watch &amp; decide</span><h2>Complete the Handover</h2><p>One handover station, five moves: visible check, record, date and own signature, report aloud, supervisor acknowledgement. Truthful, visible, traceable.</p>',
-  introHTML:'<div class="chip"><div class="k">Process Theatre — Variant S</div><div class="t">Complete the Handover</div><div class="s">SPV-L1-U04 • PC1.1–1.3 + PC3.1–3.2 • CASE-05 integration</div></div>',
+  introHTML:'<div class="chip"><div class="k">Process Theatre — Variant P</div><div class="t">Complete the Handover</div><div class="s">SPV-L1-U04 • PC1.1–1.3 + PC3.1–3.2 • CASE-05 integration</div></div>',
   stages:[
     {
       type:'intro'
@@ -217,8 +245,8 @@
     {
       id:'check',
       stages:[1],
-      wx:880,
-      wy:105,
+      wx:520,
+      wy:455,
       label:'?',
       card:{
         h:'The four-point visible check',
@@ -229,8 +257,8 @@
     {
       id:'sheet',
       stages:[2],
-      wx:236,
-      wy:144,
+      wx:612,
+      wy:595,
       label:'i',
       card:{
         h:'The evidence sheet',
@@ -241,8 +269,8 @@
     {
       id:'sign',
       stages:[3],
-      wx:236,
-      wy:188,
+      wx:480,
+      wy:600,
       label:'!',
       card:{
         h:'Date and own signature',
@@ -253,8 +281,8 @@
     {
       id:'report',
       stages:[4],
-      wx:880,
-      wy:163,
+      wx:643,
+      wy:420,
       label:'?',
       card:{
         h:'Report aloud, hand over',
@@ -265,8 +293,8 @@
     {
       id:'ack',
       stages:[5],
-      wx:236,
-      wy:300,
+      wx:698,
+      wy:418,
       label:'i',
       card:{
         h:'Supervisor acknowledgement',
@@ -507,238 +535,160 @@
   var gateOpen=false, gateStageK=-1, gateAnswered=false;
   var consequenceMode=false, gateReturnT=0;
 
-      function rowsBefore(k){ var c=0; for(var j=0;j<k;j++){ if(STAGES[j].type==='step') c++; } return c; }
-
   function recapK(){ for(var i=0;i<STAGES.length;i++){ if(STAGES[i].type==='recap') return i; } return STAGES.length-1; }
 
-  function camTarget(k){
-    var st=STAGES[k];
-    if(consequenceMode){
-      if(consequenceId==='A') return {x:300,y:230,s:1.05};
-      if(consequenceId==='B') return {x:580,y:240,s:1.05};
+function kfAt(k,tt){
+  var ks=CAMKF[k]||CAMKF[0];
+  if(tt<=ks[0][0]) return {x:ks[0][1],y:ks[0][2],s:ks[0][3]};
+  var last=ks[ks.length-1];
+  if(tt>=last[0]) return {x:last[1],y:last[2],s:last[3]};
+  for(var i=1;i<ks.length;i++){
+    if(tt<=ks[i][0]){
+      var a=ks[i-1], b=ks[i];
+      var f=ease(clamp((tt-a[0])/(b[0]-a[0]),0,1));
+      return {x:lerp(a[1],b[1],f), y:lerp(a[2],b[2],f), s:lerp(a[3],b[3],f)};
     }
-    if(st.type==='intro') return {x:640,y:230,s:1};
-    if(st.type==='recap') return {x:640,y:235,s:0.92};
-    switch(st.n){
-      case 1: return {x:800,y:250,s:0.95};
-      case 2: return {x:340,y:225,s:1.05};
-      case 3: return {x:340,y:230,s:1.05};
-      case 4: return {x:900,y:250,s:0.95};
-      case 5: return {x:980,y:250,s:1.0};
+  }
+  return {x:last[1],y:last[2],s:last[3]};
+}
+
+function consActive(k){
+  return !!(consequenceMode && consequenceId && FLASH_K[consequenceId]===k);
+}
+
+function plateFor(k){
+  if(consActive(k)) return PLATE_CONS[consequenceId];
+  return PLATE_FOR[k];
+}
+
+function camTarget(k){
+  if(consActive(k)){ var d=CONS_DEF[consequenceId]; return {x:d.x,y:d.y,s:d.s}; }
+  return kfAt(k,0);
+}
+
+function buildWorld(host){
+  var NS='http://www.w3.org/2000/svg';
+  svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('viewBox','0 0 1280 460');
+  svg.setAttribute('preserveAspectRatio','none');
+  svg.setAttribute('xmlns:xlink','http://www.w3.org/1999/xlink');
+  var imgs='';
+  for(var p=0;p<PLATES.length;p++){
+    imgs+='<image id="p'+(p+1)+'" x="0" y="0" width="1280" height="'+WORLD_H+'" '+
+          'preserveAspectRatio="xMidYMid slice" '+
+          'href="'+PLATES[p]+'" xlink:href="'+PLATES[p]+'" opacity="0"></image>';
+  }
+  svg.innerHTML=
+    '<g id="cam">'+ imgs +
+    '<g id="consRing" opacity="0"><circle r="46" fill="none" stroke="#C62828" stroke-width="6"/>'+
+    '<path d="M-30 -30l60 60M30 -30l-60 60" stroke="#C62828" stroke-width="7" stroke-linecap="round" fill="none"/></g>'+
+    '<g id="failBanner" opacity="0"><rect x="-300" y="-25" width="600" height="50" rx="12" fill="#C62828"/>'+
+    '<text id="failTxt" y="8" text-anchor="middle" fill="#fff" font-size="19" font-weight="800">NO</text></g>'+
+    '</g>'+
+    /* recap chips live OUTSIDE cam so they never zoom away */
+    '<g id="chips" opacity="0"></g>';
+  host.appendChild(svg);
+  function g(id){ return svg.querySelector('#'+id); }
+  ['cam','p1','p2','p3','p4','p5','p6','p7','consRing','failBanner','failTxt','chips'].forEach(function(id){ W[id]=g(id); });
+  return W;
+}
+
+function renderWorld(){
+  var k=stageAt(t), st=STAGES[k];
+  var ltR=t-starts[k];                       /* real seconds into the stage */
+  var ltT=ltR*(BASE[k]/DUR[k]);              /* tempo clock 0..BASE[k], stable under narration stretch */
+  var cons=consActive(k);
+  var cx, cy, cs;
+  if(cons){
+    var d=CONS_DEF[consequenceId];
+    cx=d.x; cy=d.y; cs=d.s;
+  } else {
+    var tgt=kfAt(k,ltT);
+    cx=tgt.x; cy=tgt.y; cs=tgt.s;
+    if(k>0 && ltR<0.9){
+      var from=kfAt(k-1,BASE[k-1]);
+      var f=ease(clamp(ltR/0.9,0,1));
+      cx=lerp(from.x,cx,f); cy=lerp(from.y,cy,f); cs=lerp(from.s,cs,f);
     }
-    if(st.id==='A') return {x:300,y:230,s:1.0};
-    if(st.id==='B') return {x:880,y:240,s:0.95};
-    return {x:640,y:230,s:1};
+    cs*=1+0.035*ease(clamp(ltR/DUR[k],0,1)); /* slow push-in over the stage */
+  }
+  cx=clamp(cx,640/cs,1280-640/cs);
+  cy=clamp(cy,230/cs,WORLD_H-230/cs);
+  curCam={x:cx,y:cy,s:cs};
+  W.cam.setAttribute('transform','translate(640 230) scale('+cs.toFixed(4)+') translate('+(-cx).toFixed(2)+' '+(-cy).toFixed(2)+')');
+
+  /* cross-fade plates; the consequence plate cuts in hard (fin=1) */
+  var active=plateFor(k);
+  var prevP=(k>0)?plateFor(k-1):active;
+  var fin=cons?1:ph(ltT,0,0.9);
+  for(var p=1;p<=PLATES.length;p++){
+    var o=0;
+    if(p===active) o=(p===prevP)?1:fin;
+    else if(p===prevP) o=1-fin;
+    op(W['p'+p], o);
   }
 
-  function buildWorld(host){
-    var NS='http://www.w3.org/2000/svg';
-    svg=document.createElementNS(NS,'svg');
-    svg.setAttribute('viewBox','0 0 1280 460');
-    svg.setAttribute('preserveAspectRatio','none');
-    var LABELS=['VISIBLE CHECK','RECORD THE WORK','DATE + OWN SIGNATURE','REPORT + HAND OVER','ACKNOWLEDGED'];
-    var VALUES=['Labels, bench, tools, isolation - all checked','Task + instruction + checked result written','Dated and signed - assistant\'s own name','Reported aloud; open items stated plainly','Supervisor reviewed + acknowledged'];
-    var rows='';
-    for(var i=0;i<5;i++){
-      var ry=100+i*44;
-      rows+='<g id="rowG'+i+'">'+
-        '<rect id="rowHi'+i+'" x="48" y="'+(ry-18)+'" width="376" height="38" rx="10" fill="#E8890C" opacity="0"/>'+
-        '<circle cx="72" cy="'+(ry+1)+'" r="13" fill="#6E1D33"/><text x="72" y="'+(ry+6)+'" text-anchor="middle" fill="#FBE6C8" font-size="12" font-weight="800">'+(i+1)+'</text>'+
-        '<text x="94" y="'+(ry-3)+'" fill="#6E1D33" font-size="11" font-weight="800" letter-spacing="1">'+LABELS[i]+'</text>'+
-        '<text id="val'+i+'" x="94" y="'+(ry+13)+'" fill="#23180a" font-size="11" font-weight="700" opacity="0">'+VALUES[i]+'</text>'+
-        '<path id="rowL'+i+'" d="M94 '+(ry+22)+'h288" stroke="#1E8449" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="288" stroke-dashoffset="288"/>'+
-        '<g id="tick'+i+'" opacity="0"><circle cx="404" cy="'+(ry+1)+'" r="11" fill="#1E8449"/><path d="M399 '+(ry+1)+'l4 5 7-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>';
-    }
-    var h='';
-    h+='<defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe4cd"/><stop offset="1" stop-color="#cdbb99"/></linearGradient>'+
-       '<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b9287"/><stop offset="1" stop-color="#736b60"/></linearGradient></defs>';
-    h+='<rect x="0" y="0" width="1280" height="352" fill="url(#wall)"/>'+
-       '<g opacity=".12" stroke="#7a6a4c" stroke-width="3" fill="none"><path d="M0 120h1280M0 236h1280M452 0v352"/></g>'+
-       '<rect x="0" y="352" width="1280" height="108" fill="url(#floor)"/>'+
-       '<rect x="0" y="352" width="1280" height="8" fill="#5f574c"/>';
-    h+='<g id="cam">';
-    h+='<g id="trackerCard"><rect x="40" y="54" width="392" height="288" rx="14" fill="#fbf7ec" stroke="#c8b894" stroke-width="3"/>'+
-       '<rect x="40" y="54" width="392" height="34" rx="14" fill="#6E1D33"/>'+
-       '<text x="236" y="77" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" letter-spacing="2">EVIDENCE SHEET - HANDOVER</text>'+
-       rows+
-       '<g id="dateStamp" opacity="0"><rect x="104" y="318" width="264" height="16" rx="8" fill="#1E8449"/>'+
-       '<text x="236" y="330" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">DATED + SIGNED - OWN NAME, NEVER BORROWED</text></g></g>';
-    for(var s=0;s<5;s++){
-      var x=STX[s];
-      h+='<g id="st'+s+'" transform="translate('+x+',0)">';
-      h+='<rect id="stHi'+s+'" x="-64" y="56" width="128" height="94" rx="10" fill="#E8890C" opacity="0"/>';
-      h+='<rect x="-60" y="60" width="120" height="86" rx="8" fill="#fbf7ec" stroke="#c8b894" stroke-width="2"/>';
-      if(s===0){ h+='<rect x="-24" y="72" width="26" height="16" rx="3" fill="#fdf6e3" stroke="#8a6a3f" stroke-width="2"/><path d="M-19 80h16" stroke="#6E1D33" stroke-width="2"/><rect x="4" y="88" width="26" height="16" rx="3" fill="#fdf6e3" stroke="#8a6a3f" stroke-width="2"/><path d="M9 96h16" stroke="#6E1D33" stroke-width="2"/><circle cx="-18" cy="74" r="2" fill="#8a6a3f"/><circle cx="10" cy="90" r="2" fill="#8a6a3f"/>'; }
-      if(s===1){ h+='<rect x="-28" y="94" width="56" height="8" rx="2" fill="#b08a54" stroke="#8a6a3f" stroke-width="1.5"/><path d="M-24 102v8M24 102v8" stroke="#8a6a3f" stroke-width="3"/><rect x="-20" y="82" width="14" height="12" rx="2" fill="#3f6f8f"/><rect x="-2" y="86" width="18" height="8" rx="2" fill="#6E1D33"/>'; }
-      if(s===2){ h+='<rect x="-24" y="70" width="48" height="36" rx="3" fill="#fdf6e3" stroke="#c8b894" stroke-width="2"/><path d="M-14 76v22" stroke="#5a646e" stroke-width="4" stroke-linecap="round"/><path d="M-2 76v22" stroke="#E8890C" stroke-width="4" stroke-linecap="round"/><path d="M10 78l8 18M18 78l-8 18" stroke="#3f6f8f" stroke-width="3" stroke-linecap="round"/>'; }
-      if(s===3){ h+='<rect x="-14" y="84" width="28" height="22" rx="4" fill="#C62828"/><path d="M-8 84v-6a8 8 0 0 1 16 0v6" stroke="#5a646e" stroke-width="4" fill="none"/><circle cx="0" cy="94" r="3.5" fill="#fdf6e3"/><rect x="-24" y="70" width="18" height="12" rx="2" fill="#F39C12"/><path d="M-21 76h12" stroke="#6E1D33" stroke-width="2"/>'; }
-      if(s===4){ h+='<rect x="-22" y="72" width="30" height="36" rx="3" fill="#fdf6e3" stroke="#c8b894" stroke-width="2"/><path d="M-16 80h18M-16 88h18M-16 96h12" stroke="#3f6f8f" stroke-width="2"/><path d="M12 92l10 8 12-12" stroke="#1E8449" stroke-width="4" fill="none" stroke-linecap="round"/>'; }
-      h+='<text x="0" y="124" text-anchor="middle" fill="#23180a" font-size="9" font-weight="800">'+ST_NAMES[s]+'</text>';
-      h+='<text id="bd'+s+'" x="0" y="138" text-anchor="middle" fill="#6E1D33" font-size="7" font-weight="800" opacity="0">'+BD_TXT[s]+'</text>';
-      h+='<rect id="bdU'+s+'" x="-52" y="141" width="104" height="3" rx="1.5" fill="#6E1D33" opacity="0"/>';
-      h+='</g>';
-      h+='<g id="rc'+s+'" transform="translate('+x+',380)"><rect x="-55" y="-15" width="110" height="30" rx="6" fill="#FBE6C8" stroke="#6E1D33" stroke-width="2"/>'+
-         '<text x="0" y="4" text-anchor="middle" fill="#6E1D33" font-size="9.5" font-weight="800">'+TOKENS[s]+'</text></g>';
-      h+='<g id="mt'+s+'" opacity="0" transform="translate('+(x+64)+',163)"><circle r="11" fill="#1E8449"/><path d="M-5 0l4 5 7-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
-    }
-    h+='<g id="sup"><g id="supBody">'+
-       '<rect x="-24" y="300" width="20" height="66" rx="6" fill="#3a3f47"/><rect x="4" y="300" width="20" height="66" rx="6" fill="#3a3f47"/>'+
-       '<rect x="-27" y="356" width="26" height="16" rx="5" fill="#2b2f36"/><rect x="1" y="356" width="26" height="16" rx="5" fill="#2b2f36"/>'+
-       '<rect x="-28" y="228" width="56" height="80" rx="16" fill="#6E1D33"/>'+
-       '<rect x="-28" y="248" width="56" height="10" fill="#E8890C" opacity=".9"/>'+
-       '<rect x="-6" y="228" width="12" height="80" fill="#E8890C" opacity=".5"/>'+
-       '<rect x="-34" y="236" width="13" height="58" rx="6" fill="#5a1526"/>'+
-       '<rect x="-8" y="214" width="16" height="18" fill="#8a5a3b"/>'+
-       '<circle cx="0" cy="200" r="21" fill="#8a5a3b"/>'+
-       '<path d="M-22 194a22 22 0 0 1 44 0z" fill="#F39C12"/>'+
-       '<rect x="-24" y="192" width="50" height="7" rx="3" fill="#e08b0a"/>'+
-       '<rect x="4" y="196" width="18" height="8" rx="3" fill="#2b2f36" opacity=".85"/>'+
-       '</g><g id="supArm"><rect x="14" y="236" width="14" height="58" rx="7" fill="#7a4d33"/>'+
-       '<rect x="12" y="288" width="20" height="20" rx="6" fill="#8a5a3b"/></g></g>';
-    h+='<g id="asst"><g id="asstBody">'+
-       '<rect x="-22" y="304" width="18" height="62" rx="6" fill="#40474f"/><rect x="4" y="304" width="18" height="62" rx="6" fill="#40474f"/>'+
-       '<rect x="-25" y="358" width="24" height="15" rx="5" fill="#2b2f36"/><rect x="1" y="358" width="24" height="15" rx="5" fill="#2b2f36"/>'+
-       '<rect x="-26" y="232" width="52" height="76" rx="15" fill="#3f6f8f"/>'+
-       '<rect x="-24" y="240" width="48" height="66" rx="10" fill="#E8890C" opacity=".92"/>'+
-       '<rect x="-24" y="262" width="48" height="9" fill="#cfd7e0" opacity=".9"/>'+
-       '<rect x="-32" y="240" width="12" height="54" rx="6" fill="#33596f"/>'+
-       '<rect x="-7" y="218" width="14" height="16" fill="#7a4d33"/>'+
-       '<circle cx="0" cy="204" r="20" fill="#7a4d33"/>'+
-       '<path d="M-20 198a20 20 0 0 1 40 0z" fill="#f2f5f8"/>'+
-       '<rect x="-22" y="196" width="46" height="6" rx="3" fill="#d3dae2"/>'+
-       '</g><g id="asstArm"><rect x="12" y="240" width="13" height="52" rx="6" fill="#33596f"/><circle cx="18" cy="296" r="9" fill="#7a4d33"/></g>'+
-       '<g id="sheetProp" opacity="0"><rect x="20" y="284" width="26" height="18" rx="2" fill="#fdf6e3" stroke="#c8b894" stroke-width="1.5"/><path d="M24 290h18M24 295h12" stroke="#3f6f8f" stroke-width="1.5"/></g></g>';
-    h+='<g id="okPing" opacity="0"><circle r="16" fill="#1E8449"/><path d="M-7 0l5 6 10-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
-    h+='<g id="badX" opacity="0"><circle r="34" fill="none" stroke="#C62828" stroke-width="5"/><path d="M-20 -20l40 40M20 -20l-40 40" stroke="#C62828" stroke-width="6" stroke-linecap="round"/></g>';
-    h+='<g id="failBanner" opacity="0"><rect x="-224" y="-24" width="448" height="46" rx="12" fill="#C62828"/>'+
-       '<text id="failTxt" x="0" y="7" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">WRONG</text></g>';
-    h+='</g><g id="chips" opacity="0"></g>';
-    svg.innerHTML=h;
-    host.appendChild(svg);
-    function g(id){ return svg.querySelector('#'+id); }
-    ['cam','trackerCard','dateStamp','okPing','badX','failBanner','failTxt','chips',
-     'asst','asstBody','asstArm','sheetProp','sup','supBody','supArm',
-     'rowHi0','rowHi1','rowHi2','rowHi3','rowHi4','val0','val1','val2','val3','val4',
-     'rowL0','rowL1','rowL2','rowL3','rowL4','tick0','tick1','tick2','tick3','tick4',
-     'stHi0','stHi1','stHi2','stHi3','stHi4','bd0','bd1','bd2','bd3','bd4',
-     'bdU0','bdU1','bdU2','bdU3','bdU4','rc0','rc1','rc2','rc3','rc4',
-     'mt0','mt1','mt2','mt3','mt4'].forEach(function(id){ W[id]=g(id); });
-    return W;
+  /* consequence call-outs */
+  if(cons){
+    var cd=CONS_DEF[consequenceId];
+    place(W.consRing, cd.ring[0], cd.ring[1]); op(W.consRing, 1);
+    W.failTxt.textContent=cd.txt;
+    place(W.failBanner, cd.ban[0], cd.ban[1]); op(W.failBanner, 1);
+  } else {
+    op(W.consRing, 0); op(W.failBanner, 0);
   }
 
-  var curAsstX=580, curSupX=SUP_X;
-  function renderWorld(){
-    var k=stageAt(t), st=STAGES[k], n=st.n;
-    var lt=(t-starts[k])*(BASE[k]/DUR[k]);
-    var rb=rowsBefore(k);
-    var isRecap=(st.type==='recap');
-    var consA=leakState&&consequenceId==='A'&&k===7;
-    var consB=leakState&&consequenceId==='B'&&k===7;
-    var asstX=580, supX=SUP_X;
-    if(n===1){ asstX=STX[Math.min(3,Math.floor(lt/2.2))]; }
-    else if(n===4){ asstX=lerp(580,1120,ph(lt,0.5,3.5)); supX=lerp(SUP_X,1000,ph(lt,1.5,4.5)); }
-    else if(n===5){ asstX=1120; supX=1000; }
-    else if(isRecap){ asstX=730; }
-    curAsstX=asstX; curSupX=supX;
-    place(W.asst,asstX,0); place(W.sup,supX,0);
-    for(var i=0;i<5;i++){
-      var p=(i<rb)?1:((i===rb&&st.type==='step')?ph(lt,ROW_T,ROW_T+1.3):0);
-      if(isRecap) p=1;
-      W['rowL'+i].setAttribute('stroke-dashoffset',(288*(1-p)).toFixed(1));
-      op(W['val'+i],p>0.12?Math.min(1,p*1.5):0);
-      op(W['tick'+i],p>0.9?1:0);
-      var active=(st.type==='step'&&i===rb);
-      if(consA&&i===2){ W['rowHi2'].setAttribute('fill','#C62828'); op(W['rowHi2'],0.30+0.20*Math.abs(Math.sin(lt*3.0))); }
-      else if(consB&&i===3){ W['rowHi3'].setAttribute('fill','#C62828'); op(W['rowHi3'],0.30+0.20*Math.abs(Math.sin(lt*3.0))); }
-      else { W['rowHi'+i].setAttribute('fill','#E8890C'); op(W['rowHi'+i],active?(0.10+0.16*Math.abs(Math.sin(lt*2.4))):0); }
+  /* recap chips */
+  if(st.type==='recap'){ op(W.chips,1); drawChips(); } else { op(W.chips,0); }
+}
+
+function drawChips(){
+  var labels=SPEC.chips.labels, nc=labels.length;
+  if(!W.chips.getAttribute('data-built')){
+    var gap=8, chipW=(1096-(nc-1)*gap)/nc, html='';
+    for(var c=0;c<nc;c++){
+      var x=92+c*(chipW+gap);
+      html+='<g><rect x="'+x.toFixed(1)+'" y="196" width="'+chipW.toFixed(1)+'" height="52" rx="12" fill="#1E8449" opacity="0.94"/>'+
+            '<circle cx="'+(x+26).toFixed(1)+'" cy="222" r="14" fill="#fff"/><text x="'+(x+26).toFixed(1)+'" y="227" text-anchor="middle" fill="#1E8449" font-size="14" font-weight="800">'+(c+1)+'</text>'+
+            '<text x="'+(x+46).toFixed(1)+'" y="226" fill="#fff" font-size="11" font-weight="800">'+esc(labels[c])+'</text></g>';
     }
-    var idx=Math.min(3,Math.floor(lt/2.2));
-    for(var s=0;s<5;s++){
-      var hiOn=(n===1&&s===idx&&!consA&&!consB);
-      if(consB&&s===0){ W['stHi0'].setAttribute('fill','#C62828'); op(W['stHi0'],0.30+0.20*Math.abs(Math.sin(lt*3.0))); }
-      else { W['stHi'+s].setAttribute('fill','#E8890C'); op(W['stHi'+s],hiOn?(0.10+0.16*Math.abs(Math.sin(lt*2.4))):0); }
-      var bOn=(n===1&&lt>1.5+s*2.2)?1:((n>1||isRecap)?1:0);
-      if(s===4) bOn=(n===4&&lt>5.5)?1:((n>4||isRecap)?1:0);
-      op(W['bd'+s],bOn); op(W['bdU'+s],bOn);
-      W['bd'+s].setAttribute('fill',(consB&&s===0)?'#C62828':'#6E1D33');
-      var ry=380, dy=163;
-      var pp=(n===1&&s<4)?ph(lt,0.5+s*2.2,1.5+s*2.2):((s<4&&(n>1||isRecap))?1:0);
-      if(s===4) pp=(n===4)?ph(lt,4.5,5.5):((n>4||isRecap)?1:0);
-      place(W['rc'+s],STX[s],lerp(ry,dy,pp));
-      var mOn=(n===1&&s<4&&lt>1.5+s*2.2)?1:((s<4&&(n>1||isRecap))?1:0);
-      if(s===4) mOn=(n===4&&lt>5.5)?1:((n>4||isRecap)?1:0);
-      if(consB&&s===0) mOn=0;
-      op(W['mt'+s],mOn);
-    }
-    op(W.dateStamp,(n===3&&lt>5.5)||n>3||isRecap?1:0);
-    op(W.sheetProp,(n===4&&lt>3.0)||n===5?1:0);
-    if(n===4&&lt>5.2&&!consA&&!consB){ op(W.okPing,0.6+0.4*Math.abs(Math.sin(lt*5.0))); place(W.okPing,1060,300); }
-    else if(n===5||isRecap){ op(W.okPing,1); place(W.okPing,1060,300); }
-    else { op(W.okPing,0); }
-    if(!consA&&!consB){
-      if(n===1){ W.asstArm.setAttribute('transform','rotate('+(88*ph(lt,0.8,1.8)*(1-ph(lt,9.0,10.0))).toFixed(1)+' 12 242)'); place(W.asstBody,0,(lt>1.2&&lt<9.2)?Math.sin(lt*1.8)*0.8:0); }
-      else if(n===2||n===3){ W.asstArm.setAttribute('transform','rotate('+(-60*ph(lt,0.8,1.8)*(1-ph(lt,9.0,10.0))).toFixed(1)+' 12 242)'); place(W.asstBody,0,(lt>1.0&&lt<9.4)?Math.sin(lt*2.0)*0.9:0); }
-      else if(n===4){ W.asstArm.setAttribute('transform','rotate('+(-30*ph(lt,3.0,4.0)).toFixed(1)+' 12 242)'); place(W.asstBody,0,(lt>0.5&&lt<3.5)?Math.sin(lt*2.2)*1.0:0); }
-      else { W.asstArm.setAttribute('transform','rotate(0 12 242)'); place(W.asstBody,0,0); }
-      if(n===5){ W.supArm.setAttribute('transform','rotate('+(-40*ph(lt,1.6,2.6)*(1-ph(lt,8.6,9.6))).toFixed(1)+' 14 240)'); place(W.supBody,0,(lt>1.6&&lt<4.8)?Math.sin(lt*2.4)*1.0:0); }
-      else if(n===4){ W.supArm.setAttribute('transform','rotate('+(-24*ph(lt,4.8,5.8)).toFixed(1)+' 14 240)'); place(W.supBody,0,(lt>1.5&&lt<4.5)?Math.sin(lt*2.2)*1.0:0); }
-      else { W.supArm.setAttribute('transform','rotate(0 14 240)'); place(W.supBody,0,0); }
-    }
-    if(consA){ place(W.badX,WRONG_A[0],WRONG_A[1]); op(W.badX,1);
-      W.failTxt.textContent='BORROWED SIGNATURE \u2014 FALSE EVIDENCE';
-      place(W.failBanner,300,400); op(W.failBanner,lt>0.8?1:0);
-      W.asstArm.setAttribute('transform','rotate(-60 12 242)'); place(W.asstBody,0,Math.sin(lt*3.0)*1.4);
-      W.supArm.setAttribute('transform','rotate(0 14 240)'); }
-    else if(consB){ place(W.badX,WRONG_B[0],WRONG_B[1]); op(W.badX,1);
-      W.failTxt.textContent='HIDDEN GAP SURFACES AT ASSESSMENT';
-      place(W.failBanner,580,400); op(W.failBanner,lt>0.8?1:0);
-      W.asstArm.setAttribute('transform','rotate(-30 12 242)'); place(W.asstBody,0,Math.sin(lt*2.6)*1.2);
-      W.supArm.setAttribute('transform','rotate(24 14 240)'); }
-    else { op(W.badX,0); op(W.failBanner,0); }
-    if(consA||consB){ var fr=W.failBanner.querySelector('rect'); var wdt=Math.max(448,W.failTxt.textContent.length*9+40); fr.setAttribute('x',String(-wdt/2)); fr.setAttribute('width',String(wdt)); }
-    if(isRecap){ op(W.chips,1); drawChips(); } else { op(W.chips,0); }
+    html+='<g><rect x="92" y="272" width="1096" height="46" rx="12" fill="#6E1D33" opacity="0.95"/>'+
+          '<text x="640" y="301" text-anchor="middle" fill="#FBE6C8" font-size="12.5" font-weight="800" letter-spacing="0.5">'+esc(SPEC.chips.boundary)+'</text></g>';
+    W.chips.innerHTML=html;
+    W.chips.setAttribute('data-built','1');
   }
-
-  function drawChips(){
-    if(!W.chips.getAttribute('data-built')){
-      var labels=SPEC.chips.labels, nc=labels.length, gap=8;
-      var chipW=(1096-(nc-1)*gap)/nc, html='';
-      for(var c=0;c<nc;c++){
-        var x=92+c*(chipW+gap);
-        html+='<g><rect x="'+x.toFixed(1)+'" y="196" width="'+chipW.toFixed(1)+'" height="52" rx="12" fill="#1E8449" opacity="0.94"/>'+
-              '<circle cx="'+(x+26).toFixed(1)+'" cy="222" r="14" fill="#fff"/><text x="'+(x+26).toFixed(1)+'" y="227" text-anchor="middle" fill="#1E8449" font-size="14" font-weight="800">'+(c+1)+'</text>'+
-              '<text x="'+(x+46).toFixed(1)+'" y="226" fill="#fff" font-size="11" font-weight="800">'+labels[c]+'</text></g>';
-      }
-      html+='<g><rect x="92" y="272" width="1096" height="46" rx="12" fill="#6E1D33" opacity="0.95"/>'+
-            '<text x="640" y="301" text-anchor="middle" fill="#FBE6C8" font-size="12.5" font-weight="800" letter-spacing="0.5">'+SPEC.chips.boundary+'</text></g>';
-      W.chips.innerHTML=html;
-      W.chips.setAttribute('data-built','1');
-    }
-    var lt=t-starts[recapK()], kids=W.chips.children, nc=SPEC.chips.labels.length;
-    for(var j=0;j<kids.length;j++){ kids[j].setAttribute('opacity',(j<nc?(lt>0.3+j*0.45):(lt>2.6))?'1':'0.18'); }
+  var ltR=t-starts[recapK()], kids=W.chips.children;
+  for(var j=0;j<kids.length;j++){
+    kids[j].setAttribute('opacity',(j<nc?(ltR>0.3+j*0.45):(ltR>2.6))?'1':'0.18');
   }
+}
 
-  function bubbleAnchorX(who){ return who==='sup'?curSupX+60:curAsstX; }
+function drawPulse(x,y,tm){
+  var a=(tm*1.6)%1;
+  ctx.globalAlpha=0.5*(1-a);
+  ctx.strokeStyle='#E8890C';
+  ctx.lineWidth=3;
+  ctx.beginPath(); ctx.arc(x,y,22+a*26,0,6.3); ctx.stroke();
+  ctx.globalAlpha=1;
+}
 
-  function bubbleAnchorY(){ return 320; }
+function sayAnchor(){
+  var k=stageAt(t);
+  var a=SAY_SCREEN[k]||{x:1000,y:140};
+  return {x:curCam.x+(a.x-640)/curCam.s, y:curCam.y+(a.y-230)/curCam.s};
+}
 
-  function renderCanvasWorld(k,n,lt){
-    if(k>=1&&k<=7&&!consequenceMode){ drawDust(curAsstX,346,t); }
+function bubbleAnchorX(who){ return sayAnchor().x-30; }
+
+function bubbleAnchorY(){ return sayAnchor().y+36; }
+
+function renderCanvasWorld(k,n,lt){
+  if(gateOpen||consequenceMode) return;
+  var list=PULSE[k]||[];
+  for(var i=0;i<list.length;i++){
+    if(lt>=list[i][2]) drawPulse(list[i][0],list[i][1],t);
   }
-
-  function rnd(seed){ var x=Math.sin(seed*127.1)*43758.5453; return x-Math.floor(x); }
-
-  function drawDust(x,y,tt){
-    for(var s=0;s<12;s++){
-      var life=((tt*1.1)+s*0.23)%1;
-      var px=x-26+rnd(s+5)*52, py=y-life*22;
-      ctx.globalAlpha=0.22*(1-life); ctx.fillStyle='#c9bda3';
-      ctx.beginPath(); ctx.arc(px,py,1.6+rnd(s)*2.2,0,6.3); ctx.fill();
-    }
-    ctx.globalAlpha=1;
-  }
-
-  function dynX(name){ return name==='asst'?curAsstX:(name==='sup'?curSupX:640); }
+}
 
   function place(node,x,y,rot,scl){
     if(!node) return;

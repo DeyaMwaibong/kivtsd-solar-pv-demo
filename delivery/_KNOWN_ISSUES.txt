@@ -1,0 +1,96 @@
+================================================================================
+ KNOWN ISSUES AND DISCLOSURES -- KIVTSD DEMO SITE, 30 December 2026
+ Unit PWR/SPV/004/L1 · GitHub Pages HTML5 demo (no LMS package)
+================================================================================
+
+Read this before evaluating. Everything here is a limitation or decision we state
+rather than let you discover.
+
+--------------------------------------------------------------------------------
+ A. SCOPE DECISIONS (NOT DEFECTS)
+--------------------------------------------------------------------------------
+
+A1. NO LMS TRACKING. By owner decision this demo is HTML5 only: no SCORM 1.2,
+    SCORM 2004 or xAPI package, no imsmanifest.xml, no completion or score is
+    reported anywhere. It is a sample for evaluation, not an LMS import.
+
+A2. NO STUDY GUARDS, NO PROGRESS TRACKER. Navigation is free on every screen;
+    a learner can skip screens and the quiz does not block anything. This is the
+    locked design for the demos (the guarded rules in the ELIMI packages do not
+    apply here).
+
+A3. NO MID-QUIZ SAVE. Quiz answers live in the page: reloading or closing the
+    quiz screen starts that quiz again. Nothing about the quiz is stored.
+
+A4. SAMPLE UNIT ONLY. 42 screens of unit PWR/SPV/004/L1; not a full course, no
+    certificate, no learner records.
+
+--------------------------------------------------------------------------------
+ B. KNOWN LIMITS OF THIS BUILD
+--------------------------------------------------------------------------------
+
+B1. MENTOR VIDEO LANGUAGE. Both editions (EN and HA) carry all five filmed mentor videos (S02, S05,
+    S22, S36, S42); the HA edition carries the localized mentor videos.
+
+B2. FIRST WIDGET FETCH IS NETWORK-BOUND. The interaction widgets and PTv3 demos
+    are fetched from the site origin when a screen is first opened; there is no
+    service worker / offline bundle. On a slow link the first visit can take a
+    moment; after the browser caches them, revisits are fast. The display-speed
+    fast path (onload + 100 ms poll fallback) is in all four ITF players and
+    both KIVTSD players.
+
+B3. VOICE GUIDE AND AUTOPLAY. Browsers may block audio without a user gesture.
+    In that case the voice guide falls back to a visible "Tap to play" control;
+    ?vo=0 turns voice off. Audio starts when the demo screen is opened unless
+    the learner has pressed Stop (remembered per session).
+
+B4. PTV3 NARRATION IS SCREEN-LEVEL AUDIO. Each PTv3 demo plays one voiced mp3
+    (Sxx-ptv3-vo.mp3) with 13 cues synced inside the widget; there are no
+    per-speaker channels and no subtitles file other than the on-screen speech
+    bubbles and captions.
+
+B5. LOCALISED DEMOS ARE PCM/YO ONLY IN ITF-SUPA. KIVTSD carries EN and HA;
+    PCM and YO exist only in the ITF-SUPA editions.
+
+--------------------------------------------------------------------------------
+ C. LOCALISATION GATE NOTES (PCM / YO, ITF-SUPA)
+--------------------------------------------------------------------------------
+
+C1. TTS + ASR gates. Every PCM/YO PTv3 narration cue passed the build gate
+    (opener aligned and recall >= 0.90, or for YO the character-level canon
+    CER within 0.15; no >4 s stall). INTELLIGIBLE (ASR round-trip CER on the
+    gate-chain transcript, canon-normalised so digit-vs-word forms such as
+    "twelve volts" vs "12 volts" and Yoruba tone/diacritic forms agree) is
+    within 0.15 for every clip except one adjudicated ASR paraphrase: PCM
+    S13:s4 (transcript adds "Now, listen well... So, make you go." around the
+    verbatim expected sentence; recall 1.0, PASS).
+
+C2. MEANING (back-translation) residuals were adjudicated cue by cue; the
+    evidence records (meaning_adjudication_pcm.json, meaning_adjudication_yo.json)
+    are kept in the production l10n records and available on request.
+    PCM: 65 pairs, 1 flag adjudicated as a tool regex gap (the negation regex
+    lacks the contraction "haven't"; negation is present in the text).
+    YO: 65 pairs, 49 clean, 16 flagged and adjudicated as false positives or
+    back-translation artifacts -- lexical compression/polysemy in the
+    back-translation with the target intact (e.g. "jẹ́rìí" verify rendered
+    "observe", "àkọlé" label rendered "title", "ìwé ẹ̀rí" evidence sheet
+    rendered "logbook"), two termbase word-boundary artifacts beside the
+    approved "bátìrì", and two numeric-token artifacts from English number-words
+    ("two point four") read against digits. No narration text was changed.
+
+C3. TERMBASE false positive: YO S25 says "agbára ìkójọ" (storage capacity) beside
+    "bátìrì" (battery). The avoid-list fires on "agbára" alone, but here it
+    renders capacity, not battery; the approved "bátìrì" is present in the
+    same clauses. Documented in meaning_adjudication_yo.json (termbase section);
+    the term was not changed. All other termbase triggers render with the
+    approved terms.
+
+--------------------------------------------------------------------------------
+ D. WHAT TO REPORT IF SOMETHING LOOKS WRONG
+--------------------------------------------------------------------------------
+
+    Send the repo name, edition, screen id and what you saw. The manifest for
+    each edition lists every asset so a specific file can be checked against
+    delivery/MANIFEST.csv (bytes + sha256).
+
+Prepared by Sagacia Catalyst Consulting - 30 December 2026
